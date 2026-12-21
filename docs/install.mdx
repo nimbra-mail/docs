@@ -57,6 +57,8 @@ Nimbra updates itself after a Homebrew install too, so `brew upgrade` leaves it 
 </TabContent>
 <TabContent title="Windows">
 
+**With the installer**
+
 <Steps>
 <Step title="Download">
     Download **Nimbra-Setup.exe** from [nimbra.me/download/windows](https://nimbra.me/download/windows).
@@ -82,6 +84,39 @@ The installer:
 gh attestation verify Nimbra-Setup.exe -R nimbra-mail/desktop
 ```
 
+</Callout>
+
+**Portable copy**
+
+The portable copy runs from a folder of your choice, with no installer and no administrator rights.
+
+<Steps>
+<Step title="Download">
+    Download **Nimbra-Portable.zip** from [nimbra.me/downloads](https://nimbra.me/downloads).
+</Step>
+<Step title="Unzip it">
+    Unzip it into any folder you can write to. The folder holds `nimbra.exe`, `nimbra-mcp.exe` and an empty file named `portable`. That file is what makes the copy portable, so keep it beside `nimbra.exe`.
+</Step>
+<Step title="Open Nimbra">
+    Open `nimbra.exe` from that folder, then [add your accounts](/add-accounts).
+</Step>
+</Steps>
+
+Nimbra keeps its files in two folders beside `nimbra.exe`, and nothing in `%APPDATA%` or `%LOCALAPPDATA%`:
+
+- `Data` holds your settings and the encrypted mail store.
+- `Cache` holds the cache, the log and the files of the email view (WebView2).
+
+To keep them somewhere else, set the environment variable `NIMBRA_HOME` to the full path of a folder, such as `D:\Nimbra`. Nimbra then puts `Data` and `Cache` there, with or without the `portable` file.
+
+Nimbra gives `Data` and `Cache` an access list of their own (you, SYSTEM and Administrators), so other people who use the PC can't change them. On a drive without access lists, such as one formatted FAT or exFAT, it can't do that, and Nimbra tells you so once.
+
+A few things stay with Windows rather than in the folder: your passwords and sign-ins, and the key that encrypts your mail, are in Windows Credential Manager, and the notification and `nimbra:` link registrations are in your user's registry. So a portable copy works on the PC and Windows account where you set it up. Copied to another PC or another Windows user, it starts over, and you sign in again.
+
+The portable copy updates itself like the installed app: it downloads the signed update into its folder and swaps in the new `nimbra.exe` when you quit. If it can't write to its folder, it tells you a new version is out instead, and you download it yourself.
+
+<Callout type="info">
+  The portable copy needs Microsoft Edge WebView2, which Nimbra uses to show emails. It is built into Windows 11. On Windows 10, [install WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) if your PC doesn't have it: the installer brings it, the zip doesn't.
 </Callout>
 
 </TabContent>
@@ -175,7 +210,7 @@ A few things you may be asked along the way:
 
 ## Updates
 
-Nimbra checks for a new version every few hours and offers it in the sidebar. How it installs depends on how you installed Nimbra: the DMG, Homebrew, the Windows installer, the AppImage and the tarball update themselves; the .deb and .rpm update through your system's package source; the Arch repository updates with `pacman -Syu`. See [Updates](/updates) for the details.
+Nimbra checks for a new version every few hours and offers it in the sidebar. How it installs depends on how you installed Nimbra: the DMG, Homebrew, the Windows installer and portable copy, the AppImage and the tarball update themselves; the .deb and .rpm update through your system's package source; the Arch repository updates with `pacman -Syu`. See [Updates](/updates) for the details.
 
 ## Uninstall
 
@@ -198,6 +233,8 @@ To remove everything by hand, delete these folders, and the `nimbra` entries in 
 Uninstall Nimbra from **Settings › Apps**. The uninstaller asks a running Nimbra to close, and removes its link and mail-link registrations and its Open at login entry.
 
 To remove everything, also delete `%APPDATA%\Nimbra` and `%LOCALAPPDATA%\Nimbra`, and the `nimbra` entries in Windows Credential Manager.
+
+For a portable copy, quit Nimbra and delete its folder (and the `NIMBRA_HOME` folder, if you set one). That removes your mail and settings with it. Then delete the `nimbra` entries in Windows Credential Manager.
 
 </TabContent>
 <TabContent title="Linux">

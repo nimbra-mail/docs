@@ -59,7 +59,9 @@ Nimbra downloads the new version and keeps it only if its checksum matches, it i
 
 Nimbra downloads the new installer, checks its checksum and Nimbra's signature, and runs it silently after Nimbra quits.
 
-Only a copy that Nimbra's installer put in place updates itself.
+A [portable copy](/install) updates itself too: Nimbra downloads the signed new version into its folder and swaps in the new `nimbra.exe` when it quits. If it can't write to that folder, it tells you a new version is out, and you download it yourself.
+
+Any other copy of `nimbra.exe` doesn't update itself.
 
 </TabContent>
 <TabContent title="Linux">

@@ -1,0 +1,128 @@
+---
+title: "Notifications and background checks"
+description: "How Nimbra for Android checks for mail while open and in the background, its notifications and buttons, snooze returns and the badge."
+date: "2026-12-21"
+category: "Settings"
+categoryOrder: 3
+categoryIcon: "settings"
+order: 1
+navIcon: "bell"
+---
+
+# Notifications and background checks
+
+Nimbra tells you about new mail with one quiet notification for each new conversation. How soon it knows depends on whether Nimbra is open: while it's open, new mail shows up within seconds; while it's closed, Android lets Nimbra check in the background from time to time.
+
+<Callout type="info">
+
+Nimbra for Android doesn't have push notifications yet, so it can't learn about new mail the moment it arrives while it's closed. Until it does, a background check covers it, at most every 15 minutes.
+
+</Callout>
+
+## While Nimbra is open
+
+When Nimbra is on screen, it checks every account's inbox and counts, then watches the account you're looking at for changes. **Check for mail** in Settings sets how often it looks:
+
+| Choice | |
+|---|---|
+| **10 seconds** | |
+| **30 seconds** | Default |
+| **1 minute** | |
+| **5 minutes** | |
+
+**Nimbra checks this often while it's open. When it's closed, Android decides when to check.** You can always pull down a list to check now.
+
+If the connection drops, Nimbra tries again after a few seconds, and shows **OFFLINE** only once it's sure you're offline. What's on the phone stays readable, and it catches up when you're back.
+
+## In the background
+
+When Nimbra is closed, Android runs a background check for it at most every 15 minutes, and only with a network connection. Each check:
+
+- Looks for new mail and sends notifications.
+- Brings back conversations whose snooze is over.
+- Sends what's waiting: scheduled messages and messages you sent offline.
+- Removes notifications for mail you've read elsewhere.
+- Updates the badge.
+
+Nimbra also asks for one extra check at the next thing that's due (a snooze ending, a message scheduled with Send later), though never sooner than a minute away.
+
+<Callout type="warning">
+
+Android decides when background checks actually run. The phone resting with its screen off, battery saver, or a phone maker's own battery settings can delay them, sometimes for a long time. If mail or scheduled messages are late, see [Troubleshooting](/android/troubleshooting#notifications-are-late-or-missing).
+
+</Callout>
+
+## Turn on notifications
+
+The first time new mail arrives while Nimbra is open, it asks: **Know when mail arrives**. **One quiet notification for each new conversation, with the sender and subject. Mark it done or read right from there. Blocked senders never notify.**
+
+- **Turn on notifications** turns them on. On Android 13 and later, Android then asks for permission; tap **Allow**.
+- **Not now** leaves them off. Nimbra asks only once; you can turn them on later in **Settings › Notifications** (and, if Android was told no, in Android's settings for Nimbra).
+
+## What a notification shows
+
+Each new conversation gets its own notification with the sender, the subject and the first words of the message. Expand it to read more. When Nimbra finds the sender's picture, it shows that too.
+
+- Notifications are grouped by account.
+- You're notified once per conversation, never twice for the same one.
+- When many arrive at once, the extra ones are summed up as, for example, **4 more new messages**.
+- Mail from [blocked senders](/android/blocking) never notifies.
+- A notification goes away by itself when you read the conversation, in Nimbra or on another device.
+
+Tap a notification to open the conversation (Nimbra switches to its Space if needed).
+
+### Notification buttons
+
+Press a notification (or expand it) to use its buttons without opening Nimbra:
+
+| Button | Default | What it does |
+|---|---|---|
+| **Done** | On | Marks the conversation done |
+| **Mark as read** | On | Marks it read |
+| **Delete** | Off | Moves it to Trash |
+
+Choose which buttons appear in **Settings › Notifications › NOTIFICATION BUTTONS**.
+
+<Callout type="note">
+
+The buttons work only while your phone is unlocked. On the lock screen, Android asks you to unlock first, so nobody else can act on your mail.
+
+</Callout>
+
+## Notification settings
+
+Open **Settings › Notifications**. The Settings home page shows **On** or **Off** beside it.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Notify me about new mail** | On | Turns new-mail notifications on or off |
+| **Notify about** | **Inbox** | **Inbox**, or **All folders**: also mail your filters put in your own folders and labels. Never Spam, Trash or Sent. |
+| **Play a sound** | On | Off posts notifications silently |
+| **Badge app icon** | On | Lets the launcher show a count on Nimbra's icon |
+| **Badge counts** | **Inbox** | **Inbox**, or **All folders** to count your own folders and labels too |
+| **FROM** | Each account on | A switch for each account |
+| **NOTIFICATION BUTTONS** | Done and Mark as read on | See [Notification buttons](#notification-buttons) |
+
+Turning an account off under **FROM** stops its notifications on this phone, but Nimbra still checks it, so you don't get a flood when you turn it back on. To quiet a whole group of accounts, [mute a Space](/android/spaces#change-a-space).
+
+### Sound and importance
+
+Nimbra's notifications use its own chime, in an Android notification channel called **New mail**. To change the sound, the vibration, or how the notification appears, open Android's settings for Nimbra (touch and hold a notification, or go to Android **Settings › Apps › Nimbra › Notifications**) and change the **New mail** channel there.
+
+## Snooze returns
+
+When a [snooze](/android/snooze-and-reminders) ends, Nimbra brings the conversation back and notifies you: **Back from snooze**, or **No reply yet** for a reminder, with the subject.
+
+Nimbra sets an alarm for each one so it comes on time, even while Nimbra is closed:
+
+- Where Android allows Nimbra exact alarms, it comes at the minute you chose.
+- Where it doesn't, Android may hold it for a few minutes, especially while the phone rests.
+- After a restart, Nimbra sets its alarms again at its next background check. If one was missed, it shows when the conversation comes back.
+
+## The badge
+
+Android doesn't let apps put a number on their icon directly. The number your launcher shows comes from Nimbra's notifications, so:
+
+- Whether there is a badge, and whether it's a number or a dot, depends on your launcher.
+- With no Nimbra notification showing, most launchers show no number.
+- A [muted Space](/android/spaces#change-a-space) adds nothing to the badge.

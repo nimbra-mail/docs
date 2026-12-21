@@ -1,0 +1,246 @@
+---
+title: "Privacy and security"
+description: "What Nimbra keeps on your computer, how it is locked, and exactly what leaves your device."
+date: "2026-12-21"
+category: "Privacy and security"
+categoryOrder: 8
+order: 1
+categoryIcon: "shield"
+navIcon: "shield"
+---
+
+# Privacy and security
+
+Nimbra is private by default. It talks to your mail provider directly, keeps your mail on your computer in an encrypted store, and keeps every password and sign-in in your system's own secret store. Nimbra has no server of its own that sees your mail. This page explains what is kept where, what leaves your device and when, and how to remove what Nimbra keeps.
+
+## The short version
+
+<Columns cols={2}>
+<Card title="Encrypted on disk" icon="lock">
+    Everything Nimbra keeps from your mail is locked with a key that lives only in your Keychain, Windows Credential Manager or login keyring.
+</Card>
+<Card title="Sign-ins in the secret store" icon="key-round">
+    Passwords, app passwords, API tokens and sign-ins are never written to a file, a log or a backup.
+</Card>
+<Card title="Only what it needs" icon="shield-check">
+    Nimbra asks to read, organise and send. Deleting forever asks once, when you first need it.
+</Card>
+<Card title="Mail is shown safely" icon="eye-off">
+    Scripts in emails never run, links open in your browser, and remote images are your choice.
+</Card>
+</Columns>
+
+You can read these same four points at the bottom of **Settings › Privacy & Security**.
+
+## Your mail on this computer
+
+### The encrypted store
+
+Nimbra keeps a copy of your mail so it opens and searches quickly, also offline (see [Sync and offline](/sync-and-offline)). Everything it keeps is encrypted: messages and their text, the search index, counts, changes waiting to go out, snoozes, address suggestions, pictures, other people's S/MIME certificates and anything read from Apple Contacts.
+
+- The first time Nimbra runs, it makes a 256-bit key and puts it in your system's secret store. The key never leaves it.
+- Each account's mail is kept in its own database, encrypted with AES-256.
+- Everything else Nimbra keeps is in files encrypted with ChaCha20-Poly1305.
+
+Without the key from this computer's secret store, the files, or a backup of them, can't be read.
+
+### Where the key and your sign-ins are kept
+
+| System | Secret store |
+|---|---|
+| macOS | The Keychain |
+| Windows | Windows Credential Manager |
+| Linux | The login keyring, through the Secret Service (GNOME Keyring, KWallet or KeePassXC) |
+
+The entries are under the name `nimbra`. Each account's password, app password, API token or sign-in goes there when you add it, never into a file. See [Linux notes](/linux#the-keyring) for what Linux needs.
+
+<Callout type="note">
+If the secret store can't be read (it is locked, or it asks for permission behind another window), Nimbra waits and says so. A secret store that can't be read never makes Nimbra delete anything. See [Troubleshooting](/troubleshooting#keychain-and-keyring).
+</Callout>
+
+### Where your data is
+
+<Tabs>
+<TabContent title="macOS">
+
+| What | Folder |
+|---|---|
+| Mail and settings | `~/Library/Application Support/Nimbra` |
+| Cache | `~/Library/Caches/Nimbra` |
+| Log | `~/Library/Logs/Nimbra` |
+
+</TabContent>
+<TabContent title="Windows">
+
+| What | Folder |
+|---|---|
+| Mail and settings | `%APPDATA%\Nimbra` |
+| Cache and log | `%LOCALAPPDATA%\Nimbra\Cache` |
+
+</TabContent>
+<TabContent title="Linux">
+
+| What | Folder |
+|---|---|
+| Mail and settings | `~/.local/share/nimbra` (or your `XDG_DATA_HOME`) |
+| Cache and log | `~/.cache/nimbra` |
+
+</TabContent>
+</Tabs>
+
+### How much mail is kept
+
+**Settings › Privacy & Security › Keep mail on this Mac for** (PC or computer on Windows and Linux) sets how far back Nimbra keeps mail: 1 week, 1 month, 3 months, 6 months, **1 year** (the default), 2 years, 5 years or Everything. Mail older than that is removed from your computer and stays on the server. Each account can have its own choice on its page in **Settings › Accounts**. The details, and the download progress, are on [Sync and offline](/sync-and-offline).
+
+**Used on this Mac** shows how many messages are kept across your accounts and how much space they take.
+
+## Sign-ins and permissions
+
+- **Google**: Nimbra asks to read, organise and send your mail, and for your basic profile. It asks for Google's full mail access only the first time you delete something forever, and opens your browser so you can allow it. Gmail added with an app password works over IMAP and SMTP instead. See [Add your accounts](/add-accounts).
+- **Microsoft**: Nimbra asks for access to your mail over IMAP, to send over SMTP, and to read your profile for your photo. If your organization has turned off sending over SMTP, signing in again asks to send through Microsoft instead.
+- **Fastmail**: an API token you make yourself, which you can revoke at Fastmail at any time.
+- **Other servers**: your password or an app password, checked over an encrypted connection.
+
+Every connection to a mail server and every sign-in uses TLS, and certificates are always checked. The only exception is a certificate you choose to trust for a program on your own computer, such as Proton Mail Bridge.
+
+<Callout type="warning">
+Signing out of an account in Nimbra removes it from this computer, but does not end Nimbra's access at Google, Microsoft or Fastmail. That is on purpose: ending it at Google would also sign the account out of Nimbra on your other devices. To end it, use your provider's own security page. See [Manage accounts](/manage-accounts).
+</Callout>
+
+## Reading mail safely
+
+- Scripts in emails never run.
+- Links open in your browser, not inside Nimbra.
+- **Remote images** can tell a sender that you opened their mail. They load by default; turn off **Settings › Reading › Load remote images** to hide them until you choose **Load images** in a message. You can also let chosen senders always load theirs. See [Remote images and dark emails](/remote-images).
+- **Sender pictures** come from sources you choose in **Settings › Appearance › Profile Pictures**. Business Logos is on by default and shows a company's logo only on mail proven to come from it. Gravatar, Website Icons and Google Icons are off; each one's description says who learns what when it is on. See [Appearance](/appearance).
+- **Encrypted DNS** (**Settings › Privacy & Security › Profile Pictures**, on by default) sends picture lookups to 1.1.1.1 over HTTPS, so your network can't see which senders' pictures are looked up.
+- **Blocked senders**: their mail goes straight to the Blocked label, marked read, and never notifies. See [Block and unsubscribe](/blocking-and-unsubscribe).
+
+## What leaves your device
+
+Nimbra connects to the places below, and only for the reason given.
+
+| What | Goes to | When |
+|---|---|---|
+| Your mail, sign-in and changes | Your own mail provider | While Nimbra runs, over TLS |
+| Server lookup for a new address | The address's own domain, its DNS records, and Thunderbird's public list of providers | When you add an account under **Another address** |
+| Remote images in emails | The sender's image servers | When an email with remote images is shown and images load |
+| Sender picture lookups | 1.1.1.1 (encrypted DNS), and the picture sources you turned on | When a sender's picture is looked up |
+| Your account's photo | Google or Microsoft | To show the provider's photo for your account |
+| Update check | nimbra.me (Mac and Linux) or Nimbra's releases on GitHub (Windows) | A minute after launch, then every few hours, with **Update automatically** on. The check sends nothing but the request. See [Updates](/updates). |
+| One anonymous usage count | PostHog, in the EU | Once per launch, with **Anonymous usage counts** on (below) |
+| Your email address, for news | nimbra.me | Only if you choose **Keep me posted** (below) |
+| Text for writing help | The provider you choose | Only with writing help turned on and set up (below) |
+| Mail an assistant reads | That assistant's provider | Only with assistants turned on, for accounts you allow (below) |
+| A diagnostics report | Whoever you send it to | Only when you send or copy it yourself. See [Troubleshooting](/troubleshooting#diagnostics). |
+
+### Anonymous usage counts
+
+**Settings › Privacy & Security › Anonymous usage counts** is on by default. Each launch sends one count, so the project knows how many people use Nimbra. This is all of it:
+
+- The Nimbra version.
+- The system (macOS, Windows or Linux) and its major version. On Linux, that is the distribution and its version, such as Ubuntu 26.04.
+- Whether this is the first launch on this computer today.
+- A random ID made new for this one count, so two launches can't be linked.
+
+There is no lasting ID, no address and nothing about your accounts or mail. No person profile is kept, and location lookup from your IP address is turned off. The count goes to PostHog's EU servers. The day of your last launch is kept on your computer to work out "first today", and is never sent.
+
+If you are offline, the count is skipped. Turn the switch off and nothing is sent at all.
+
+### The news question
+
+A minute into your third launch, Nimbra asks once: **Want news about new features?** Choosing **Keep me posted** sends only the address you pick to nimbra.me, for a few notes a year. **No thanks**, or closing the window, sends nothing. You can find the question again in **Settings › About › Get Nimbra news**.
+
+### Writing help and assistants
+
+Both are off until you turn them on.
+
+- **Writing help** sends the text you ask it to work on to the model provider you choose in **Settings › AI**, or keeps it on your computer with a local model. For a summary or a reply, it sends the subject and each message's sender name, date and text, never addresses, attachments or pictures. The first time you use a provider that isn't on your computer, Nimbra tells you what it sends and asks once. Nothing is kept. See [Writing help](/writing-help).
+- **Assistants** (MCP) let an app such as Claude Desktop, Claude Code or Cursor work with your mail. Each account shares nothing until you give it a level, Nimbra asks you before anything is sent, and mail an assistant reads goes to that assistant's provider. See [Assistants (MCP)](/assistants).
+
+## Apple Contacts
+
+<Badge color="purple" size="sm">macOS</Badge>
+
+On a Mac, Nimbra can use the contacts on your Mac. Turn on **Settings › Privacy & Security › Contacts › Apple Contacts** (it is off until you do). The first time, macOS asks whether Nimbra may read your contacts.
+
+With it on, Nimbra:
+
+- suggests addresses from your contacts as you write,
+- finds people from your contacts in search,
+- shows a contact's photo on their mail, when the mail passes its sender's check,
+- uses the photo on your own card as an account's picture when your provider has none.
+
+Your contacts are read on this Mac and never sent anywhere. Nimbra reads them again after they change, and when it comes to the front (at most every 15 minutes).
+
+The row says how it is going:
+
+| You see | What to do |
+|---|---|
+| A count, such as "214 contacts with an email address." | Nothing: it is working. |
+| "Nimbra needs your permission to read your contacts." | Click **Allow Access**. |
+| "Nimbra is not allowed to read your contacts. You can allow it in System Settings." | Click **Open System Settings** and allow Nimbra under Contacts. |
+| "Your contacts could not be read." | Click **Try Again**. |
+| "Apple Contacts is not available on this Mac." | Nothing can be done from Nimbra. |
+
+What Nimbra keeps from your contacts is deleted when you turn Apple Contacts off, take the permission away, use **Clear all**, or sign out of your last account.
+
+Nimbra never syncs contacts from Google, Microsoft or any server. On every system, address suggestions also come from the people in your mail; see [Writing a message](/compose).
+
+## Removing what Nimbra keeps
+
+There is no single erase button. Choose how much to remove:
+
+| To remove | Do this | You stay signed in |
+|---|---|---|
+| One account's kept mail | **Settings › Accounts**, click the pencil, then **Storage › Clear this account's mail** | Yes |
+| All kept mail, sender pictures, address suggestions and Apple Contacts data | **Settings › Privacy & Security › Clear mail kept on this Mac › Clear all** | Yes |
+| An account and everything kept for it | **Settings › Accounts › Sign out** | No |
+
+Both clear buttons ask for a second click (**Click again to clear**). Your mail stays on the server and downloads again as needed. Clearing one account leaves your other accounts, sender pictures, Apple Contacts and your chosen account picture alone. **Clear all** also clears accounts that are turned off, and turns Apple Contacts off.
+
+**Signing out** deletes the account's sign-in, password or token, its S/MIME certificate, and all its kept mail from this computer. Its mail on the server, and your other accounts, stay as they are. See [Manage accounts](/manage-accounts).
+
+### Uninstalling
+
+Uninstalling Nimbra keeps your data on every system, so a reinstall picks up where you left off. To remove everything:
+
+<Steps>
+<Step title="Sign out of your accounts">
+
+In **Settings › Accounts**, sign out of each account. This removes their sign-ins from your secret store and their mail from your computer.
+
+</Step>
+<Step title="Uninstall Nimbra">
+
+Use your system's usual way. See [Install Nimbra](/install).
+
+</Step>
+<Step title="Delete the data folders">
+
+Delete the folders listed under [Where your data is](#where-your-data-is). With Homebrew on a Mac, `brew uninstall --zap nimbra` removes them for you.
+
+</Step>
+<Step title="Delete the key">
+
+Remove the remaining entries named `nimbra` from the Keychain (Keychain Access), Windows Credential Manager, or your login keyring (for example with Seahorse or KWallet Manager).
+
+</Step>
+</Steps>
+
+## Related
+
+<Columns cols={2}>
+<Card title="S/MIME" icon="file-key" href="/smime">
+    Sign and encrypt mail with your own certificate.
+</Card>
+<Card title="Backup and moving computers" icon="archive" href="/backup">
+    What a settings backup holds, and what it never does.
+</Card>
+<Card title="Remote images and dark emails" icon="image" href="/remote-images">
+    Choose when images from senders' servers load.
+</Card>
+<Card title="Troubleshooting" icon="life-buoy" href="/troubleshooting">
+    Keychain prompts, sign-in problems and the diagnostics report.
+</Card>
+</Columns>

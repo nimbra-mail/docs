@@ -1,0 +1,200 @@
+---
+title: "Add your accounts"
+description: "Sign in to Gmail, Microsoft, iCloud, Fastmail or any other address in Nimbra on iPhone and iPad."
+date: "2026-12-21"
+category: "Get started"
+categoryOrder: 1
+order: 2
+navIcon: "user-plus"
+---
+# Add your accounts
+
+Nimbra signs in with your provider and keeps your mail on this iPhone or iPad, encrypted. You can add as many accounts as you like: Gmail, Microsoft, iCloud, Fastmail, Yahoo, Zoho or an address on your own domain.
+
+## The Welcome screen
+
+The first time you open Nimbra, the Welcome screen says: "Nimbra signs in with your provider. Your mail stays on this iPhone, encrypted." It has three buttons:
+
+| Button | What it does |
+|---|---|
+| **Continue with Google** | Opens the Gmail form, where you sign in with an app password (see below). |
+| **Continue with Microsoft** | Opens Microsoft's own sign-in page, for Outlook.com, Hotmail and Microsoft 365. |
+| **Use another address** | Opens the form for any other address (IMAP or JMAP). |
+
+Under them: "Private by default. No ads, no tracking."
+
+## Adding another account later
+
+Open **Add account** from any of these places:
+
+- The Inbox: tap your account picture at the top left, then **Add account**.
+- The Mailboxes tab: tap the account picture, then **Add account**.
+- **Settings › Accounts › Add account**.
+- Mailboxes › **Edit** › **Add account**.
+- An empty Space: **Add account** (the new account joins that Space, see [Spaces](/ios/spaces)).
+
+The **Add another inbox** sheet offers three cards:
+
+- **Google**: "Gmail, with an app password from your Google Account."
+- **Microsoft**: "Outlook.com, Hotmail and Microsoft 365. You sign in on Microsoft's page."
+- **Another address**: "Zoho, iCloud, Fastmail, Yahoo or your own domain. Nimbra finds the servers."
+
+A spinner shows on the card while Nimbra signs in.
+
+## Gmail
+
+While Google reviews Nimbra, **Continue with Google** opens a short **Gmail** form instead of Google's sign-in page. You add Gmail with an app password: a 16-letter password made in your Google Account, which works only for mail apps.
+
+<Callout type="info">
+
+The form explains this itself: "Google is still reviewing Nimbra. Until then, add Gmail with an app password. It takes a minute and needs 2-Step Verification on."
+
+</Callout>
+
+<Steps>
+<Step title="Turn on 2-Step Verification">
+
+Google offers app passwords only when 2-Step Verification is on in your Google Account.
+
+</Step>
+<Step title="Make an app password">
+
+Tap **Make an app password** in the form. It opens Google's App passwords page, where you name the password (for example "Nimbra") and copy the 16 letters Google shows. **Step by step** opens Nimbra's own guide.
+
+</Step>
+<Step title="Fill in the form">
+
+Type your address under **Email** and paste the 16 letters under **App password**. The eye button shows or hides what you typed.
+
+</Step>
+<Step title="Tap Sign in">
+
+Nimbra checks the password, then loads your mail for the first time.
+
+</Step>
+</Steps>
+
+If you type your normal Google password, Gmail refuses it and Nimbra says: "Use an app password from your Google Account, not your Google password."
+
+<Callout type="note">
+
+**Signed in with Google before?** Under **Sign in**, tap **Use Google sign-in** to sign in on Google's own page as you did before.
+
+</Callout>
+
+## Microsoft
+
+**Continue with Microsoft** opens Microsoft's page in the system's sign-in sheet. Sign in there, approve Nimbra, and you come back to your inbox. The sheet shares no cookies with Safari, and Nimbra never sees your Microsoft password.
+
+Outlook.com, Hotmail and Microsoft 365 accounts all sign in this way. New mail can arrive by push with nothing to set up (see [Notifications](/ios/notifications)).
+
+If you type a Microsoft address in the **Another address** form, Nimbra says: "This address signs in with Microsoft. Go back and choose Continue with Microsoft."
+
+## Another address (IMAP and JMAP)
+
+Use this for iCloud, Fastmail, Yahoo, AOL, Zoho, your own domain or any other mail service.
+
+<Steps>
+<Step title="Type your address and password">
+
+Fill in **Email** and **Password**. "With two-step sign-in on, use an app password. It is kept in the Keychain on this iPhone."
+
+</Step>
+<Step title="Let Nimbra look at the domain">
+
+When you leave the **Email** field, Nimbra checks whether your mail service offers JMAP, a modern mail protocol. If it does, the form changes (see below).
+
+</Step>
+<Step title="Tap Sign in">
+
+Nimbra shows "Finding the servers and checking the password…". It looks up well-known providers first, then your domain's own settings and mail records.
+
+</Step>
+<Step title="Wait for your mail">
+
+A loading page shows the address and what Nimbra is doing, then "Loading your mail for the first time…" until the inbox opens. If something is refused, the form comes back with the reason.
+
+</Step>
+</Steps>
+
+### Fastmail and other JMAP services
+
+- **Fastmail** signs in with an API token, not your password. The field becomes **API token**, with the note: "Fastmail signs in with an API token, not your password. Make one in Fastmail's settings and give it Mail access, and Email submission so Nimbra can send." **Make an API token** opens Fastmail's settings. Prefer your password? Tap **Use a password instead** to sign in over IMAP.
+- **Other JMAP servers**: "This server has JMAP. Sign in with your password, or an app password or API key if your mail service makes them." Tap **Use IMAP instead** to use IMAP. When you chose IMAP, **Use JMAP instead** (or **Use an API token instead**) switches back.
+
+The token or password is kept in the Keychain on this iPhone.
+
+### Entering the servers yourself
+
+If Nimbra can't find your servers it says "Nimbra could not find this account's servers. Check them below." You can also tap **Enter the servers yourself** at any time.
+
+| Section | Fields |
+|---|---|
+| **INCOMING (IMAP)** | **Server**, **Port**, **Security** (**SSL/TLS** or **STARTTLS**) |
+| **OUTGOING (SMTP)** | **Server**, **Port**, **Security** (**SSL/TLS** or **STARTTLS**) |
+| | **User name** ("Usually your address") |
+
+Your mail service's help pages list these values.
+
+### Certificates for another name
+
+Some servers present a certificate for a different name than the one you typed. Nimbra then says the certificate is for another name and offers **Use** with that name. Nimbra connects to that name and still checks the certificate as usual. If no name on the certificate can be used, Nimbra does not connect.
+
+### Services that need an app password
+
+Some providers take only an app password from mail apps. Nimbra tells you which, with a **How?** link to the steps:
+
+| Provider | What Nimbra says |
+|---|---|
+| Yahoo | "Yahoo takes only an app password here, not your Yahoo password. Make one in Yahoo's Account security settings and paste it in." |
+| AOL | The same, for AOL. |
+| iCloud | "iCloud takes only an app-specific password here, not your Apple Account password. Make one at account.apple.com, under Sign-In and Security, and paste it in." |
+| Gmail | "Use an app password from your Google Account, not your Google password." |
+
+<Callout type="note">
+
+**iCloud+ with your own domain:** iCloud signs in an address on your domain with your iCloud address. Nimbra opens the servers step with **User name** empty: type your iCloud address there (it ends in @icloud.com, @me.com or @mac.com) and use an app-specific password from account.apple.com.
+
+</Callout>
+
+A provider that lets mail apps in only through its own sign-in page, other than Google and Microsoft, can't be added yet. Nimbra says so.
+
+### Other messages
+
+| Message | What to do |
+|---|---|
+| "The server did not take that password. Check it, or use an app password." | Retype it, or make an app password. |
+| "Nimbra could not reach the server. Check your connection and the server's name." | Check you are online and the server name is right. |
+| "The server did not take that API token. Check it, or make a new one." | Make a new token with Mail access. |
+
+## What each kind of account offers
+
+| | Gmail | Microsoft | IMAP | JMAP (Fastmail and others) |
+|---|---|---|---|---|
+| Sign-in | App password (Google's page if you signed in with Google before) | Microsoft's page | Password or app password | API token (Fastmail) or password |
+| Split Inbox | Yes | No | No | No |
+| Labels or folders | Labels | Folders | Folders | Labels |
+| Label colors kept | In Gmail | On this iPhone | On this iPhone | On this iPhone |
+| Send-as addresses | From Gmail's "Send mail as" | Typed in | Typed in | From the server, plus typed |
+| New mail | Push wakes Nimbra to check | Push notifications | Background checks | Background checks |
+| **Open in Gmail** | Yes | No | No | No |
+
+## After you sign in
+
+The inbox opens with a card above the tab bar, such as "Loading Gmail for the first time…", until your mail arrives. Inboxes you have seen before open at once from the device.
+
+To give the account a nickname, color, picture, signatures or extra addresses, open **Settings** and tap the account. See [Settings reference](/ios/settings#account-page). To sign out, use **Remove account** there: it signs out and deletes the account's mail from this iPhone. Its mail on the server stays as it is.
+
+<Accordion title="Why does Gmail need an app password?">
+
+Google reviews every app that asks for access to Gmail. Until that review is done for Nimbra, new Gmail accounts sign in with an app password. It gives Nimbra the same mail access, and you can revoke it in your Google Account at any time.
+
+</Accordion>
+
+<Accordion title="Where is my password kept?">
+
+In the Keychain on this device only. It is never written to a file and never synced. See [Privacy and security](/ios/privacy-and-security).
+
+</Accordion>
+
+On the desktop app, see [Add your accounts](/add-accounts).

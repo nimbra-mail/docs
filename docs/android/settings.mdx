@@ -1,0 +1,145 @@
+---
+title: "Settings reference"
+description: "Every setting in Nimbra for Android, where it is and what it does by default."
+date: "2026-12-21"
+category: "Settings"
+categoryOrder: 3
+order: 2
+navIcon: "sliders-horizontal"
+---
+
+# Settings reference
+
+This page lists every setting in Nimbra for Android, in the order Settings shows them, with its default. Settings are kept on the phone; to move them to another phone, see [Backup and new phones](/android/backup).
+
+## Open Settings
+
+Tap your account picture at the top left of the Inbox or Mailboxes, then **Settings**. On a tablet, **Settings** is at the foot of the sidebar.
+
+On a phone, Settings fills the screen as a sheet; on a tablet it opens as a page in the middle. Its pages open inside it, and back (or predictive back) takes you one page back. At the bottom: **Mail and sign-ins stay on this phone, encrypted.**
+
+## The Settings home page
+
+| Section | Setting | Default | What it does |
+|---|---|---|---|
+| **ACCOUNTS** | Each account | | Opens its [account page](#account-page) |
+| | **Add account** | | See [Add your accounts](/android/add-accounts) |
+| **Spaces** | | | Shows how many you have. See [Spaces](/android/spaces) |
+| **MAIL** | **Check for mail** | **30 seconds** | How often Nimbra checks while open: **10 seconds**, **30 seconds**, **1 minute** or **5 minutes** |
+| | **Notifications** | **On** | See [Notifications and background checks](/android/notifications) |
+| | **Blocked senders** | | See [Blocking senders](/android/blocking) |
+| **COMPOSING** | **Send new messages from** | Your first account | The account new messages come from on All inboxes and for email links from other apps. Shown with two or more accounts. |
+| | **Undo send** | **5 seconds** | **Off**, **5 seconds**, **10 seconds**, **20 seconds** or **30 seconds** |
+| | **Quote in replies** | On | Quotes the earlier message under your reply |
+| | **Done after reply or forward** | Off | Marks a conversation done when you send a reply or forward |
+| **SWIPE ACTIONS** | **Swipe right** | **Done** | See [Swipe actions](#swipe-actions) |
+| | **Swipe left** | **Snooze** | |
+| | **Full swipe left** | **Trash** | |
+| **BACKUP** | **Export…** and **Import…** | | See [Backup and new phones](/android/backup) |
+| **APP** | **Appearance** | **System** | See [Appearance](/android/appearance) |
+| | **Privacy & Security** | | See [Privacy and security](/android/privacy-and-security) |
+| | **About** | | Version, website, privacy policy and terms |
+
+**Send new messages from**: **Used on All inboxes and for links from other apps. On a single account, its own address is used.**
+
+### Swipe actions
+
+Each of **Swipe right**, **Swipe left** and **Full swipe left** can be **None**, **Done**, **Snooze**, **Trash**, **Read** or **Star**. **A full swipe runs the button at the edge.** Swipe left shows two buttons: the **Swipe left** action and, at the edge, the **Full swipe left** action. Your choices are kept on this phone. See [Inbox, swipes and selecting](/android/inbox#swipe-actions).
+
+## Account page
+
+Tap an account under **ACCOUNTS**.
+
+| Part | What it does |
+|---|---|
+| Picture | **Choose a picture** opens Android's photo picker (no photo permission needed). **Remove picture** goes back to the provider's photo, or initials. |
+| Name and address | The owner's name, and the address with its kind: **Gmail**, **Microsoft**, **IMAP**, **JMAP** or **Fastmail** |
+| **SPACE** | With Spaces only: the account's **Space**. **Its mail shows only while this Space is open.** |
+| **NAME** | **Name**: **Shown in Mailboxes and Settings instead of the domain. Never sent.** |
+| **COLOR** | **Tints what is selected in Mailboxes while this account is shown.** A dot in this color appears beside the account in lists. |
+| **SIGNATURES** | The account's signatures, with **Default** on the default one, and **New signature**. See [Signatures](#signatures). |
+| **Addresses** | The addresses you send from. See [Addresses](#addresses). |
+| **STORAGE** | **On this phone** shows how much the account's mail takes. **Clear this account's mail** frees it. |
+| **Remove account** | Signs out and deletes the account's mail from the phone |
+
+### Clear an account's mail
+
+**Clear this account's mail** asks first: **Frees about** (a size). **Its mail stays on the server and downloads again as needed. The account stays signed in.**
+
+### Remove an account
+
+**Remove account** asks **Remove** (the address)**?** with **Nimbra signs out of it and deletes its mail from this phone. Its mail on the server, and your other accounts, stay as they are.** Removing your last account takes you back to the Welcome screen.
+
+There's no separate Sign out: Remove account is how you sign out.
+
+### When an account is signed out
+
+If a provider ends an account's sign-in, its page shows how to sign in again:
+
+- **Google** or **Microsoft**: **Sign in again** opens the provider's page.
+- **IMAP or JMAP**: **SIGN IN AGAIN** takes the new password, or an app password. **The server stopped taking this account's password.** If the server refuses the new one, Nimbra keeps the old one.
+- **Fastmail**: paste a new API token. **Fastmail stopped taking this account's API token. Make a new one with Mail access, and Email submission so Nimbra can send.**
+
+Microsoft accounts added before Nimbra could read Microsoft photos show **Show your Microsoft photo**: **Sign in again so Microsoft shares it. Until then, you can choose a picture of your own.**
+
+## Signatures
+
+On an account's page, tap a signature to edit it, or **New signature** to make one. **New messages, replies and forwards from this account start with the default.**
+
+| Part | What it does |
+|---|---|
+| **Name** | What the signature is called in menus |
+| **Default for** the address | Makes it the account's default |
+| **Text**, **HTML**, **Preview** | Edit as formatted text, edit the HTML, or see how it looks |
+| Formatting bar | **Bold**, **Italic**, **Underline** and **Link** (**Add a link**) |
+| **Save** | Keeps your changes. Back leaves without saving. |
+| **Delete signature** | Asks first. **New messages can no longer use it. Messages already sent and drafts keep it as they are.** |
+
+**Links, tables and images from the web are kept. Scripts and forms are taken out when it is saved.** If a signature has HTML the text editor can't keep, Nimbra says so and offers **Edit in HTML**.
+
+In Compose, you can switch signatures or edit one for a single message. See [Writing and sending](/android/compose#signatures).
+
+## Addresses
+
+On an account's page, **Addresses** lists the addresses you can send from, under **SEND FROM**: **Main** (the account's own address), then its aliases. A row can show the name, **Replies go to** an address, or **May be treated as spam**, and where the address comes from (**From Gmail**, **From Fastmail**, **From server**, or **Via** a sending server).
+
+<Tabs>
+<TabContent title="Gmail">
+
+  Gmail's addresses come from **Send mail as** in Gmail's settings. **These come from Send mail as in Gmail and stay in step with it. Tap an address to see how Gmail sends it and choose the signature it starts with.** To add or change one, tap **Open Gmail settings**.
+
+  If Gmail sends an address from its own servers, Nimbra warns that some recipients may treat it as spam, and how to fix it in Gmail.
+
+</TabContent>
+<TabContent title="JMAP and Fastmail">
+
+  Addresses from your mail service's identities are listed from the server and changed there. You can add more with **New address**; they go out through the account's server, so the server has to allow them.
+
+</TabContent>
+<TabContent title="IMAP and Microsoft">
+
+  Tap **New address**, type the **Address** and a **Name** (optional), and tap **Add address**. **The name people see with this address. Mail you send from it goes out through this account's server.** The server has to allow sending from it. Swipe left on an address for **Remove address**.
+
+</TabContent>
+</Tabs>
+
+Tap an address for its page:
+
+- **SENDING**: **Sent by**, **Replies go to**, and **New messages** (**Start from it**, to make it the address new messages start from).
+- **SIGNATURE**: **Account default**, **No signature**, or one of the account's signatures. For Gmail, **Use Gmail's signature** adds the signature Gmail keeps for that address.
+
+## Notifications
+
+See [Notifications and background checks](/android/notifications#notification-settings) for every setting on this page.
+
+## Appearance
+
+See [Appearance](/android/appearance) for theme, colors, Inbox zero, layout, reading and profile pictures.
+
+## Privacy & Security
+
+See [Privacy and security](/android/privacy-and-security#privacy-and-security-settings) for clearing mail, Contacts and anonymous usage counts.
+
+## About
+
+Shows **Nimbra** with **Version** and **Engine** numbers, and links to **Visit website**, **Privacy** and **Terms** on nimbra.me.

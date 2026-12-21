@@ -1,0 +1,195 @@
+---
+title: "Settings reference"
+description: "Every setting in Nimbra on iPhone and iPad, what it does, and its default."
+date: "2026-12-21"
+category: "Settings"
+categoryOrder: 3
+order: 2
+navIcon: "sliders-horizontal"
+---
+# Settings reference
+
+This page lists every screen in Nimbra's Settings, with what each setting does and its default. Open Settings from your account picture in the Inbox or the Mailboxes tab, or from **Settings** at the foot of the iPad sidebar. Close it with **✕**.
+
+## The main screen
+
+| Section | What's there |
+|---|---|
+| **ACCOUNTS** | Each account (tap for its page) and **Add account**. |
+| **Spaces** | Your Spaces, with how many you have. See [Spaces](/ios/spaces). |
+| **MAIL** | **Check for mail**, **Notifications**, **Blocked senders**. |
+| **COMPOSING** | **Send new messages from**, **Undo send**, **Quote in replies**, **Done after reply or forward**. |
+| **SWIPE ACTIONS** | **Swipe right**, **Swipe left**, **Full swipe left**. |
+| **BACKUP** | **Export…** and **Import…**. |
+| **APP** | **Appearance**, **Privacy & Security**, **About**. |
+
+## Mail
+
+| Setting | Choices | Default |
+|---|---|---|
+| **Check for mail** | **10 seconds**, **30 seconds**, **1 minute**, **5 minutes** | **30 seconds** |
+| **Notifications** | Opens notification settings. See [Notifications](/ios/notifications). | On |
+| **Blocked senders** | Opens the blocked list. See [Blocking senders](/ios/blocking). | |
+
+"Nimbra checks this often while it's open. When it's closed, iOS decides when to check."
+
+## Composing
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Send new messages from** | The account new messages start from in **All inboxes** and for links from other apps. Shown with more than one account. | |
+| **Undo send** | How long you have to take a message back: **Off**, **5 seconds**, **10 seconds**, **20 seconds**, **30 seconds**. | **5 seconds** |
+| **Quote in replies** | Includes the message you answer. | On |
+| **Done after reply or forward** | Marks a conversation done once your reply or forward to it is sent. | Off |
+
+See [Writing and sending](/ios/compose).
+
+## Swipe actions
+
+| Setting | Default |
+|---|---|
+| **Swipe right** | **Done** |
+| **Swipe left** | **Snooze** |
+| **Full swipe left** | **Trash** |
+
+Each can be **Done**, **Snooze**, **Trash**, **Read**, **Star** or **None**. "A full swipe runs the button at the edge." Kept on this device. See [swipe actions](/ios/inbox#swipe-actions).
+
+## Account page
+
+Tap an account in **ACCOUNTS**.
+
+| Part | What it does |
+|---|---|
+| Picture | Tap to choose a picture from Photos (**Choose a picture**); **✕** removes it. It's kept on this iPhone and never sent. |
+| **SPACE** | The Space it belongs to (with Spaces). "Its mail shows only while this Space is open." |
+| **NAME** | A nickname, shown in Mailboxes and Settings instead of the domain. Never sent. |
+| **COLOR** | Tints what's selected in Mailboxes while this account is shown, and its bar with **Account colors**. |
+| **SIGNATURES** | The account's signatures, the default marked, and **New signature**. |
+| **Addresses** | Addresses you send from. See below. |
+| **Sign in again** | Shown when the account was signed out. |
+| **STORAGE** | How much it keeps **On this iPhone**, and **Clear this account's mail**. |
+| **Remove account** | Signs out and deletes its mail from this iPhone. |
+
+- **Sign in again**: for Google and Microsoft, Nimbra opens the provider's page. For IMAP and JMAP, type the password or API token. Until then the account says "This account was signed out. Sign in again to keep getting mail."
+- **Show your Microsoft photo**: older Microsoft sign-ins offer **Sign in again** to show your Microsoft photo.
+- **Clear this account's mail** frees space: "Its mail stays on the server and downloads again as needed. The account stays signed in."
+- **Remove account** asks first: "Nimbra signs out of it and deletes its mail from this iPhone. Its mail on the server, and your other accounts, stay as they are." Removing your last account takes you back to Welcome.
+
+### Signatures
+
+Tap a signature, or **New signature**, to open the editor:
+
+- **Name** (up to 60 characters).
+- **Default for** the account: new messages, replies and forwards from it start with the default.
+- **Text**, **HTML** or **Preview**. Text has **Bold**, **Italic**, **Underline** and **Link**. If a signature has HTML the text editor can't keep, Nimbra asks you to edit it in HTML.
+- "Links, tables and images from the web are kept. Scripts and forms are taken out when it is saved."
+- **Delete signature**: "New messages can no longer use it. Messages already sent and drafts keep it as they are."
+
+### Addresses
+
+**SEND FROM** lists the account's own address (**Main**), then its other addresses with where they come from.
+
+<Tabs>
+<TabContent title="Gmail">
+
+Addresses come from **Send mail as** in Gmail and stay in step with it. **Open Gmail settings** goes to Gmail's settings to add one. Tap an address to see how Gmail sends it, who replies go to, and the signature it starts with. **Use Gmail's signature** brings in the signature you set in Gmail.
+
+If Gmail sends an address from its own servers, Nimbra warns "May be treated as spam" and explains how to fix it in Gmail.
+
+</TabContent>
+<TabContent title="Other accounts">
+
+Tap **New address** and type the **Address** and, if you like, a **Name**: "The name people see with this address. Mail you send from it goes out through this account's server." Swipe left on an address to remove it.
+
+JMAP accounts also list the addresses the server knows ("From server" or "From Fastmail").
+
+</TabContent>
+</Tabs>
+
+Each address can start with its own signature: **Account default**, **No signature**, or one of yours.
+
+## Appearance
+
+| Setting | Choices | Default |
+|---|---|---|
+| **THEME** | **System**, **Light**, **Dark** | **System** |
+| **COLORS** | **Nimbra**, **Mono**, **One**, **Nord**, **JetBrains**, **Meridian** | **Nimbra** |
+| **INBOX ZERO** | **Sun and moon**, **Classic** | **Sun and moon** |
+
+"System follows your iPhone." Each color theme comes in light and dark; it changes the accent, buttons, darkened emails and editor text. The theme is also on the sun button in Mailboxes.
+
+### Layout
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Mail text size** | **Small**, **Default**, **Large**, **Extra large**. "Text size is for the text of emails." | **Default** |
+| **Inbox type** | **Default**, or **Starred first** (starred conversations on top). | **Default** |
+| **Newest message first** | Shows the newest message at the top of a conversation. | Off |
+| **Subject on its own line** | Gives the subject its own line in lists. | On |
+| **Account colors** | A color bar on rows in **All inboxes**. Shown with more than one account. | Off |
+| **Profile Pictures** | Where sender pictures come from. See below. | |
+
+### Reading
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Show original formatting** | Shows mail as its sender designed it. | On |
+| **Darken emails in dark theme** | Gives light emails a dark page. | On |
+| **Load remote images** | Loads images from the web in mail. | On |
+| **Show images in reader mode** | Shows images in reader view. | On |
+| **Always load images from** | Senders whose images always load. Swipe to remove one. | None |
+| **Mark as read** | **When opened**, **After 2 seconds**, **Manually**. | **When opened** |
+
+See [Reading mail](/ios/reading).
+
+### Profile pictures
+
+**Settings › Appearance › Profile Pictures** lists where pictures come from, tried from top to bottom. Drag to change the order; switch each on or off.
+
+| Source | What it is | Default |
+|---|---|---|
+| **Apple Contacts** | The photo on a person's card in your contacts. Read on this iPhone and never sent anywhere. Listed while Apple Contacts is on. | |
+| **Business Logos** | A company's own logo, only on mail proven to come from it. | On |
+| **Gravatar** | The picture people set on Gravatar. Gravatar gets a hash of their address, which can be matched to it, and your IP address. | Off |
+| **Website Icons** | The icon of the sender's company website. That website sees your IP address. | Off |
+| **Google Icons** | The same icon as Google keeps it. Google sees the sender's domain and your IP address. | Off |
+
+Pictures are only shown on mail that proves where it comes from (logos) or at least doesn't fail that check (others). They're kept encrypted on the iPhone.
+
+Your own accounts show the picture you chose, else your Gmail or Outlook photo, your own contact card, or Gravatar.
+
+## Backup
+
+Move your settings to a new iPhone, or between the desktop app and your iPhone.
+
+- **Export…** saves one file: "Preferences, accounts, signatures, addresses and label colors, in one file. Passwords, sign-ins and mail stay out. The file is not encrypted." Keep it somewhere safe.
+- **Import…** opens a file and shows what it will do: **ACCOUNTS ON THIS IPHONE**, **ADDED, SIGNED OUT**, and **NOT ON THIS IPHONE**, and whether its Spaces replace yours. Tap **Replace** to apply it. Accounts that aren't on this iPhone are added signed out: sign in to each in **Settings › Accounts**.
+
+The iPhone's own settings travel in the file too: theme and colors, Inbox type, account colors, the Inbox zero look, swipe actions, notification sound and buttons, per-account notifications, and your snooze time and **Only if nobody replies** choice. A backup made on the desktop app works too, and leaves these iPhone-only settings as they are.
+
+<Callout type="warning">
+
+The backup file isn't encrypted. It has no passwords or mail, but it does have your addresses and signatures.
+
+</Callout>
+
+## Privacy & Security
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Clear mail kept on this iPhone** | Deletes Nimbra's copy of your mail, with snoozes and reminders, blocked senders, address suggestions, profile pictures and messages waiting to send. Your mail stays on the server. | |
+| **Apple Contacts** | Suggests addresses, finds people in search and shows their photos, from the contacts on this iPhone. Nothing is sent anywhere. | Off |
+| **Anonymous usage counts** | Sends one count each time Nimbra opens, with the app and iOS versions. | On |
+
+See [Privacy and security](/ios/privacy-and-security).
+
+## About
+
+Nimbra's version and engine version, with **Visit website**, **Privacy** and **Terms**.
+
+## Not in Settings
+
+- **Language**: set it in the iPhone's **Settings › Nimbra › Language**. See [Accessibility, languages and keyboards](/ios/accessibility#language).
+- **Notification permission and Focus**: in the iPhone's **Settings › Notifications**.
+
+On the desktop app, see [Settings reference](/settings).

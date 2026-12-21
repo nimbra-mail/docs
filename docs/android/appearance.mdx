@@ -1,0 +1,93 @@
+---
+title: "Appearance"
+description: "Theme, color palettes, Inbox zero, text size, layout, how mail is shown, and where profile pictures come from on Android."
+date: "2026-12-21"
+category: "Settings"
+categoryOrder: 3
+order: 3
+navIcon: "palette"
+---
+
+# Appearance
+
+**Settings › Appearance** sets how Nimbra looks and how mail is shown: light or dark, a color palette, the Inbox zero sky, text size, and what happens with images. Everything here is kept on the phone.
+
+## Theme
+
+Under **THEME**, choose **System** (the default), **Light** or **Dark**. **System follows your phone.** The status and navigation bar icons follow Nimbra's theme.
+
+You can also change it from the sun button beside **Mailboxes**.
+
+## Colors
+
+Under **COLORS**, pick one of six palettes. **Each comes in light and dark, as Theme picks.**
+
+| Palette | |
+|---|---|
+| **Nimbra** | The default |
+| **Mono** | |
+| **One** | |
+| **Nord** | |
+| **JetBrains** | |
+| **Meridian** | |
+
+Nimbra uses its own palettes and doesn't take its colors from your wallpaper.
+
+## Inbox zero
+
+Under **INBOX ZERO**, choose what the empty inbox shows:
+
+- **Sun and moon** (the default): the sun from 6 AM to 6 PM and the moon at night, rising as the screen appears and higher or lower with the time of day, over the day's line.
+- **Classic**: **Inbox zero.** in large letters under a full starry sky, with the day's line below.
+
+Both have an aurora, glinting stars and the occasional falling star, and a different line for each day of the year. With Android's **Remove animations** on, the sky stays still.
+
+## Layout
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Mail text size** | **Default** | **Small**, **Default**, **Large** or **Extra large**. **Text size is for the text of emails.** The rest of Nimbra follows Android's font size. |
+| **Inbox type** | **Default** | **Starred first** puts starred conversations in a **STARRED** section at the top of the Inbox |
+| **Newest message first** | Off | Shows a conversation's latest message at the top |
+| **Subject on its own line** | On | Off puts the subject and preview side by side in lists |
+| **Account colors** | Off | A thin bar in each account's color on rows in All inboxes. Shown with two or more accounts. Accounts without a color get one of their own. |
+| **Profile Pictures** | On | Where senders' pictures come from. See [Profile pictures](#profile-pictures). |
+
+Set each account's color on its page in Settings (see [Settings reference](/android/settings#account-page)).
+
+## Reading
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Show original formatting** | On | Shows formatted mail as its sender designed it. Off shows every message in reader view. |
+| **Darken emails in dark theme** | On | Gives light-only mail a dark page in the dark theme |
+| **Load remote images** | On | Loads pictures from the web in messages. Off hides them until you choose **Load images**. |
+| **Show images in reader mode** | On | Shows images in reader view |
+| **Always load images from** | | Senders whose images always load (see below) |
+| **Mark as read** | **When opened** | **When opened**, **After 2 seconds** or **Manually** |
+
+**Original formatting shows mail as its sender designed it. Images can tell senders you opened their mail; tracking pixels are never loaded. Senders you trust can always load theirs. Turn off images in reader mode for plain reading: an email with images can still show them.**
+
+See [Reading mail](/android/reading#how-mail-looks) for how these show in a conversation.
+
+### Always load images from
+
+This lists senders, and **Everyone at this domain** entries, whose images always load even with **Load remote images** off. Swipe one away to remove it. **Only mail that proves it comes from them loads its images. To add a sender, open their message and choose Load images.** With none yet, it says **No senders yet.**
+
+## Profile pictures
+
+**Settings › Appearance › Profile Pictures** chooses where senders' pictures come from. Nimbra tries the sources from the top down; drag the handles to change the order, and use the switches to turn each on or off.
+
+| Source | Default | What it is, and what it shares |
+|---|---|---|
+| **Contacts** | On | **The photo on a person's card in your contacts. Read on this phone and never sent anywhere.** Needs **Contacts** on in Privacy & Security. |
+| **Business Logos** | On | **A company's own logo, only on mail proven to come from it.** |
+| **Gravatar** | Off | **The picture people set on Gravatar. Gravatar gets a hash of their address, which can be matched to it, and your IP address.** |
+| **Website Icons** | Off | **The icon of the sender's company website. That website sees your IP address.** |
+| **Google Icons** | Off | **The same icon as Google keeps it, for websites that turn apps away. Google sees the sender's domain and your IP address.** |
+
+Nimbra never looks up a picture for mail that fails its sender checks. When a source has no picture for someone, Nimbra waits a day before asking again. When no picture is found, the sender's initials show instead.
+
+### Your own picture
+
+Your account's picture is the one you chose on its Settings page, or else the photo from Gmail or Outlook, or else your initials. It shows on your account menu and on mail you sent.

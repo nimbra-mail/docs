@@ -1,0 +1,115 @@
+---
+title: "Remote images and dark emails"
+description: "Decide when emails may load pictures from the web, trust the senders you know, read without images, and keep light emails dark in the dark theme."
+date: "2026-12-21"
+category: "Reading"
+categoryOrder: 3
+order: 5
+navIcon: "image"
+---
+
+# Remote images and dark emails
+
+Many emails load their pictures from the sender's servers when you open them. That makes them look as designed, but it also tells the sender that you opened the email, when, and roughly from where. Nimbra lets you choose: load remote images for everyone, for nobody, or only for senders you trust. This page also covers reading without images and how emails look in the dark theme.
+
+## Load remote images
+
+**Settings › Reading › Load remote images** is on by default. Its note in Settings says why you might turn it off: "Images can tell senders you opened their mail."
+
+| Load remote images | What happens |
+| --- | --- |
+| **On** (default) | Emails load their pictures as soon as you open them. |
+| **Off** | Remote pictures stay hidden. A strip over the email says **Remote images are hidden to protect your privacy.** |
+
+With it off, click **Load images** in the strip to load the pictures of that conversation, this time only.
+
+<Callout type="note">
+  The reader view waits for **Load images** as well when remote images are off. Emails you open from a file (`.eml`) never load remote images until you click **Load images**, whatever this setting says. See [Files, links, source and printing](/emails-as-files).
+</Callout>
+
+## Always load images from a sender
+
+When you trust a sender, you can let their emails load pictures every time, even with **Load remote images** off.
+
+<Steps>
+<Step title="Open one of their emails">
+
+  With **Load remote images** off, open an email from the sender. The strip shows **Load images**.
+
+</Step>
+<Step title="Choose Always from">
+
+  Under **Load images**, click **Always from** followed by the sender's address (such as `news@example.com`) to trust that address, or followed by their domain (such as `example.com`) to trust everyone writing from it.
+
+</Step>
+<Step title="That's it">
+
+  Their pictures load now, and in every email from them from now on.
+
+</Step>
+</Steps>
+
+### Only for mail that proves who sent it
+
+Anyone can put a well-known address in an email's From line. So trusting a sender only loads pictures for mail that proves it comes from them (it passes the sender domain's DMARC check):
+
+| The email | What you see |
+| --- | --- |
+| Passes its sender's check | **Always from** buttons, and pictures load automatically once you trust the sender |
+| Can't be checked | **Always from** buttons, with **Nimbra couldn't verify this sender.** under them. Trusting it goes by the address alone. |
+| Fails its sender's check | **This email didn't pass its sender's check, so its images won't load automatically.** No **Always from** buttons. You can still click **Load images** for this email. |
+
+### Manage trusted senders
+
+**Settings › Reading › Always load images from** lists every address and domain you trust: "Their remote images load even with Load remote images off, when the email proves it comes from them." Click **Remove** beside one to stop trusting it. With nobody trusted yet, it says **No one yet**. The list holds up to 500 senders and domains.
+
+## Images in the reader view
+
+The [reader view](/reading#original-formatting-and-reader-view) shows emails as plain, calm text. You can leave images out of it entirely for distraction-free reading:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Settings › Reading › Show images in reader mode** | On | Off: "Turn off for plain reading. An email with images can still show them." |
+
+This is about readability, not privacy. With it off, a strip says **Images are hidden in reader mode.** with **Show images** for that conversation. With images shown, the strip reads **Images are shown in reader mode.** with **Hide images**. You can also use **Show images** or **Hide images** in the conversation's **More actions** (⋯) menu. The command palette's **Hide images in reader mode** and **Show images in reader mode** change the setting itself, for every email.
+
+The shortcut **Show or hide images in reader mode** has no key to start with. Give it one in [Change shortcuts and presets](/custom-shortcuts).
+
+<Callout type="info">
+  **Load remote images** still decides whether pictures are fetched from the web. With it off, the reader waits for **Load images** too, even when **Show images in reader mode** is on.
+</Callout>
+
+## Dark emails
+
+Most emails are designed for a white page. In Nimbra's dark theme, a bright email would glare. **Settings › Appearance › Darken emails in dark theme** (on by default, "Pictures keep their colours.") gives light emails a dark page and light text in the original view, while photos, logos and other pictures keep their own colors.
+
+### Show one email as it was sent
+
+If an email looks wrong darkened, open its own menu (**More actions for this message**, the ⋯ on the message's header) and use **Appearance** to show that one email light, as it was sent. Use it again to darken it. This item shows in the dark theme, when the email is in the original view.
+
+To turn darkening off for every email, turn off **Darken emails in dark theme**. Printed emails are always light. Darkening works on macOS, Windows and Linux. For the theme itself, see [Appearance](/appearance).
+
+## Profile pictures
+
+The pictures beside senders' names can come from several places, some of which see your IP address when Nimbra fetches a picture. You choose which in **Settings › Appearance › Profile Pictures**, and drag them into the order Nimbra tries them:
+
+| Source | Starts | What it shares |
+| --- | --- | --- |
+| **Apple Contacts** (macOS) | On, while Nimbra may read your contacts | Nothing: read on your Mac and never sent anywhere |
+| **Business Logos** | On | A company's own logo, only on mail proven to come from it |
+| **Gravatar** | Off | Gravatar gets a hash of the sender's address, which can be matched to it, and your IP address |
+| **Website Icons** | Off | The sender's company website sees your IP address |
+| **Google Icons** | Off | Google sees the sender's domain and your IP address |
+
+Business logos are used only for mail that passes its sender's check, and the other sources only for mail that doesn't fail it. See [Appearance](/appearance) and [Privacy and security](/privacy-and-security) for more.
+
+## Related
+
+<Columns cols={2}>
+<Card title="Reading a conversation" icon="mail-open" href="/reading">
+    Original and reader views, text size and more.
+</Card>
+<Card title="Privacy and security" icon="shield" href="/privacy-and-security">
+    What Nimbra keeps, sends and blocks.
+</Card>
+</Columns>

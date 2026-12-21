@@ -1,0 +1,125 @@
+---
+title: "Swipe actions"
+description: "Swipe a conversation with two fingers, or with the mouse, to mark it done, snooze it, delete it and more."
+date: "2026-12-21"
+category: "Reading"
+categoryOrder: 3
+order: 3
+navIcon: "move-horizontal"
+---
+
+# Swipe actions
+
+Swipe a row of the message list sideways to act on it without opening it, the way you would on a phone. Swiping right marks a conversation done, swiping left snoozes it or moves it to Trash, and you choose what each direction does. On a trackpad you swipe with two fingers; you can also turn on swiping with the mouse.
+
+## How a swipe works
+
+Put two fingers on the trackpad over a row and move them sideways:
+
+- **Swipe right** shows one button on the left of the row.
+- **Swipe left** shows two buttons on the right: the inner one beside the conversation, and the outer one at the edge.
+
+What happens next depends on how far you go:
+
+| How far | What happens |
+| --- | --- |
+| Less than half way | The row springs back. Nothing is done. |
+| Past half way | The row stays open on its buttons. Click one to run it. |
+| All the way (a full swipe) | The outermost action runs at once, and the row leaves the list. |
+
+So a full swipe right runs the **Swipe right** action, and a full swipe left runs the **Full swipe left** action. The inner left button (**Swipe left**) is only run by clicking it.
+
+Each button shows a short word under its icon, and its full name as a tooltip.
+
+## Choose what each swipe does
+
+Open **Settings › General › Swipe Actions**.
+
+| Setting | Detail in Settings | Default |
+| --- | --- | --- |
+| **Swipe right** | A full swipe runs it. | **Done** |
+| **Swipe left** | The button beside the conversation. | **Snooze** |
+| **Full swipe left** | The button at the edge. A full swipe runs it. | **Trash** |
+| **Swipe with the mouse** | Press a conversation and move sideways to swipe it. | Off |
+
+Each of the three swipes can be any of these:
+
+| Choice | What it does |
+| --- | --- |
+| **None** | Nothing: that swipe shows no button. |
+| **Done** | Marks the conversation done (archives it). |
+| **Snooze** | Opens the snooze menu to pick when it comes back. See [Snooze and reminders](/snooze-and-reminders). |
+| **Trash** | Moves it to Trash. |
+| **Read** | Marks it read, or unread if it is read already. |
+| **Star** | Stars it, or removes the star. |
+
+Your swipe choices are kept on this computer. They are included when you export your settings from **Settings › General › Backup**. See [Backup and moving computers](/backup).
+
+## Buttons change with the mailbox
+
+The buttons follow what makes sense for the conversation you swipe:
+
+| Your choice | Shows as | When |
+| --- | --- | --- |
+| **Done** | **Inbox** (Move to inbox) | The conversation is already done, such as in Done |
+| **Trash** | **Delete** (Delete forever) | You are in Trash. Nimbra asks before deleting it for good. |
+| **Read** | **Unread** (Mark as unread) | The conversation is read |
+| **Star** | **Unstar** (Remove star) | The conversation is starred |
+
+Every swipe that moves a conversation can be undone like any other action: press <Kbd>Z</Kbd> or <Kbd>Mod+Z</Kbd>, or click **Undo** in the pill that appears. Deleting forever can't be undone. See [Done, Trash, Spam and Undo](/done-trash-spam).
+
+## Swipe with the mouse
+
+Without a trackpad, or if your trackpad's swipes don't reach Nimbra, turn on **Swipe with the mouse**. Then press a row and move the mouse sideways to swipe it, with the same buttons and the same half-way and full-swipe rules.
+
+<Callout type="warning">
+  With **Swipe with the mouse** on, pressing and moving a row swipes it, so rows can no longer be dragged onto a folder or label in the sidebar. Use **Move to** (<Kbd>V</Kbd>) or the right-click menu instead.
+</Callout>
+
+Swiping works with the sidebar hidden too.
+
+## Platform notes
+
+<Tabs>
+<TabContent title="macOS">
+
+  Two-finger swipes work on a Mac's trackpad. A mouse's scroll wheel never swipes a row.
+
+</TabContent>
+<TabContent title="Windows">
+
+  Two-finger swipes need a touchpad that sends smooth, gesture-style scrolling. A mouse's scroll wheel never swipes a row. If swiping doesn't respond on your touchpad, turn on **Swipe with the mouse**.
+
+</TabContent>
+<TabContent title="Linux">
+
+  Two-finger swipes need a touchpad that sends smooth, gesture-style scrolling. A mouse's scroll wheel never swipes a row. If swiping doesn't respond on your touchpad, turn on **Swipe with the mouse**.
+
+</TabContent>
+</Tabs>
+
+## Other ways to do the same
+
+Everything a swipe does can be done with a key, a hover button or the right-click menu:
+
+| Action | Key |
+| --- | --- |
+| Mark done | <Kbd>E</Kbd> |
+| Snooze | <Kbd>H</Kbd> |
+| Move to trash | <Kbd>Backspace</Kbd> |
+| Read or unread | <Kbd>U</Kbd> |
+| Star | <Kbd>S</Kbd> |
+
+See [The message list](/message-list#hover-buttons) for the buttons that appear when you point at a row.
+
+<Accordion title="A swipe scrolled the list instead">
+
+Nimbra decides from the first movement whether you are scrolling or swiping. Start the swipe with a clearly sideways movement, over a row rather than a date heading.
+
+</Accordion>
+
+<Accordion title="Why can't I swipe in Scheduled?">
+
+Rows in the Scheduled mailbox are messages waiting to be sent, so they don't swipe. Open one to send it now, change its time or cancel it. See [Sending, Undo send and Send later](/sending).
+
+</Accordion>

@@ -1,0 +1,140 @@
+---
+title: "S/MIME"
+description: "Sign your mail, encrypt it, and read mail encrypted for you, with your own certificate."
+date: "2026-12-21"
+category: "Privacy and security"
+categoryOrder: 8
+order: 2
+navIcon: "file-key"
+---
+
+# S/MIME
+
+S/MIME lets you sign your mail, so recipients can see it is from you and hasn't changed, and encrypt it, so only the people you send it to can read it. It uses a personal certificate, for example one from your company or from a certificate authority. Nimbra supports S/MIME on every kind of account: Gmail, Microsoft, Fastmail and other JMAP servers, and any IMAP account.
+
+## What you need
+
+- A personal certificate for your email address, with its private key, exported as a `.p12` or `.pfx` file.
+- The password the file was exported with.
+
+To encrypt for someone, Nimbra also needs **their** certificate. It gets it when they send you signed mail (see [Certificates from other people](#certificates-from-other-people)).
+
+## Import your certificate
+
+Each account has its own certificate.
+
+<Steps>
+<Step title="Open the account's page">
+
+Open **Settings › Accounts** and click the pencil (**Edit account**) beside the account.
+
+</Step>
+<Step title="Choose the file">
+
+Under **S/MIME › Certificate**, click **Import…** and choose your `.p12` or `.pfx` file.
+
+</Step>
+<Step title="Type its password">
+
+Nimbra asks for **Password for** the file: the password it was exported with. Click **Import**.
+
+</Step>
+<Step title="Check it">
+
+The row now reads "Issued by" the certificate's issuer, "valid until" its end date.
+
+</Step>
+</Steps>
+
+<Callout type="info">
+Nimbra keeps the certificate and its private key in your Keychain, Windows Credential Manager or login keyring. It never keeps the file or its password.
+</Callout>
+
+### If the import fails
+
+| Message | What it means |
+|---|---|
+| That file couldn't be read. | The file is damaged, or isn't a `.p12` or `.pfx` file. |
+| That password doesn't open the file. | Check the export password and try again. |
+| The file has a certificate but no private key. Export it again with its key. | Export it again, including the private key. |
+| This certificate isn't for signing or encrypting mail. | The certificate is for something else, such as a website. |
+| This certificate is for another address than this account's. | Import it on the account whose address it names. |
+| This certificate has expired. | Get a new certificate from its issuer. |
+| The certificate couldn't be saved in the Keychain (or Credential Manager, or the keyring). | Allow Nimbra access to your secret store when it asks, then try again. See [Troubleshooting](/troubleshooting#keychain-and-keyring). |
+
+### Remove a certificate
+
+Click **Remove** beside the certificate. Nimbra asks "Remove the certificate for" the address first: mail encrypted for it won't open on this computer until you import it again.
+
+## Sign and encrypt by default
+
+Under the certificate, two switches set what new messages from this account do. Both are off until you turn them on.
+
+| Setting | What it does |
+|---|---|
+| **Sign new messages** | Recipients can see the message is from you and hasn't changed. |
+| **Encrypt new messages** | Only recipients with a certificate can read them. Nimbra has a recipient's certificate once they send you signed mail. |
+
+## In the composer
+
+When the account you write from has a certificate, two toggles sit beside the paperclip:
+
+- **Sign with your certificate**: turned on, it reads **Signed with your certificate**.
+- **Encrypt**: turned on, it reads **Encrypted for its recipients**.
+
+Change them for the message you are writing. See [Writing a message](/compose).
+
+Two messages can stop a send:
+
+- **"This message asks to be signed or encrypted, but this account has no certificate on this Mac. Turn both off, or import the certificate in Settings."** The draft asks for S/MIME but the account has no certificate on this computer (for example, after you moved computers). Import the certificate or turn both toggles off.
+- **"Can't encrypt for … : there is no certificate for them yet. A signed message from them brings one."** Nimbra has no certificate for these recipients. Ask them to send you a signed message, or send without encryption.
+
+## Reading signed and encrypted mail
+
+A signed or encrypted message shows a badge. Hover it, or open it, for the details.
+
+| Badge | Meaning |
+|---|---|
+| **Signed** | The signature is valid and its certificate is trusted. The message hasn't changed since it was signed. |
+| **Signed and encrypted** | Both of the above, and it was encrypted for you. |
+| **Signature not verified** | The signature is valid, but its certificate comes from an authority this computer doesn't trust. |
+| **Signer doesn't match** | The signature is valid, but its certificate is for another address than the sender's. |
+| **Signature invalid** | The message changed after it was signed, or the signature is damaged. |
+| **Encrypted** | This message was encrypted for you, and decrypted on this computer. |
+| **Can't decrypt** | This message is encrypted for a certificate that isn't on this computer. Import it in Settings to read it. |
+
+Encrypted mail is decrypted on your computer. Like the rest of your mail, what Nimbra keeps is stored encrypted (see [Privacy and security](/privacy-and-security)).
+
+## Trust
+
+Nimbra decides whether a signature's certificate is trusted from your system's certificate authorities:
+
+<Tabs>
+<TabContent title="macOS">
+
+The system's root certificates and any you added in Keychain Access, minus those you set to never trust.
+
+</TabContent>
+<TabContent title="Windows">
+
+Your trusted root certificates in Windows.
+
+</TabContent>
+<TabContent title="Linux">
+
+Your distribution's certificate bundle in `/etc/ssl/certs`.
+
+</TabContent>
+</Tabs>
+
+If your company uses its own certificate authority, add its root certificate to your system so its signatures show as **Signed** instead of **Signature not verified**.
+
+## Certificates from other people
+
+Nimbra collects other people's certificates from signed mail they send you, but only from signatures it trusts. It keeps the newest certificate for each address, for all your accounts, encrypted on your computer. There is nothing to import or manage by hand.
+
+## Limits
+
+- S/MIME only. OpenPGP (PGP) isn't supported.
+- Certificates aren't in a [settings backup](/backup). On a new computer, import your `.p12` or `.pfx` file again.
+- Signing out of an account deletes its certificate from your secret store. Keep your `.p12` or `.pfx` file somewhere safe.

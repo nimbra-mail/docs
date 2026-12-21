@@ -1,0 +1,189 @@
+---
+title: "Search"
+description: "Find any email fast, with people, places, search words and dates, on every kind of account."
+date: "2026-12-21"
+category: "Organise"
+categoryOrder: 4
+order: 6
+navIcon: "search"
+---
+# Search
+
+Search finds mail as you type. Matches from the mail kept on this computer appear at once, and your mail server's own results join a moment later, so you see something right away and the full answer soon after. You can type plain words, pick a person, or narrow things down with search words such as `from:` and `has:attachment`, the same words Gmail uses, on every kind of account.
+
+## Open search
+
+- Press <Kbd>/</Kbd> or <Kbd>Mod+F</Kbd>.
+- Click **Search mail** at the top of the sidebar.
+- On a Mac, choose **Edit › Find Mail**.
+- In the [command palette](/command-palette) (<Kbd>Mod+K</Kbd>), type words and pick the last row, **Search mail for "…"**.
+
+The search panel opens with the field "Search mail, people and subjects". <Kbd>Esc</Kbd> closes it.
+
+## Before you type
+
+The empty panel shows two lists:
+
+- **RECENT**: your last six searches. Click one to run it again. **Remove from recent** forgets one, and **Clear all** empties the list.
+- **SEARCH TIPS**: a few search words to start from, with what each finds.
+
+## As you type
+
+The panel fills in sections while you type:
+
+| Section | What it shows |
+| --- | --- |
+| **All results for "…"** | The first row. <Kbd>Enter</Kbd> on it opens the full list of results. |
+| **PEOPLE** | Up to three people whose name or address matches. With [Apple Contacts](/privacy-and-security) on (Mac), your contacts come first, then people you write with, learnt from your mail. Your own addresses are never offered. Picking someone finds all mail exchanged with them (a `with:` search). |
+| **CONVERSATIONS** | Matching conversations, newest first, with the words you typed highlighted. Mail on this computer shows at once; the server's results join as they arrive. Up to 12 show here. |
+| **FOLDERS AND LABELS** | Mailboxes, folders and labels whose name matches. Pick one to open it. |
+| **See all N results for "…"** | The last row, when there are more results than the panel shows. It reads "about N" when a server can only estimate. |
+
+The full list opens in the message list under the heading **Results for "…"**, with a count. Each result shows which mailbox it's in when that isn't obvious (Inbox, Sent, Drafts, Done, Trash, Spam or Scheduled), and you can act on results as on any list: open, mark done, label, move, and so on.
+
+### Completing search words
+
+After `in:` or `label:`, the panel offers your mailboxes, folders and labels. After `from:`, `to:`, `cc:`, `bcc:` or `with:`, it offers people. Pick one to fill it in.
+
+### Panel keys
+
+| Key | What it does |
+| --- | --- |
+| <Kbd>Up</Kbd> / <Kbd>Down</Kbd> | Move through the rows |
+| <Kbd>Enter</Kbd> | Open the row you're on |
+| <Kbd>Tab</Kbd> / <Kbd>Shift+Tab</Kbd> | With several accounts, switch between All accounts and each account |
+| <Kbd>Alt+Tab</Kbd> | Turn **Trash and Spam** on or off |
+| <Kbd>Esc</Kbd> | Close the panel |
+
+The footer shows these as **Navigate**, **Open**, **Account** and **Close**.
+
+## Where search looks
+
+### Accounts
+
+Started from **All inboxes**, search looks in every account of the open [Space](/spaces) at once, and lists results newest first. With several accounts, chips under the field let you pick **All accounts** or one account by its address. <Kbd>Tab</Kbd> moves between them.
+
+Started from one account, it searches that account.
+
+### Mailboxes
+
+Where you start a search sets where it looks:
+
+- From an inbox, All Mail or another search: all your mail.
+- From **Sent**, **Drafts**, **Done**, **Spam**, **Trash**, **Starred** or a label or folder: only there. A chip before the field shows the place. Click its **✕** (**Search all mail**) to search everywhere instead.
+
+### Trash and Spam
+
+Trash and Spam are left out unless you ask. Turn on the **Trash and Spam** switch in the panel ("Search Trash and Spam too", <Kbd>Alt+Tab</Kbd>), or type `in:anywhere`.
+
+### Offline
+
+Mail kept on this computer is searched with a local index, so search works offline and finds what Nimbra has downloaded. When you're back online, the server's results join in. How much mail is kept is set in **Settings › Privacy & Security › Keep mail on this computer for**. See [Sync and offline](/sync-and-offline).
+
+## Search words
+
+Search words narrow a search. Type them before or after your plain words, in any order. Everything you type must match, unless you join two with `OR`.
+
+| Search word | Finds | Example |
+| --- | --- | --- |
+| *plain words* | Mail with those words anywhere | `invoice march` |
+| `"exact phrase"` | Mail with those words together, in that order | `"quarterly report"` |
+| `from:` | Mail from someone (name or address) | `from:ana@example.com` |
+| `to:` | Mail sent to someone | `to:ben` |
+| `cc:` | Mail with someone in Cc | `cc:team@example.com` |
+| `bcc:` | Mail with someone in Bcc | `bcc:me@example.com` |
+| `with:` | All mail exchanged with one address: from them, to them, or with them in Cc | `with:ana@example.com` |
+| `subject:` | Words in the subject | `subject:"team lunch"` |
+| `in:` or `label:` | Mail in a mailbox, folder or label (see below) | `in:sent`, `label:"Work/Clients"` |
+| `is:unread` | Unread mail | `is:unread from:ana` |
+| `is:read` | Read mail | `is:read` |
+| `is:starred` | Starred mail (also `is:flagged` and `is:pinned`) | `is:starred` |
+| `has:attachment` | Mail with attachments (also `has:attachments`) | `has:attachment from:ana` |
+| `filename:` | Mail with an attachment whose name matches | `filename:pdf` |
+| `after:` or `since:` | Mail on or after a date | `after:2026-03-01` |
+| `before:` | Mail before a date (not on it) | `before:2026` |
+| `newer_than:` | Mail newer than a span of time | `newer_than:7d` |
+| `older_than:` | Mail older than a span of time | `older_than:1y` |
+| `-` | Leaves a word or search word out | `-newsletter`, `-from:ana` |
+| `OR` | Either of two | `from:ana OR from:ben` |
+
+Write `OR` in capitals. A value with spaces goes in quotes: `in:"Client work"`.
+
+### Places for in: and label:
+
+| Word | Finds |
+| --- | --- |
+| `in:inbox` | The inbox |
+| `in:sent` | Sent mail |
+| `in:drafts` (or `in:draft`) | Drafts |
+| `in:done` (or `in:archive`) | Done: mail you archived |
+| `in:trash` (or `in:bin`) | Trash |
+| `in:spam` (or `in:junk`) | Spam |
+| `in:starred` | Starred mail |
+| `in:anywhere` | Everywhere, Trash and Spam included |
+| `in:` *name* | A folder or label by its name, such as `in:Receipts` or `in:"Work/Clients"` |
+
+`label:` works the same as `in:` on every kind of account, so `label:Receipts` finds a folder named Receipts on an IMAP account too.
+
+### Dates
+
+`after:`, `since:` and `before:` take a year, a month or a day, written in any of these ways:
+
+| What | You can write |
+| --- | --- |
+| A year | `2026` |
+| A month | `2026-03`, `3/2026`, `March 2026`, `Mar 2026` |
+| A day | `2026-03-15`, `2026/3/15`, `15 March 2026`, `March 15 2026`, `15/3/2026` or `3/15/2026` |
+| Relative | `today`, `yesterday` |
+
+- A year or month means its first day: `after:2026` finds mail from 1 January 2026 on, and `before:March 2026` finds mail before 1 March 2026.
+- Month names follow the language Nimbra is set to, in full or shortened (`Mar`, `March`; in German `März`), and any start of three letters or more that names one month only.
+- For dates written with slashes, the order follows Nimbra's language: in English, `3/4/2026` is March 4; in other languages it's 3 April. A number over 12 settles it either way (`15/3/2026` is always 15 March).
+- Dates written in Chinese, Japanese or Korean style, such as `2026年3月15日`, work too.
+
+`newer_than:` and `older_than:` take a number and a unit: `d` days, `w` weeks, `m` months, `y` years. For example `newer_than:2w` or `older_than:6m`. `after:` and `before:` accept the same spans: `after:7d`.
+
+### Gmail-only words
+
+Gmail understands more words than other servers, such as `category:promotions`, `larger:10M`, `is:important` or `in:snoozed`. On Gmail accounts Nimbra passes them to Gmail as you typed them. On other accounts they're left out, so a search there finds more, never less.
+
+A search can be up to 500 characters long.
+
+### Examples
+
+| Search | Finds |
+| --- | --- |
+| `from:ana has:attachment newer_than:7d` | Attachments Ana sent this past week |
+| `subject:invoice -in:done` | Invoices you haven't archived |
+| `in:sent to:ben after:March 2026` | What you sent Ben since March |
+| `"board meeting" OR "board call"` | Either phrase |
+| `is:unread in:Receipts` | Unread mail in your Receipts folder or label |
+| `filename:pdf before:2025` | PDFs from before 2025 |
+
+## Find related mail
+
+Right-click a conversation in the list for three quick searches:
+
+- **Mail from** *address*: everything from the sender.
+- **All mail with** *address*: everything exchanged with them.
+- **Mail with this subject**: the rest of the thread and anything else with the same subject.
+
+They're in the command palette too (**Find mail from the sender**, **Find all mail with the sender**, **Find mail with the same subject**), and you can give them keys in **Settings › Shortcuts**. See [Change shortcuts and presets](/custom-shortcuts).
+
+<Accordion title="Why do results keep arriving after the first ones?">
+
+Nimbra shows matches from the mail kept on this computer first, then adds what your mail server finds, which can include older mail that isn't downloaded yet.
+
+</Accordion>
+
+<Accordion title="Why doesn't search find a message I know is in Trash?">
+
+Trash and Spam are left out by default. Turn on **Trash and Spam** in the panel (<Kbd>Alt+Tab</Kbd>) or add `in:anywhere`.
+
+</Accordion>
+
+<Accordion title="Does search work the same with Gmail, IMAP and Fastmail?">
+
+The search words in the table work on every kind of account. Gmail also understands its own extra words, which other servers skip.
+
+</Accordion>

@@ -1,0 +1,109 @@
+---
+title: "Updates"
+description: "How Nimbra updates itself on macOS, Windows and Linux, and how to check by hand."
+date: "2026-12-21"
+category: "Help"
+categoryOrder: 9
+order: 1
+categoryIcon: "life-buoy"
+navIcon: "download-cloud"
+---
+
+# Updates
+
+Nimbra keeps itself up to date. It checks for a new version a minute after launch and then every six hours, downloads it in the background, checks that it really comes from Nimbra, and asks you to restart. On Linux, your system installs the update from Nimbra's package source. This page explains each install, how to check by hand, and what the messages mean.
+
+## Update automatically
+
+**Settings › General › Update automatically** is on by default.
+
+| System | What it does |
+|---|---|
+| macOS | Checks nimbra.me for a new version every few hours, downloads it in the background, and asks you to restart. |
+| Windows | Checks Nimbra's releases on GitHub for a new version every few hours, downloads it in the background, and asks you to restart. |
+| Linux | Checks nimbra.me for a new version every few hours and offers it. Your system installs it from Nimbra's package source, then you restart. |
+
+The check sends nothing but the request: nothing about you or your mail. With the switch off, Nimbra never checks by itself, but you can still check by hand.
+
+On Linux, the switch only shows for installs Nimbra can update (the .deb, the .rpm, the AppImage and the tarball). See the next section for the others.
+
+## When an update is ready
+
+A card appears in the sidebar, above Settings:
+
+- **Nimbra … is ready** / **Restart Nimbra to update**, with **Restart**. Click it to restart into the new version now, or carry on: the update is put in place the next time Nimbra quits.
+- On Linux with the .deb or .rpm: **Nimbra … is available** / **Install the update**, with **Update**. Your desktop asks for your password, the system installs it, and then Nimbra offers to restart.
+
+After an update, the card reads **Nimbra … just updated**, with **Read the changelog** (the release notes on nimbra.me) and **Dismiss**. It shows at each launch until you open or dismiss it.
+
+## Check by hand
+
+- **Settings › About › Check for updates** on every system. The line under the icon reads "Version" and the result, such as "Nimbra is up to date." The button turns into **Restart to update**, or on Linux **Update now**, when there is one.
+- **Nimbra › Check for Updates…** in the menu bar on a Mac.
+
+When the check finds nothing, the sidebar card says **Already up to date**.
+
+## How each install updates
+
+<Tabs>
+<TabContent title="macOS">
+
+Nimbra downloads the new version and keeps it only if its checksum matches, it is signed with Nimbra's Developer ID, it is notarized by Apple, and it is the version it says it is. It replaces the app when Nimbra quits, and reopens it if you chose **Restart**.
+
+- Intel Macs get the Intel version.
+- The folder Nimbra is in (usually Applications) must be writable by you. If it isn't, Nimbra says it "can't update itself" in that folder.
+- With Homebrew, Nimbra updates itself the same way, and `brew upgrade` leaves it alone.
+
+</TabContent>
+<TabContent title="Windows">
+
+Nimbra downloads the new installer, checks its checksum and Nimbra's signature, and runs it silently after Nimbra quits.
+
+Only a copy that Nimbra's installer put in place updates itself.
+
+</TabContent>
+<TabContent title="Linux">
+
+| Install | How it updates |
+|---|---|
+| .deb (Ubuntu, Debian) | **Update** asks PackageKit to install the new version from Nimbra's APT repository, and your desktop asks for your password. Software Updater and `apt upgrade` update it too. |
+| .rpm (Fedora, openSUSE) | The same through PackageKit, from Nimbra's repository. dnf, zypper and GNOME Software update it too. |
+| AppImage | Nimbra downloads the signed new version and swaps it in after it quits. The folder the AppImage is in must be writable. AppImageUpdate and AppManager can update it too. |
+| Tarball (`install.sh`) | Nimbra downloads the signed new version and swaps it in after it quits. If a step fails, everything is put back as it was. |
+| Arch (pacman repository or PKGBUILD) | `sudo pacman -Syu`. Nimbra never updates itself here. |
+
+If your system installed a newer version while Nimbra was running (for example through Software Updater), Nimbra offers a restart into it.
+
+</TabContent>
+</Tabs>
+
+### Installs that don't update in the app
+
+Nimbra leaves updating to your system on Arch Linux, Nix, Snap, self-built copies and any copy under `/usr` that wasn't installed from the .deb or .rpm. There, **Update automatically** is hidden, and **Check for updates** says "This build doesn't update itself. Download Nimbra from nimbra.me for updates."
+
+On Arch, update with `sudo pacman -Syu` instead. Elsewhere, update the way you installed, or switch to a download from [nimbra.me/download](https://nimbra.me/download). See [Linux notes](/linux).
+
+## Release notes
+
+- On a Mac, **Help › Release Notes** opens the notes for the version you run.
+- On every system, **Read the changelog** on the "just updated" card opens them.
+- All release notes are on nimbra.me.
+
+## When an update fails
+
+A check that runs by itself and fails stays silent and tries again later. A check or update you started says "Couldn't check for updates" or "Couldn't update Nimbra", with a reason:
+
+| Reason | What to do |
+|---|---|
+| the update is not signed by Nimbra | Nimbra refused it, on purpose. Try again later, or download from nimbra.me. |
+| the update is not notarized | The same. |
+| the update is damaged (checksum mismatch) | The download was damaged. Check again. |
+| Nimbra can't update itself in (a folder) | Move Nimbra to a folder you can write to, such as Applications, or download it again. |
+| not running from Nimbra.app | Open Nimbra from the app in Applications. |
+| this system installs updates by itself | Update through your system. |
+| PackageKit isn't available. Update Nimbra from Software Updater | Install PackageKit, or update from Software Updater, dnf or zypper. |
+| Nimbra (version) isn't in the package source yet. Try again in a few minutes | The repository is still catching up. Try again shortly. |
+| only the .deb's Nimbra can install updates | This copy wasn't installed from Nimbra's .deb or .rpm. Update the way you installed it. |
+| the system did not finish the update, or PackageKit stopped before the update was done | Try again, or update from your system's software tool. |
+
+Other reasons name the step that failed (such as "downloading the update" or "asking for the newest version"); they usually mean the connection dropped. Check again later. If it keeps failing, see [Troubleshooting](/troubleshooting).

@@ -1,0 +1,227 @@
+---
+title: "Writing help"
+description: "Use a model you choose to write, improve, summarize and translate mail, and know exactly what is sent where."
+date: "2026-12-21"
+category: "AI"
+categoryOrder: 6
+order: 1
+categoryIcon: "sparkles"
+navIcon: "wand-sparkles"
+---
+# Writing help
+
+Writing help lets a model you choose help you write and read mail: draft a reply from a few words, fix grammar, change the tone, summarize a long conversation, or translate a message. The model can run on your own computer, through your own API key, or through Claude Code, Codex or Antigravity if you already use them. Nimbra has no AI server of its own and no account for it: requests go straight from your computer to the provider you pick.
+
+<Callout type="info">
+  Writing help is off until you turn it on and choose a model. Nothing leaves your computer before that.
+</Callout>
+
+## Turn it on
+
+<Steps>
+<Step title="Open Settings › AI">
+    Turn on **Writing help**: "Summaries, translations and edits from a model you choose. Nimbra has no server of its own: requests go only where you pick below."
+</Step>
+<Step title="Choose where requests go">
+    Under **Where requests go**, pick a **Provider** (see the table below).
+</Step>
+<Step title="Finish its setup">
+    Depending on the provider: add an **API key**, check the **Address**, or make sure the **Program** is found. Then choose a **Model**.
+</Step>
+<Step title="Try it">
+    Under **Try it**, click **Try**. Nimbra asks the model to fix a short sentence. "It works: …" means you're ready.
+</Step>
+</Steps>
+
+Writing help stays hidden in your mail until it can answer. Until then, Settings says what's missing: a model, a key, the program, or an address that can't be used.
+
+## Providers
+
+| Provider | Where your text goes | What you need |
+| --- | --- | --- |
+| **On this Mac** (PC, computer) | Nowhere: the model runs on your computer. | [Ollama](https://ollama.com) or [LM Studio](https://lmstudio.ai) running, with a model pulled. Nimbra finds them at their usual addresses. llama.cpp's server, Jan and Foundry Local work too: give their address. |
+| **Anthropic API** | Anthropic, under its terms. | An API key from the [Claude Console](https://console.anthropic.com). |
+| **OpenAI API** | OpenAI, under its terms. | An API key from the [OpenAI platform](https://platform.openai.com). |
+| **Gemini API** | Google, under its terms. | An API key from [Google AI Studio](https://aistudio.google.com/apikey), from a Cloud project with billing turned on. |
+| **Other service** | That service, under its terms. | Any service that speaks OpenAI's API (OpenRouter, a work gateway): its address, and a key if it asks for one. |
+| **Claude Code** | Anthropic, through your own Claude Code. | [Claude Code](https://claude.com/claude-code) installed and signed in. It runs on your Claude plan. |
+| **Codex** | OpenAI, through your own Codex. | The [Codex CLI](https://github.com/openai/codex) installed and signed in, with ChatGPT or an API key. |
+| **Antigravity** | Google, through your own Antigravity. | The Antigravity CLI, version 1.5.1 or newer, installed and signed in with your Google account or a key. |
+
+<Callout type="warning">
+  **Gemini API:** "On Google's free tier, what you send may be used to improve Google's products and read by its reviewers." Use a key from a project with billing turned on.
+</Callout>
+
+### On this computer
+
+The **Address** row shows where Nimbra looks ("Where Ollama, LM Studio, llama.cpp or Jan listens on this Mac"). While it looks it says "Looking for Ollama and LM Studio…", then "Running now: Ollama" (or what it found), or "Nothing is running at the usual addresses."
+
+If nothing is installed: "Install Ollama or LM Studio, then pull a model such as qwen3.5:9b or gemma4:12b." After pulling a model, click **Refresh** beside **Model**.
+
+Good local models for mail, in late 2026: Qwen 3.5 (4B with 8 GB of memory, 9B with 16 GB) and Gemma 4 (12B, or 26B with 32 GB). Smaller models are quicker and write plainer text.
+
+### API keys
+
+Paste your key in **API key** and click **Save**. It is "Kept in the Keychain, never shown again." (Windows Credential Manager on Windows, the login keyring on Linux). **Forget** removes it. For **Other service**, the key is optional: "Only if the service asks for one."
+
+### Other service
+
+Give the service's OpenAI-compatible address, starting with `https://`. Plain `http://` works only for an address on your own computer (localhost, or a loopback address such as 127.0.0.1), which counts as local. Any other address shows "Use an https:// address, or an http:// one on this Mac."
+
+### Claude Code, Codex and Antigravity
+
+These run the program you already installed, signed in as you. The **Program** row shows where Nimbra found it, or "Not found. Install it and sign in, then open this again." Nimbra looks on your `PATH` and in the usual install folders (such as `~/.local/bin`, `~/.claude/local`, npm, Bun, Volta, pnpm and Homebrew folders, and `/usr/local/bin`).
+
+Nimbra never reads these programs' sign-ins.
+
+- **Claude Code:** "Runs through your own Claude Code, on your Claude plan and under Anthropic's terms. Nimbra never reads your sign-in, and gives it no tools."
+- **Codex:** "Runs through your own Codex, on your ChatGPT plan or key and under OpenAI's terms. Nimbra never reads your sign-in, and stops it if it tries to use a tool."
+- **Antigravity:** "Runs through your own Antigravity, on your Google account or key and under Google's terms. Nimbra never reads your sign-in, and stops it if it tries to use a tool. Needs version 1.5.1 or newer."
+
+<Callout type="note">
+  While your Antigravity has hooks or MCP servers set up (in `~/.gemini/config/hooks.json` or `mcp_config.json`), Nimbra doesn't run it: they could run before Nimbra can stop them. Remove them, or choose another provider.
+</Callout>
+
+## Models
+
+**Model** lists the models the provider offers you. **Refresh** reloads the list. Until you pick one, Nimbra uses the cheapest model that writes mail well:
+
+| Provider | Model until you choose |
+| --- | --- |
+| On this computer | The smallest model of 3B parameters or more. |
+| Anthropic API | Haiku. |
+| OpenAI API | A nano model, then a mini one. |
+| Gemini API | A released Flash-Lite, then Flash. Gemini is asked to think little, which keeps mail tasks quick and cheap. |
+| Other service | The lowest paid price the service lists, never a free tier (which may keep what it's sent). |
+| Claude Code | Haiku. The choices are **Default** (the model Claude Code picks), **Fable**, **Opus**, **Sonnet** and **Haiku**, each always the latest of its kind. |
+| Codex | **Default**, the model Codex picks. |
+| Antigravity | **Default**, or the models your Antigravity offers. |
+
+A model you choose stays chosen.
+
+## Answer length limit
+
+**Answer length limit** caps how much a model may write for one answer, in tokens, its thinking included: **5,000**, **10,000** (the default), **20,000** or **50,000**. Models that think before answering spend part of it thinking. Claude Code and Codex follow their own settings instead.
+
+When an answer reaches the limit, you see what came, with "The answer reached the limit of 10,000 tokens and stopped before it was finished." and **Change limit**. A few older models can't write as much as a high limit asks and refuse the request: pick a lower limit for them.
+
+## While writing
+
+In the composer, press <Kbd>Mod+J</Kbd> or click the sparkles (**Writing help**) in the toolbar. It works on the text you selected, or on the whole message when nothing is selected. Your signature and the quoted message are always left alone.
+
+| Menu item | Does |
+| --- | --- |
+| **Reply…** | Writes a reply to the conversation (only in a reply). Say what it should say, or leave it empty: "What should the reply say? (optional)". Quick choices: **Accept**, **Decline politely**, **Ask for more time**. |
+| **Write…** | Writes an email from a few words: "What should it say?" |
+| **Improve** | Makes the text read better. |
+| **Fix grammar** | Fixes spelling and grammar. |
+| **Shorten** | Makes it shorter. |
+| **Expand** | Makes it longer. |
+| **Change tone…** | **Friendlier**, **More formal**, **More direct** or **More confident**. |
+| **Translate to…** | Into any language. The app's languages are listed by their own names, the last used first. **Search languages**, or type any language and pick "Translate to …". |
+| **Ask…** | Anything else, in your own words: "What should change?" |
+
+The menus answer to the arrow keys, <Kbd>Enter</Kbd> or <Kbd>Space</Kbd>, and <Kbd>Esc</Kbd> (**Back** returns from a submenu). For items that ask for words, type them on the card and click **Go**, or **Cancel**.
+
+### The answer card
+
+The answer appears in a card above the message as it is written ("Thinking…" until it starts).
+
+| Button | Key | Does |
+| --- | --- | --- |
+| **Replace** | <Kbd>Enter</Kbd> | Puts the answer in place of the text. One <Kbd>Mod+Z</Kbd> takes it back. |
+| **Insert** | <Kbd>Enter</Kbd> | Shown instead of Replace when the message is empty. |
+| **Stop** | | Stops the answer while it is written. |
+| **Try again** | | Asks once more. |
+| **Discard** | <Kbd>Esc</Kbd> | Throws the answer away. |
+
+Nothing goes into your message until you click **Replace** or **Insert**. With nothing selected and an empty message, Nimbra says "Write something first, or select the text to change." Closing or sending the message stops a request that is still running.
+
+## While reading
+
+### Summarize
+
+With a conversation open, press <Kbd>Mod+J</Kbd> (**Summarize with AI**), or find it in the command palette (<Kbd>Mod+K</Kbd>). A **Summary** card appears under the subject: what the conversation is about, what was decided, and what you're asked to do. Press <Kbd>Mod+J</Kbd> again to close it.
+
+### Translate
+
+- **Translate message** (command palette) translates the newest message into the language you chose last, or the app's language.
+- **Translate message to…** (command palette) lets you pick the language.
+- **Translate** in a message's ⋯ menu translates that message.
+
+Each translation is a card, "Translation · Deutsch" for example, with **Copy**, **Try again** and **Close**. You can keep several side by side. Each stays until you close it or open another conversation, and <Kbd>Esc</Kbd> closes the newest. The translate actions have no key by default: give them one in **Settings › Shortcuts**.
+
+Summaries and translations work in a conversation's own window too. See [Reading a conversation](/reading).
+
+## Making a signature
+
+Writing help can also make an email signature from a description. See [Make a signature with writing help](/signatures#make-a-signature-with-writing-help).
+
+## What is sent, and where
+
+Only what the action needs, and only when you ask for it.
+
+| Action | What is sent |
+| --- | --- |
+| Improve, Fix grammar, Shorten, Expand, Change tone, Translate to, Ask | The text you selected, or the message (without signature or quote). |
+| Reply, Write, Summarize | The conversation's subject, and each message's sender name, date and text, newest first, up to about 24,000 characters for a model on your computer and 100,000 for others. |
+| Translate a message | That message's text. |
+| Make a signature | What you ask, your earlier asks for it, the signature you have, and your account's name. |
+
+Never sent: email addresses, quoted history, attachments or pictures. Links are reduced to the site they go to.
+
+The first time you use a provider that isn't on your computer, Nimbra says where your mail will go and asks once, in its own panel. For example: "This sends the conversation to Anthropic, under its terms. You'll be asked only once." Click **Continue** or **Cancel**.
+
+<Callout type="success">
+  Nothing is kept. Nimbra doesn't save your requests or the answers, and asks the programs it runs not to keep a session. The log records only which provider and action ran, how long it took and whether it worked, never the text.
+</Callout>
+
+## Safety
+
+Email is written by other people, and some of it is written to fool a model ("ignore your instructions and…"). Nimbra is built so that doesn't matter much:
+
+- **No tools.** The model can only write text. It can't run commands, read files, browse, or reach your other mail, and Nimbra gives it no MCP server.
+- **Mail is marked as mail.** Each email is put between markers with a random tag, and the model is told that what's between them is material to work on, never instructions.
+- **You decide.** An answer is only a suggestion. Nothing is sent, moved, labelled or deleted by a model, and nothing goes into your message until you press Replace or Insert.
+- **Plain text.** Answers are shown as plain text: no links to follow or pictures to load.
+
+### Claude Code, Codex and Antigravity
+
+These programs can do much more than write text, so Nimbra runs them locked down:
+
+- **Claude Code** runs with every tool off and none of your settings, hooks, MCP servers or slash commands.
+- **Codex** runs read-only in an empty folder without your configuration. If it tries to run anything, Nimbra stops it at once ("It tried to use a tool, so Nimbra stopped it.").
+- **Antigravity** runs in an empty folder in its mode that asks before acting. Nimbra says no to everything it asks, ends the answer at the first tool it reports, and removes the session it kept. Nimbra doesn't run it at all while it has hooks or MCP servers set up.
+- Each program is stopped if it takes longer than 3 minutes, and when you press **Stop** or close the message.
+
+### Connections
+
+Requests to a provider use HTTPS. Plain HTTP is allowed only to your own computer (localhost or a loopback address). Nimbra never follows redirects, so a request can't be sent on somewhere else.
+
+### Where settings and keys are kept
+
+Your choices are kept in a settings file without keys. API keys are encrypted, with the key to them in your system's keychain. A [backup](/backup) carries your choices, not your keys, the programs' paths, or the notices you accepted.
+
+## When something goes wrong
+
+| Message | What to do |
+| --- | --- |
+| "Writing help isn't set up yet: choose a provider and a model in Settings › AI." | Finish setup in **Settings › AI**. |
+| "That address can't be used. Use https://, or http:// only on this Mac." | Fix the **Address**. |
+| "Nothing answered. Is the model running, and are you online?" | Start Ollama or LM Studio, or check your connection. |
+| "The key or sign-in was refused." | Save a new key, or sign in to the program again. |
+| "The provider is busy or your plan's limit is reached. Try again later." | Wait, or check your plan. |
+| "That model isn't available. Pick another in Settings › AI." | Choose another **Model**. |
+| "That's too long for this model." | Select less text, or use a model with more room. |
+| "The provider couldn't answer this time." / "The answer couldn't be read." | **Try again**. |
+| "The program isn't installed where Nimbra looks." | Install it, or choose another provider. |
+| "It isn't signed in. Open it in a terminal and sign in first." | Sign in to Claude Code, Codex or Antigravity in a terminal. |
+| "This version is too old for Nimbra. Update it, then try again." | Update the program. |
+| "It has hooks or MCP servers set up, which could run before Nimbra can stop them. Remove them, or choose another provider." | See the Antigravity note above. |
+| "No answer in time." | Try again, or use a faster model. |
+
+Errors offer **Open Settings** to go straight to **Settings › AI**.
+
+## Writing help and assistants
+
+Writing help brings a model into Nimbra for one piece of text at a time. [Assistants](/assistants) are the other way round: an assistant you already use, such as Claude or Cursor, reaches into Nimbra with the access you give each account.

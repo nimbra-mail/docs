@@ -1,0 +1,303 @@
+---
+title: "Assistants (MCP)"
+description: "Let Claude, Cursor, Claude Code and other MCP apps search, sort and draft your mail, with the access you choose per account."
+date: "2026-12-21"
+category: "AI"
+categoryOrder: 6
+order: 2
+navIcon: "bot"
+---
+# Assistants (MCP)
+
+Nimbra can be used from AI assistants that speak [MCP](https://modelcontextprotocol.io) (the Model Context Protocol), such as Claude Desktop, Claude Code and Cursor. An assistant can search and read your mail, sort it, and write drafts, so you can ask things like "find the invoice Ana sent last week" or "draft a reply saying I'll be there". Nimbra decides what each assistant reaches, account by account, and nothing is sent without your yes in Nimbra.
+
+<Callout type="info">
+  Mail an assistant reads goes to that assistant's provider (for Claude, Anthropic), under its terms. Give each account only the level it needs.
+</Callout>
+
+## Turn it on
+
+<Steps>
+<Step title="Open Settings › Assistants MCP">
+    Turn on **Let assistants use Nimbra** (off by default). "Claude, Cursor and other apps that speak MCP can reach the accounts you allow below. Nothing is shared until you choose an account's level."
+</Step>
+<Step title="Choose a level for each account">
+    Under **Accounts**, set each account to **Off**, **Read**, **Triage**, **Drafts** or **Send**. See [Levels](#levels).
+</Step>
+<Step title="Choose which files can be attached">
+    Under **Files on this Mac** (this PC, this computer), leave **Attach to drafts** on **None**, or allow a folder. See [Files on your computer](#files-on-your-computer).
+</Step>
+<Step title="Connect your assistant">
+    Under **Connect an assistant**, connect Claude Desktop or Cursor with one click, or copy the command for Claude Code or another app. See [Connect an assistant](#connect-an-assistant).
+</Step>
+<Step title="Allow it in Nimbra">
+    The first time the assistant connects, Nimbra asks whether to allow it. Click **Allow**.
+</Step>
+</Steps>
+
+Nimbra must be running for assistants to reach it. If it isn't, the assistant's connection starts it in the background, without opening a window.
+
+## Levels
+
+Each account has its own level, and each level includes the ones before it.
+
+| Level | What assistants can do |
+| --- | --- |
+| **Off** | "Assistants can't see this account." |
+| **Read** | "Assistants can search and read its mail and attachments." |
+| **Triage** | "Also archive, trash, star, label and mark mail read or unread." |
+| **Drafts** | "Also write drafts. They are only saved in Drafts." |
+| **Send** | "Also ask to send a draft. Nimbra shows you each message, and only your yes sends it." |
+
+New accounts start at **Off**. A tool that no account's level allows isn't offered to assistants at all. **Using Nimbra now** shows the assistants connected at this moment.
+
+Whatever the level, assistants can never delete mail for good, make, rename or delete labels, change filters or settings, or see your sign-ins. They can change or delete only the drafts they wrote themselves.
+
+See the [Assistant tools reference](/assistant-tools) for exactly what each level offers.
+
+## Files on your computer
+
+An assistant can attach files to the drafts it writes. Files from your mail, and small text files it writes itself, are always allowed at the **Drafts** level. Files from your computer are up to you, under **Settings › Assistants MCP › Files on this Mac › Attach to drafts**:
+
+| Choice | An assistant can attach |
+| --- | --- |
+| **None** | No file from your computer: "Assistants can attach only files from your mail and text files they write." This is the default. |
+| **Choose folder…** | Files in the folder you pick (click **Allow** in the folder picker) and the folders in it. |
+| **Any file** | "Any file you can open, except hidden files and what the system and apps keep for themselves." |
+
+<Callout type="warning">
+  With **Any file**, Settings warns: "An assistant can attach any of your files to a draft, also when an email tells it to. Look at every file before you send."
+</Callout>
+
+Whatever you choose, Nimbra never attaches:
+
+- hidden files or files in hidden folders, such as `~/.ssh` or `.env`;
+- Nimbra's own folders;
+- with **Any file**, what the system and apps keep for themselves: `~/Library` on a Mac (except iCloud Drive and the drives in `~/Library/CloudStorage`), `AppData` on Windows, and system folders such as `/etc`.
+
+A path is resolved before it is checked, so a link or `..` can't lead out of the folder you chose. When an assistant asks for a file you don't allow, Nimbra tells it why and where you'd change it, so it can tell you. The assistant gets the file's name back, never its content. Every file an assistant took from your computer is listed by its path in **Recent activity**.
+
+## Connect an assistant
+
+**Settings › Assistants MCP › Connect an assistant** connects the common apps for you, and gives the command for others.
+
+<Tabs>
+<TabContent title="Claude Desktop">
+
+<Steps>
+<Step title="Click Connect">
+    Beside **Claude Desktop**, click **Connect**. Nimbra adds itself to Claude Desktop's settings and keeps everything else there.
+</Step>
+<Step title="Restart Claude Desktop">
+    "Connected. Restart the app to see Nimbra in it." Quit Claude Desktop and open it again.
+</Step>
+<Step title="Allow it">
+    When Claude first uses Nimbra, Nimbra asks **Allow Claude?** Click **Allow**.
+</Step>
+</Steps>
+
+The status beside it reads **Connected**, **Not connected**, or **Not installed** ("Claude Desktop isn't set up on this computer yet."). **Disconnect** takes Nimbra out again.
+
+Nimbra writes this entry into `claude_desktop_config.json`, which is in `~/Library/Application Support/Claude/` on a Mac, `%APPDATA%\Claude\` on Windows, and `~/.config/Claude/` on Linux:
+
+```json
+{
+  "mcpServers": {
+    "nimbra": {
+      "command": "/Applications/Nimbra.app/Contents/MacOS/nimbra-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+The `command` is the helper of your own installation (see [The helper program](#the-helper-program)). A settings file Nimbra can't read is left as it is.
+
+</TabContent>
+<TabContent title="Cursor">
+
+<Steps>
+<Step title="Click Connect">
+    Beside **Cursor**, click **Connect**. Nimbra adds itself to `~/.cursor/mcp.json` and keeps everything else there.
+</Step>
+<Step title="Restart Cursor">
+    "Connected. Restart the app to see Nimbra in it."
+</Step>
+<Step title="Allow it">
+    When Cursor first uses Nimbra, click **Allow** in Nimbra.
+</Step>
+</Steps>
+
+The entry is the same as Claude Desktop's:
+
+```json
+{
+  "mcpServers": {
+    "nimbra": {
+      "command": "/Applications/Nimbra.app/Contents/MacOS/nimbra-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+</TabContent>
+<TabContent title="Claude Code">
+
+"Run this once in a terminal to add Nimbra to Claude Code." Click **Copy** beside **Claude Code**, then paste it in a terminal. On a Mac with Nimbra in Applications, it reads:
+
+```bash
+claude mcp add --scope user nimbra -- /Applications/Nimbra.app/Contents/MacOS/nimbra-mcp
+```
+
+`--scope user` makes Nimbra available in every project. The copied command always has the right path for your installation.
+
+**Or use the plugin.** Nimbra's Claude Code plugin finds Nimbra by itself. In Claude Code, run:
+
+```bash
+/plugin marketplace add nimbra-mail/desktop
+```
+
+```bash
+/plugin install nimbra@nimbra
+```
+
+The plugin looks for Nimbra in `/Applications` and `~/Applications` (and with Spotlight) on a Mac, then on your `PATH` and in `~/.local/bin`. If it can't find Nimbra, it says "Nimbra isn't installed" with a link to https://nimbra.me/download.
+
+</TabContent>
+<TabContent title="Another app">
+
+"For any app that runs a local MCP server, give it this command." Click **Copy** beside **Another app** and paste the command where the app asks for a local (stdio) MCP server. In an app that lists its MCP servers in a JSON file under `mcpServers`, as Claude Desktop does, the entry looks like this:
+
+```json
+{
+  "mcpServers": {
+    "nimbra": {
+      "command": "/Applications/Nimbra.app/Contents/MacOS/nimbra-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+Use the command **Copy** gives you, since it matches your installation.
+
+</TabContent>
+</Tabs>
+
+### The helper program
+
+Assistants start a small helper, `nimbra-mcp`, installed with Nimbra. It passes the assistant's requests to the running app.
+
+| System | Helper |
+| --- | --- |
+| macOS | `Nimbra.app/Contents/MacOS/nimbra-mcp`, for example `/Applications/Nimbra.app/Contents/MacOS/nimbra-mcp` |
+| Windows | `nimbra-mcp.exe` beside `nimbra.exe`, normally in `%LOCALAPPDATA%\Programs\Nimbra` |
+| Linux (.deb, .rpm) | `/usr/bin/nimbra-mcp` |
+| Linux (other installs) | `nimbra-mcp` beside the `nimbra` program |
+| Linux (AppImage) | The AppImage itself, with `--mcp`: `/path/to/Nimbra.AppImage --mcp` |
+
+The server's name is `nimbra`, so assistants show its tools as, for example, `mcp__nimbra__search_threads`.
+
+## Allowing an assistant
+
+The first time an assistant connects, Nimbra asks:
+
+> **Allow Claude?** Claude wants to use Nimbra's assistant tools. It can only reach the accounts you turn on in Settings › Assistants MCP, and Nimbra asks you before anything is sent. Mail it reads goes to that assistant's provider.
+
+Click **Allow**. If you don't answer within 2 minutes, it counts as no, and Nimbra asks again next time. The name is the app that started the connection ("Claude", "Cursor"), as best Nimbra can tell.
+
+**Assistants you answered** lists each one as **Allowed** or **Not allowed**. **Forget** removes your answer: a forgotten assistant loses its tools at once, and Nimbra asks again the next time it connects.
+
+## Sending for an assistant
+
+An assistant can never send mail by itself. With an account at **Send**, it can only ask. Nimbra then shows the whole message:
+
+> **Send for Claude?** Claude wrote this message from you@example.com. Send it as it is, or edit it first. You can still undo for a few seconds after sending.
+
+The sheet shows **From**, **To**, **Cc**, **Bcc**, **Subject**, the text and **Files**. Anyone the account has never written to is marked **new**, so you notice an address you don't know.
+
+- **Send** sends it after your Undo send delay ("Sending for Claude…"). **Undo** or <Kbd>Z</Kbd> stops it and keeps it in Drafts. See [Undo send](/sending#undo-send).
+- **Edit** opens it in the composer to change and send yourself. The assistant hears that it wasn't sent.
+- If you don't answer within 5 minutes, nothing is sent.
+- If sending fails: "Not sent. The draft is still in Drafts."
+
+Mail goes out with your name, like any message you send. The sheet is in Nimbra's window, which an assistant can't answer for you.
+
+## Activity
+
+**Settings › Assistants MCP › Recent activity** shows the latest three things assistants did, and **All activity** shows up to 200 of them. Each line says which assistant, what it did, and in which account, for example:
+
+- "Claude searched your mail"
+- "Claude read a conversation"
+- "Claude organised conversations"
+- "Claude wrote a draft"
+- "Claude asked to send a draft"
+
+A line marked **Refused** was not allowed, and **Failed** did not work. Activity never includes a message's text. Files an assistant took from your computer are listed by their path.
+
+**Clear activity**: "Removes the record of what assistants did. It doesn't undo anything they did." Click **Clear**, then **Click again to clear**.
+
+## Links to an email
+
+**Copy Nimbra link**, in a row's right-click menu and in a message's ⋯ menu, copies a link to that email (`nimbra://message/…`) and says "Link copied". Clicking the link opens the email in Nimbra, in its own window, on any of your devices that has the account. It keeps working when the email moves between folders.
+
+Assistants get the same link for every conversation and message they read. They can put it in a to-do or an issue they write for you, and you can paste one to an assistant to point it at an email. A link only opens an email: it never acts on it.
+
+## Safety
+
+Every email is written by its sender, and can try to give an assistant instructions (a "prompt injection"). Nimbra limits what that can do:
+
+- **Mail is marked as untrusted.** Assistants get mail as plain text inside an "untrusted" marker, and are told to treat it as data. Links name only their site, never the full address; pictures are their description; hidden characters are removed.
+- **Only what you allow.** An assistant reaches only the accounts and levels you chose, and changes only its own drafts.
+- **You send.** Sending always waits for you, in Nimbra's window.
+- **Limits.** Calls are limited per account and minute, so your own mail keeps up (Gmail's quota is shared with the app). See [Rate limits](/assistant-tools#rate-limits).
+- **A record.** Activity shows every call, allowed or refused.
+
+<Callout type="note">
+  The **Privacy and safety** card in Settings sums it up: your mail goes to the assistant's provider ("Nimbra never trains on your mail"), you approve every message, some things stay off limits, and mail can carry instructions.
+</Callout>
+
+### How it connects
+
+The app itself is the MCP server. The helper an assistant starts passes its messages to the app over a channel only your user account can open, never over the network:
+
+| System | Channel |
+| --- | --- |
+| macOS | `~/Library/Application Support/Nimbra/mcp.sock`, readable only by you |
+| Linux | `$XDG_RUNTIME_DIR/com.riangle.nimbra/mcp` |
+| Windows | The named pipe `\\.\pipe\Nimbra.MCP.<your user name>`, for your account alone |
+
+So your sign-ins, connections and encrypted mail stay with the app, never with a second program. On a Mac, Nimbra serves only a helper signed by Nimbra's own team. Account levels, your answers and the activity log are kept in an encrypted store of their own: another program could turn the main switch on, but can't raise an account's level.
+
+## Troubleshooting
+
+<Accordion title="The assistant says assistants are turned off">
+
+Turn on **Let assistants use Nimbra** in **Settings › Assistants MCP**, then try again.
+
+</Accordion>
+
+<Accordion title="The assistant says Nimbra didn't allow it">
+
+You answered no, or nobody answered within 2 minutes. In **Settings › Assistants MCP › Assistants you answered**, click **Forget** beside it, then ask the assistant to try again and click **Allow**.
+
+</Accordion>
+
+<Accordion title="The assistant connects but finds no mail">
+
+Check each account's level under **Accounts**. At **Off**, an account is invisible to assistants. Search and reading need at least **Read**.
+
+</Accordion>
+
+<Accordion title="The helper doesn't match the installed Nimbra">
+
+The helper an assistant runs and the app must be from the same Nimbra. Update Nimbra, then reconnect the assistant (**Disconnect** and **Connect** again, or copy the command again).
+
+</Accordion>
+
+<Accordion title="Claude Desktop or Cursor doesn't show Nimbra">
+
+Restart the app after clicking **Connect**. If the status reads **Not installed**, open that app once so it creates its settings folder, then click **Connect** again.
+
+</Accordion>

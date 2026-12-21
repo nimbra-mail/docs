@@ -1,0 +1,148 @@
+---
+title: "Reading mail"
+description: "Read a conversation, act on it, and handle images, links, attachments, invitations and unsubscribing on Android."
+date: "2026-12-21"
+category: "Mail"
+categoryOrder: 2
+order: 2
+navIcon: "mail-open"
+---
+
+# Reading mail
+
+Tap a conversation to read it. Nimbra shows every message in the conversation, folds the ones you've read, and keeps the actions you need in a bar at the bottom. Mail is shown safely: no scripts run, nothing loads from the web unless you allow it, and links show where they go before they open.
+
+## The conversation
+
+At the top are **Back**, the subject, **Star** (amber when starred) and **More**. Below them:
+
+- The conversation's labels, as colored pills.
+- Who is in it, with their pictures, and how many messages there are, such as **Mira, Jonah and you · 3 messages**.
+- The messages, oldest first and the latest last. Turn on **Newest message first** in **Settings › Appearance** to reverse the order.
+
+Messages you've read fold to one line, and the latest one is open. Unread messages open as well, so you see everything new. Tap a message's header to fold or open it. A conversation with one message doesn't fold.
+
+In a conversation of five messages or more, the middle folds into one line such as **3 hidden messages** from **Mira, Jonah and 2 others**. Tap it to show them.
+
+### Message details
+
+Tap the **to** line under a sender's name for the details: **From**, **To**, **Cc**, **Bcc** (on messages you sent), **Reply-To** and **Date**. Your own address is marked **(you)**.
+
+Touch and hold an address in the details for **Copy address**, and, for other people, **Mail from** and **All mail with** that address, which open [Search](/android/search).
+
+### Messages elsewhere
+
+Like Gmail, Nimbra keeps a conversation's messages together even when some are in Trash or Spam. A line tells you, such as **1 deleted message** or **2 messages in Spam**, with **Show** and **Hide**. In Trash, the line counts the messages that are not in Trash.
+
+### When a message doesn't load
+
+If a message can't be loaded, Nimbra says **This message could not be loaded.** with the reason and **Try again**. If you open a conversation while offline, Nimbra waits a few seconds for the connection, and loads it on its own when you're back online.
+
+## Acting on a conversation
+
+A floating bar at the bottom holds the main actions:
+
+| Button | What it does |
+|---|---|
+| **Done** | Marks the conversation done (archives it) and closes it |
+| **Snooze** | Puts it away until later. See [Snooze and reminders](/android/snooze-and-reminders). |
+| **Move to trash** | Moves it to Trash and closes it. In Trash this is **Delete forever**. |
+| **Reply** | Replies to the sender |
+| **Forward** | Forwards the latest message |
+
+Done, Trash and Snooze close the conversation and show a toast with **Undo**. On a tablet the bar also has **Reply all**, **Star**, **More**, and **Previous thread** and **Next thread**. See [Getting around](/android/getting-around#on-foldables-and-tablets).
+
+### The More menu
+
+| Item | When it shows | What it does |
+|---|---|---|
+| **Reply all** | When it reaches someone Reply doesn't | Replies to everyone |
+| **Forward as attachment** | Always | Attaches the latest message as a file to a new message |
+| **Mark as unread** | Always | Marks it unread; it stays unread while you have it open |
+| **Label** | Gmail and JMAP accounts | Adds or removes labels |
+| **Move to** | Always | Moves it to a mailbox, folder or label |
+| **Star** or **Remove star** | Always | |
+| **Block sender** or **Unblock sender** | Unblock in the Blocked label | See [Blocking senders](/android/blocking) |
+| **Switch to reader view** or **Switch to original** | Formatted (HTML) mail | Changes how the mail is shown |
+| **Unsubscribe** | When the mailing list offers it | See [Unsubscribe](#unsubscribe) |
+| **Mail with this subject** | Always | Searches for the same subject |
+| **Move to Inbox** | When it's outside the inbox | |
+| **Open in Gmail** | Gmail accounts | Opens it in Gmail in your browser |
+| **Move to trash** or **Delete forever** | Always (Delete forever in Trash) | |
+| **Report spam** | Not in Spam or Trash | Moves it to Spam |
+
+## How mail looks
+
+### Original formatting and reader view
+
+With **Show original formatting** on (the default), formatted mail looks as its sender designed it. Wide newsletters are fitted to the screen, and you can pinch to zoom.
+
+**Reader view** shows the mail's text in Nimbra's own type instead, at the size you set in **Mail text size**. Switch a conversation with **More › Switch to reader view** or **Switch to original**, or turn off **Show original formatting** to read everything in reader view.
+
+In reader view, images follow **Show images in reader mode** (on by default). A strip above the message says **Images are hidden in reader mode.** with **Show images**, or **Images are shown in reader mode.** with **Hide images**. That choice is for this conversation only.
+
+### Dark theme
+
+Mail that has its own dark look shows it in the dark theme. For mail that's only light, **Darken emails in dark theme** (on by default) gives it a dark page, so a bright email doesn't flash at night. Turn it off in **Settings › Appearance** to see light mail as sent.
+
+### Remote images
+
+Remote images are pictures a message loads from the web. They can tell the sender you opened the mail. **Load remote images** is on by default; tracking pixels are never loaded either way.
+
+When you turn it off, messages with remote images show **Remote images are hidden to protect your privacy.** with **Load images**. If the message proves it comes from its sender, **Load images** offers:
+
+| Choice | What it does |
+|---|---|
+| **This message only** | Loads the images in this message |
+| **Always from** the address | Always loads images from this sender |
+| **Always from** the domain | Always loads images from everyone at that domain |
+
+Senders you trust are listed in **Settings › Appearance › Always load images from**, where you can remove them. See [Appearance](/android/appearance#reading).
+
+<Callout type="note">
+
+Nimbra fetches remote images itself, only over secure (https) connections and only from public servers on the internet. The message itself never loads anything.
+
+</Callout>
+
+### Mark as read
+
+By default a conversation is marked read when you open it. In **Settings › Appearance › Mark as read** you can choose **After 2 seconds** (leave sooner and it stays unread) or **Manually**.
+
+## Links
+
+When you tap a web link in a message, Nimbra first shows its real address and host, so a link that says one thing and goes somewhere else can't fool you. Then choose **Open Link** (in your browser, or the app that owns the link), **Copy Link** or **Cancel**. Only web links (http and https) open.
+
+Email links (`mailto:`) open a new message in Nimbra.
+
+## Attachments
+
+Each attached file shows as a tile with its type (such as **PDF**), name, kind and size, and a paperclip appears beside the message's time.
+
+- **Tap** a file to open it in another app on your phone. If none can, Nimbra says **No app on this phone opens this file.**
+- **Touch and hold** for **Open** and **Share** (Android's share sheet).
+
+Nimbra hands the file to one app at a time, and removes its copy from the phone when you leave the conversation.
+
+### Calendar invitations
+
+Tap an invitation (an `.ics` file) for **Add to Calendar**. Your calendar app opens a new event filled in from the invitation, and you save it there. Nimbra doesn't ask for access to your calendar. **Open** and **Share** are still in the file's long-press menu.
+
+## Unsubscribe
+
+When a mailing list offers a way out, **More › Unsubscribe** appears.
+
+- **On the web:** Nimbra asks first: **Opens** the list's site **in your browser to unsubscribe.** Tap **Open** with the site's name to go there, or **Cancel**.
+- **By email:** Nimbra opens a ready-made unsubscribe message in Compose, without a signature. Send it to unsubscribe. If you're already writing something, Nimbra asks you to **Finish or close what you are writing, then tap Unsubscribe again.**
+
+If the list's unsubscribe address is broken, Nimbra says **This list's unsubscribe address is not valid.**
+
+## Delete forever
+
+In Trash, **Delete forever** removes a conversation from the server for good. Nimbra asks first: **Delete forever?** **It is deleted from the server for good. This can't be undone.**
+
+<Callout type="info">
+
+For Gmail accounts signed in with Google, deleting for good needs Google's full mail access, which Nimbra doesn't ask for until you need it. The first time, Nimbra says **One more permission** and **Continue** opens Google's page to allow it. Nothing is deleted until you do. The same applies to **Empty Trash** and **Empty Spam**.
+
+</Callout>

@@ -1,0 +1,112 @@
+---
+title: "Privacy and security"
+description: "How Nimbra for Android protects your mail and sign-ins, what it asks permission for, and what leaves your phone."
+date: "2026-12-21"
+category: "Settings"
+categoryOrder: 3
+order: 5
+navIcon: "shield"
+---
+
+# Privacy and security
+
+Nimbra is private by default. It talks straight to your mail provider, with no Nimbra server in between, and keeps your mail and sign-ins on the phone, encrypted. No ads, no tracking. This page explains how, and lists everything that leaves the phone besides your mail.
+
+## Your mail stays on the phone
+
+| | How |
+|---|---|
+| **Encrypted on this phone** | **Mail is locked with a key sealed by the Android Keystore.** Nimbra's copy of your mail lives in an encrypted store. |
+| **Sign-ins in the Keystore** | **Passwords and sign-ins are sealed with a key that never leaves the Android Keystore.** They're never written to logs. |
+| **Only what it needs** | **Nimbra asks to read, organize and send. Deleting forever asks once.** |
+| **Mail is shown safely** | **Scripts never run and web links open outside Nimbra. Remote images, which can tell senders you opened their mail, are your choice in Settings › Appearance.** |
+
+### No backups to Google
+
+Nimbra turns off Android's cloud backup and phone-to-phone transfer for itself. Your mail, passwords and sign-ins never go into your Google backup, and don't move to a new phone that way. To move to a new phone, export your settings (which leave out passwords and mail) and sign in again. See [Backup and new phones](/android/backup).
+
+## Signing in
+
+- Google and Microsoft sign-ins open in your browser, on the provider's own page. Nimbra never sees your Google or Microsoft password.
+- Nimbra accepts the answer from a sign-in page only for a sign-in it started, and only once.
+- Passwords, app passwords and API tokens for other accounts are sealed in the Keystore as soon as you sign in.
+- For Gmail accounts signed in with Google, Nimbra asks only to read, organize and send. It asks for Google's full mail access only when you first delete something forever or empty Trash or Spam.
+
+## Connections
+
+- **Every connection is encrypted.** Nimbra connects to mail servers only over TLS, and plain unencrypted connections are turned off for the whole app.
+- **Certificates are checked against a fixed list.** Nimbra checks servers' certificates against Mozilla's list of trusted certificate authorities, the one Firefox uses, not the certificates installed on the phone.
+- **Server lookups use your phone's DNS**, including Private DNS if you've set it up. Nimbra doesn't send your address to any lookup service of its own.
+
+<Callout type="warning">
+
+Because Nimbra trusts only Mozilla's list, a certificate that your company or you installed on the phone isn't trusted. A mail server that relies on one (a company's own certificate authority, or a self-signed certificate) won't connect. If a server's certificate is valid but made out to another name, Nimbra offers to use that name instead (see [Add your accounts](/android/add-accounts#certificates-for-another-name)).
+
+</Callout>
+
+## How mail is shown
+
+- **No scripts.** Formatted mail is shown with JavaScript turned off entirely.
+- **Nothing loads by itself.** A message can't fetch anything from the web. Remote images come only through Nimbra, over https, from public servers, and only when you allow them. Tracking pixels are never loaded.
+- **No surprises from links.** Tapping a link shows its real address first, and web links open in your browser, outside Nimbra.
+- **Nothing kept by the viewer.** The mail view has no cookies, storage, downloads or pop-ups.
+
+See [Reading mail](/android/reading#remote-images) for the image settings.
+
+### Attachments
+
+When you open an attachment, Nimbra gives that one file to the app you open it with, and only that file. Nimbra's copy is removed when you leave the conversation.
+
+## Permissions
+
+Nimbra asks for a permission only when you use what needs it.
+
+| Permission | When Nimbra asks |
+|---|---|
+| Notifications | On Android 13 and later, after you tap **Turn on notifications** in Nimbra's own **Know when mail arrives** sheet |
+| Contacts | Only when you turn on **Contacts** in **Settings › Privacy & Security** |
+| Alarms for snoozes | Never asked. Where Android grants exact alarms, snoozes come back on time. |
+| Network | Granted with the app, for your mail |
+
+Nimbra doesn't ask for your location, camera, microphone, calendar, photos or files. Attachments and pictures come through Android's photo and file pickers, which give Nimbra only what you pick. Invitations go to your calendar app, which saves the event.
+
+## What leaves your phone
+
+Besides talking to your mail provider, Nimbra sends only these, and you control each:
+
+| What | When | Who sees what |
+|---|---|---|
+| Anonymous usage count | Each time Nimbra opens, if **Anonymous usage counts** is on | One count with the app version and Android version. No ID, no address, nothing about your mail. |
+| Remote images | When you allow them (**Load remote images**, on by default) | The image's server sees your IP address, and that the mail was opened |
+| Business logos | On mail proven to come from its sender (on by default) | The logo is fetched from where the company publishes it |
+| Gravatar pictures | Only if you turn on **Gravatar** | Gravatar gets a hash of the sender's address and your IP address |
+| Website icons | Only if you turn on **Website Icons** | The sender's website sees your IP address |
+| Google icons | Only if you turn on **Google Icons** | Google sees the sender's domain and your IP address |
+
+Contacts never leave the phone. Nimbra has no crash reporting and no ads.
+
+## Privacy and security settings
+
+Open **Settings › Privacy & Security**.
+
+### Mail on this phone
+
+**Clear mail kept on this phone** deletes Nimbra's copy of your mail from the phone. It asks first:
+
+**Nimbra deletes its copy of your mail from this phone. Your mail stays on the server and downloads again as needed. Snoozes and reminders, blocked senders, address suggestions, profile pictures and messages waiting to send from this phone are deleted too.**
+
+With Contacts on, what Nimbra keeps from your contacts is deleted too, and Contacts is turned off. Your accounts stay signed in.
+
+To clear one account only, use **Clear this account's mail** on its page (see [Settings reference](/android/settings#account-page)).
+
+### Contacts
+
+**Contacts** is off by default. **Suggests addresses, finds people in search and shows their photos, from the contacts on this phone. Nothing is sent anywhere.**
+
+When you turn it on, Android asks for permission to read your contacts. Nimbra only reads them, never changes them, and keeps up when your contacts change. The switch shows how many contacts have an email address. If you said no, Nimbra says **Nimbra is not allowed to read your contacts. You can allow it in Settings.** with **Open Settings**.
+
+Android gives access to all contacts or none; there's no way to share only some.
+
+### Usage
+
+**Anonymous usage counts** is on by default. **Each time Nimbra opens it sends one count with the app and Android versions: no ID, no address, nothing about your mail. It tells us how many people use Nimbra.** Turn it off and nothing is sent. Builds you make yourself from the source code don't send it, and nothing is sent while you're offline.

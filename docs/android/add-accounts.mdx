@@ -1,0 +1,206 @@
+---
+title: "Add your accounts"
+description: "Add Gmail, Microsoft, iCloud, Fastmail and any IMAP or JMAP account to Nimbra on Android."
+date: "2026-12-21"
+category: "Get started"
+categoryOrder: 1
+order: 2
+navIcon: "user-plus"
+---
+
+# Add your accounts
+
+Nimbra signs in to your mail provider from your phone. Your mail and sign-ins stay on the phone, encrypted, and you can add as many accounts as you like. This page covers the first account, every kind of account, and what to do when a sign-in is refused.
+
+## The Welcome screen
+
+The first time you open Nimbra, it shows **Connect your inbox** with three ways in:
+
+| Button | For |
+|---|---|
+| **Continue with Google** | Gmail (today with an app password, see below) |
+| **Continue with Microsoft** | Outlook.com, Hotmail and Microsoft 365 |
+| **Use another address** | iCloud, Fastmail, Yahoo, AOL, Zoho, your own domain, or any IMAP or JMAP server |
+
+On a tablet the words and buttons sit in the middle of the screen. On a foldable opened like a book, the words are on one half and the buttons on the other.
+
+## Add another account
+
+Once you have one account, add more from any of these places:
+
+- Tap your account picture at the top left of the Inbox, then **Add account**.
+- Tap your account picture on **Mailboxes**, then **Add account**.
+- **Settings › Accounts › Add account**.
+- In an empty Space, under **Add an account** (see [Spaces](/android/spaces)).
+
+Each opens **Add another inbox**, with three cards: **Google**, **Microsoft** and **Another address**. While one card is signing in it shows a spinner, and the others wait.
+
+## Gmail
+
+<Callout type="info">
+
+Google is still reviewing Nimbra, and until it finishes, Google limits how many people can sign in on Google's own page. So for now, **Continue with Google** and the **Google** card open a short **Gmail** form that takes an app password instead. When the review is done, they will open Google's sign-in page, and you'll sign in there as with Microsoft.
+
+</Callout>
+
+An app password is a 16-letter password that Google makes for one app. It needs 2-Step Verification turned on in your Google Account.
+
+<Steps>
+<Step title="Open the Gmail form">
+
+  Tap **Continue with Google** on the Welcome screen, or the **Google** card in **Add another inbox**. The card reads **Gmail, with an app password from your Google Account.**
+
+</Step>
+<Step title="Make an app password">
+
+  Tap **Make an app password**. It opens your Google Account's app passwords page in the browser. Make one (any name will do) and copy the 16 letters. **Step by step** opens a guide with pictures.
+
+</Step>
+<Step title="Fill in the form">
+
+  Type your Gmail address in **Email** and paste the 16 letters in **App password**. The eye button shows or hides what you typed.
+
+</Step>
+<Step title="Sign in">
+
+  Tap **Sign in**. Nimbra checks the password, and your Inbox opens.
+
+</Step>
+</Steps>
+
+If Nimbra says **Use an app password from your Google Account, not your Google password.**, the password you typed is your normal Google password. Make an app password and use that.
+
+<Callout type="note">
+
+If you have signed in to Nimbra with Google before, **Use Google sign-in** under the form opens Google's page instead.
+
+</Callout>
+
+Gmail accounts work with Gmail's labels, Split Inbox categories, **Send mail as** addresses and signatures. See [Mailboxes, labels and folders](/android/mailboxes).
+
+## Microsoft
+
+<Steps>
+<Step title="Choose Microsoft">
+
+  Tap **Continue with Microsoft**, or the **Microsoft** card (**Outlook.com, Hotmail and Microsoft 365. You sign in on Microsoft's page.**).
+
+</Step>
+<Step title="Sign in on Microsoft's page">
+
+  Microsoft's sign-in page opens in your browser, not inside Nimbra. Sign in and allow Nimbra access to your mail.
+
+</Step>
+<Step title="Come back to Nimbra">
+
+  Microsoft hands you back to Nimbra, and your Inbox opens.
+
+</Step>
+</Steps>
+
+If you close the page without finishing, nothing happens: you're back where you were, with no error. Nimbra only accepts an answer for a sign-in it started, and only once.
+
+## Another address
+
+**Another address** (or **Use another address**) is for everything else: **Zoho, iCloud, Fastmail, Yahoo or your own domain. Nimbra finds the servers.** It works with IMAP and SMTP servers, and with JMAP servers such as Fastmail.
+
+<Steps>
+<Step title="Type your address and password">
+
+  Fill in **Email** and **Password**. With two-step sign-in on at your provider, use an app password. The password is kept in secure storage on the phone.
+
+</Step>
+<Step title="Let Nimbra look at the address">
+
+  When you leave the **Email** field, Nimbra checks whether the address has a JMAP server. For Fastmail and other JMAP servers the form changes (see below).
+
+</Step>
+<Step title="Sign in">
+
+  Tap **Sign in**. Nimbra shows **Finding the servers and checking the password…**, finds the servers from your address, and checks your password on both the incoming and the outgoing server, so sending works from the start.
+
+</Step>
+</Steps>
+
+### Fastmail
+
+Fastmail signs in with an API token instead of your password. When you type a Fastmail address, the password field becomes **API token**, with this help: **Fastmail signs in with an API token, not your password. Make one in Fastmail's settings and give it Mail access, and Email submission so Nimbra can send.**
+
+1. Tap **Make an API token** to open Fastmail's token settings.
+2. Make a token with **Mail** access and **Email submission**.
+3. Paste it in **API token** and tap **Sign in**.
+
+To use Fastmail over IMAP with a password instead, tap **Use a password instead**. **Use an API token instead** switches back.
+
+### Other JMAP servers
+
+When another server has JMAP (Stalwart, for example), Nimbra says **This server has JMAP. Sign in with your password, or an app password or API key if your mail service makes them.** To use IMAP instead, tap **Use IMAP instead**; **Use JMAP instead** switches back.
+
+### Enter the servers yourself
+
+If Nimbra can't find the servers, it says **Nimbra could not find this account's servers. Check them below.** and shows the servers. You can also open them at any time with **Enter the servers yourself**.
+
+| Field | What to enter |
+|---|---|
+| **Server** | The server's name, such as `imap.example.com` under **INCOMING (IMAP)** and `smtp.example.com` under **OUTGOING (SMTP)** |
+| **Port** | Filled in for you from **Security**. You can change it. |
+| **Security** | **SSL/TLS** or **STARTTLS** |
+| **User name** | Usually your address |
+
+The usual ports:
+
+| | SSL/TLS | STARTTLS |
+|---|---|---|
+| Incoming (IMAP) | 993 | 143 |
+| Outgoing (SMTP) | 465 | 587 |
+
+While the port is still a usual one, it follows the **Security** you pick. Back returns to the first form.
+
+### Certificates for another name
+
+Sometimes a server's certificate is made out to a different name than the one you typed (a host that serves many domains, for example). Nimbra then says, for example, **The incoming (IMAP) server's certificate is for another name: mail.host.com. Nimbra can use that name, and checks the certificate as usual.** Tap **Use** with that name and confirm: Nimbra puts the name in the server field and tries again. The certificate is still checked in full.
+
+If the certificate names nothing Nimbra can use, it says the certificate is for other names **so Nimbra did not connect**. Nimbra never connects to a server whose certificate doesn't check out.
+
+## While Nimbra signs in
+
+After **Sign in**, the form gives way to a page with your address and what Nimbra is doing (**Checking…**, **Checking the API token…**, or **Finding the servers and checking the password…**). When the account is in, your Inbox opens. If the server refuses, the form comes back with the reason.
+
+The first time an account's inbox downloads, a card above the tab bar says, for example, **Loading Gmail for the first time…** with a progress bar. It shows once per account on each phone.
+
+## When a sign-in is refused
+
+| Nimbra says | What to do |
+|---|---|
+| **The server did not take that password. Check it, or use an app password.** | Check the password. If your provider has two-step sign-in, make an app password. |
+| **Use an app password from your Google Account, not your Google password.** | Make a Google app password (see [Gmail](#gmail)). |
+| **Yahoo takes only an app password here, not your Yahoo password.** | Make one in Yahoo's Account security settings and paste it in. |
+| **AOL takes only an app password here, not your AOL password.** | Make one in AOL's Account security settings and paste it in. |
+| **iCloud takes only an app-specific password here, not your Apple Account password.** | Make one at account.apple.com, under Sign-In and Security, and paste it in. |
+| **iCloud signs in an address on your own domain with your iCloud address, not this one.** | Nimbra opens the servers with **User name** empty. Type your iCloud address there (it ends in @icloud.com, @me.com or @mac.com) and use an app-specific password. |
+| **This address signs in with Microsoft. Go back and choose Continue with Microsoft.** | Use **Microsoft** instead of Another address. |
+| **(Provider) only lets mail apps in through its own sign-in, which Nimbra does not have yet.** | This provider can't be added yet. |
+| **The server did not take that API token. Check it, or make a new one.** | Make a new Fastmail token with Mail access and Email submission. |
+| **Nimbra could not reach the server. Check your connection and the server's name.** | Check you're online, and check the server names if you typed them. |
+
+For Gmail, Yahoo, AOL and iCloud, **How?** next to the message opens a step-by-step guide to making an app password.
+
+## Several accounts
+
+There's no limit on accounts. With two or more:
+
+- The Inbox shows **All inboxes**, every account's inbox merged, or one account you pick. See [Inbox, swipes and selecting](/android/inbox).
+- Change their order on **Mailboxes**: tap **Edit** next to **ACCOUNTS** and drag the handles. The order is used in Mailboxes, All inboxes and Compose's From menu. Tap **Done** when you're finished.
+- Choose which account new messages come from in **Settings › Send new messages from**. It is used on All inboxes and for email links from other apps.
+- Give each account a name and a color in Settings. See [Settings reference](/android/settings#account-page).
+- Group accounts into [Spaces](/android/spaces).
+
+## Signing in again
+
+If a provider ends an account's sign-in (you changed your password, or revoked access), Nimbra tells you the account was signed out. Open **Settings**, tap the account, and:
+
+- **Google or Microsoft:** tap **Sign in again**. Nimbra opens the provider's page.
+- **IMAP or JMAP:** type the new password (or an app password) under **SIGN IN AGAIN**. If the server refuses the new one, Nimbra keeps the old one.
+- **Fastmail:** paste a new API token with Mail access and Email submission.
+
+To take an account off the phone, see [Remove an account](/android/settings#account-page).

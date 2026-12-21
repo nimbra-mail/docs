@@ -1,0 +1,158 @@
+---
+title: "Inbox, swipes and selecting"
+description: "Read the Inbox and All inboxes, use Split Inbox, swipe rows, long-press for every action, and act on many conversations at once."
+date: "2026-12-21"
+category: "Mail"
+categoryOrder: 2
+categoryIcon: "mail"
+order: 1
+navIcon: "inbox"
+---
+# Inbox, swipes and selecting
+
+The Inbox is where your day starts. It lists your newest conversations, grouped by day, and lets you clear them with a swipe, a long-press, or many at once.
+
+## All inboxes or one account
+
+Tap your account picture at the top left of the Inbox to choose what it shows:
+
+- **All inboxes**: every account's inbox merged, newest first. It shows when you have more than one account (in the Space shown, see [Spaces](/ios/spaces)).
+- **One account**: pick its address to see its inbox alone.
+
+With **Account colors** on (**Settings › Appearance**), rows in **All inboxes** get a thin bar in their account's color so you can tell them apart.
+
+## How the list is grouped
+
+| List | Groups |
+|---|---|
+| Inbox | **TODAY**, **EARLIER** |
+| Inbox with **Inbox type** set to **Starred first** | **STARRED**, **EVERYTHING ELSE** |
+| Other mailboxes | **THIS WEEK**, **THIS MONTH**, **EARLIER** |
+| Snoozed and Reminders | **TODAY**, **TOMORROW**, **THIS WEEK**, **NEXT WEEK**, **LATER** (by when they come back) |
+
+**Inbox type** is in **Settings › Appearance › Layout**.
+
+## What a row shows
+
+- The sender's picture, or their initials. See [profile pictures](/ios/settings#profile-pictures).
+- The sender's name (their address if there is no name), and the number of messages in the conversation.
+- The first label, as a colored pill.
+- The time (with the year for earlier years).
+- The subject, a paperclip when the conversation has attachments, and two lines of preview.
+
+With **Subject on its own line** on (the default), the subject sits on its own line above two lines of preview. Turn it off to show the subject and preview side by side.
+
+In Drafts, rows show **Draft**. In search results, the pill says where a conversation is: Trash, Spam, Sent, Drafts or Done.
+
+## Split Inbox (Gmail)
+
+Gmail accounts show chips above the list: **Inbox** (everything), **Primary**, **Updates**, **Promotions** and **Social**, each with its unread count. In **All inboxes**, the chips gather each category from every Gmail account. Other accounts have one inbox and no chips.
+
+## The More menu
+
+Tap the three dots at the top right:
+
+| Item | What it does |
+|---|---|
+| **Show** › **All** or **Unread** | Filters the list to unread conversations. With nothing unread, the list says "No unread mail". |
+| **Select** | Starts selecting conversations (see below). |
+| **Mark all as read** | Marks every conversation in the list as read. |
+
+## Checking for mail
+
+Pull the list down. A glass circle fills with a colored ring: "Pull to check mail", then "Release to check mail" with a light tap, then "Checking mail", and finally "Up to date" or the number of new messages. This works in the Inbox, the Mailboxes tab, every mailbox, and at Inbox zero.
+
+Nimbra also checks by itself while open (every 30 seconds by default, see [Settings reference](/ios/settings#mail)) and in the background when iOS allows it.
+
+The first time an account loads, a card above the tab bar says "Loading Gmail for the first time…" (or Outlook, or "your mail") with a sliding bar. Lists you have seen before show at once from the device.
+
+## Swipe actions
+
+Swipe a row to act on it without opening it. There are three places for an action:
+
+| Setting | Where it is | Default |
+|---|---|---|
+| **Swipe right** | One button. A full swipe runs it. | **Done** |
+| **Swipe left** | The button beside the row. | **Snooze** |
+| **Full swipe left** | The button at the edge. A full swipe runs it. | **Trash** |
+
+Each can be **Done**, **Snooze**, **Trash**, **Read**, **Star** or **None**. Change them in **Settings › Swipe actions**. They are kept on this device.
+
+Actions adapt to where you are:
+
+- **Done** works in an inbox. In Done, Spam and Trash it becomes **Inbox** (move back to the inbox).
+- **Snooze** works in an inbox and opens the Snooze sheet.
+- **Trash** becomes **Delete** inside Trash, which deletes forever and asks first. A full swipe never deletes forever.
+- **Read** switches between read and unread, **Star** between star and no star.
+
+Only one row is open at a time. Tap anywhere to close it. VoiceOver users find the same actions in the row's actions rotor.
+
+## Long-press a row
+
+Touch and hold a row for its menu:
+
+| Item | When |
+|---|---|
+| **Select** | Always. Starts selecting with this row. |
+| **Mark as read** / **Mark as unread** | Always. |
+| **Star** / **Remove star** | Always. |
+| **Mark done** | In an inbox. |
+| **Move to inbox** | In Done, Spam or Trash. |
+| **Label…** | Accounts with labels (Gmail, JMAP). |
+| **Move to…** | Always. |
+| **Move to trash** | Outside Trash. **Delete forever** inside Trash. |
+| **Report spam** | Outside Spam and Trash. |
+| **Mail from** the sender, **All mail with** the sender, **Mail with this subject** | Finds related mail. See [Search](/ios/search#find-related-mail). |
+| **Open in Gmail** | Gmail accounts. |
+
+## Selecting many conversations
+
+<Steps>
+<Step title="Start selecting">
+
+Tap **More › Select**, or long-press a row and tap **Select**. The title reads **Select conversations**, then the number selected.
+
+</Step>
+<Step title="Pick conversations">
+
+Tap rows to select them. **Select all** selects the whole list (up to 2,000 at a time: "Selected the first 2000."). **Deselect all** clears it.
+
+</Step>
+<Step title="Act on them">
+
+Use the action bar at the bottom: **Done** (or back to the inbox from Done, Spam or Trash), read or unread, star or unstar, **Move to**, and **Move to trash** (**Delete forever** inside Trash). **More** has **Label…**, **Snooze…** and **Report spam** where they apply.
+
+</Step>
+<Step title="Finish">
+
+Tap **Cancel** to stop selecting.
+
+</Step>
+</Steps>
+
+On iPad with a keyboard, Shift-click selects a range, <Kbd>Cmd+A</Kbd> selects all and <Kbd>Esc</Kbd> cancels.
+
+**Move to** works when all the selected conversations are from one account. Deleting forever asks first: "Delete N forever? They are deleted from the server for good. This can't be undone."
+
+### Progress, Cancel and Undo
+
+The rows change at once while Nimbra does the work in batches. A toast shows a progress ring, such as "Marking N done…" or "Moving N to trash…".
+
+- **Cancel** stops what has not gone out yet ("N stopped before they went out").
+- **Undo** reverses everything ("Undone").
+- If the server refuses some, they come back to the list and Nimbra says why: "N couldn't be changed".
+
+## Undo
+
+Done, Trash, Snooze, Report spam and Block show a toast with **Undo** for a few seconds. See [Getting around](/ios/getting-around#toasts-and-undo).
+
+## Inbox zero
+
+When an inbox, a Split Inbox category or **All inboxes** is empty, Nimbra shows Inbox zero: an aurora and a line for the day, one of 365, with its author. You choose the look in **Settings › Appearance › Inbox zero**:
+
+- **Sun and moon** (default): the sun by day, from 6:00 to 18:00, and the moon at night, rising to the height the clock puts it, with stars that fade as the sun climbs.
+- **Classic**: "Inbox zero." in a large serif headline under a starry sky.
+
+At night a star sometimes falls. You can still pull down to check mail; the headline comes down with the pull.
+
+On the desktop app, see [The message list](/message-list) and [Swipe actions](/swipe-actions).

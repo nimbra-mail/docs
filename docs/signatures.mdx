@@ -1,0 +1,132 @@
+---
+title: "Signatures"
+description: "Make signatures for each account and address, add a logo, share one across accounts, and change it per message."
+date: "2026-12-21"
+category: "Write"
+categoryOrder: 5
+order: 6
+navIcon: "signature"
+---
+# Signatures
+
+A signature is the block under your messages: your name, title, links, perhaps a logo. Each account in Nimbra has its own signatures and a default one, each of its addresses can start with a different one, and you can share a signature across every account. Make and edit them in **Settings › Composing › Signatures**.
+
+## Make a signature
+
+<Steps>
+<Step title="Open Settings › Composing">
+    Scroll to **Signatures** and pick the account. "Each account has its signatures, and any shared with all."
+</Step>
+<Step title="Click New signature">
+    Give it a name in the name field (it reads "Untitled" until you do), up to 60 characters.
+</Step>
+<Step title="Write it">
+    Write it in **Text**, or paste HTML in **HTML**. Check it in **Preview**.
+</Step>
+<Step title="Choose the default">
+    Click **Make default** to start new messages from this account with it. The default carries a **Default** badge.
+</Step>
+</Steps>
+
+An account can have up to 20 signatures ("An account can have 20 signatures."). A signature's HTML can be up to 20 KB.
+
+### The account's default
+
+The default signature goes under every new message, reply and forward from the account. The default can also be **No signature**:
+
+- With no signatures yet: "Messages from this account have no signature. Make one with New signature."
+- With signatures but none as default: "Messages from this account start without a signature. Pick one in the composer whenever you want one."
+
+### Sent with Nimbra
+
+A new account starts with a one-line **Sent with Nimbra** signature, where "Nimbra" links to nimbra.me. Change it or delete it like any other. Once deleted it never comes back, and it isn't added when you already have a shared signature.
+
+## The three editors
+
+| Tab | What it is for |
+| --- | --- |
+| **Text** | Formatted like a message: <Kbd>Mod+B</Kbd>, <Kbd>Mod+I</Kbd>, <Kbd>Mod+U</Kbd>, and <Kbd>Mod+K</Kbd> for links. The toolbar is the composer's, without lists and quotes. |
+| **HTML** | The signature's code, to paste one made elsewhere. "Scripts, forms and unsafe links are taken out as it is saved." |
+| **Preview** | The signature as it will look. "Images are kept on this Mac." **Refresh images** downloads its web images again. |
+
+If a signature has HTML that the text editor can't keep (a complex layout, for example), **Text** says "This signature has HTML the text editor can't keep. Edit it in HTML." with an **Edit in HTML** button.
+
+## Pictures and logos
+
+<Steps>
+<Step title="Add the picture">
+    In the **Picture** row, click **Add picture…** and choose a PNG, JPEG, GIF or WebP file of up to 10 MB. You can also drop or paste a picture onto the signature's text. It goes in at the cursor.
+</Step>
+<Step title="Size it">
+    Click the picture for **Small**, **Best fit**, **Original size** or **Full width**, or drag its corners.
+</Step>
+<Step title="Place it">
+    Choose **Beside text** to put it in a column of its own with your text next to it, the way Outlook, Gmail and Apple Mail show logos. **Inline** keeps it in the line of text. Drag the picture to move it.
+</Step>
+</Steps>
+
+Nimbra shrinks the picture to suit a signature (at most 600 by 192 pixels and 100 KB) and strips its hidden details, such as camera and location data. It goes **inside each message**, never as an attachment, and is never loaded from a server, so recipients see it even with remote images off.
+
+If a picture can't be used:
+
+| Message | What to do |
+| --- | --- |
+| "That file is over 10 MB. Choose a smaller one." | Pick a smaller file. |
+| "Nimbra can't use that file. Choose a PNG, JPEG, GIF or WebP picture." | Convert it first. |
+| "That picture is too detailed for a signature. A simpler logo works best." | Use a simpler picture. |
+| "The file couldn't be read." / "The picture couldn't be saved on this Mac." | Try again, or another file. |
+
+### Pictures from the web
+
+A signature's HTML can point to a picture on the web (an `https://` address). To show it to you while you write, Nimbra downloads each one once (from a public `https` address only, up to 1 MB, PNG, JPEG, GIF or WebP) and keeps a copy on your computer. The message you send still points to the picture on the web, so recipients load it from there. **Refresh images** in **Preview** downloads them again.
+
+## Share a signature with every account
+
+Turn on **Use in every account** (the people icon) on a signature: "The same signature in all your accounts. A change here shows in every one." Each account still picks its own default.
+
+## Signatures by address
+
+When an account has other addresses (see [Addresses and aliases](/addresses)), **Signatures by address** lets each one start with its own signature, the **Account default**, or **No signature**.
+
+### Use Gmail's signature
+
+When a Gmail address has a signature in Gmail, Nimbra offers it: "Gmail has a signature for this address. Use it as the account's default." Click **Use Gmail's** to add it as one of the account's signatures, to edit like the others.
+
+## Delete a signature
+
+Click **Delete signature** and confirm. "New messages can no longer use it. Messages already sent and drafts keep it as they are." Deleting a shared signature removes it from every account.
+
+## Signatures in the composer
+
+The signature sits under what you write, kept apart from your text.
+
+- Point at it to outline it and show a chip with its name ("Choose a signature"). Click the chip to pick another signature, **No signature**, or **Edit signatures…** (which opens Settings).
+- Without a signature, the chip reads **Add signature**.
+- Click inside the signature to change it **for this message only**. It shows **Edited**, and **Reset to saved signature** in the chip's menu puts the saved one back. Settings are not changed.
+- Changing **From** keeps a signature you edited. Otherwise it switches to the new address's signature.
+- Inside the signature, only text formatting applies (bold, italic, underline, strikethrough, clear formatting).
+
+## Make a signature with writing help
+
+If you have set up [writing help](/writing-help), Nimbra can make the signature for you from a description.
+
+<Steps>
+<Step title="Open the chat">
+    In the signature's toolbar, click the sparkles ("Make it with writing help"). The signature box turns into a chat.
+</Step>
+<Step title="Describe it">
+    Type what it should have: "Describe your signature: name, title, phone, links…". For example: "my name, title and phone on the left, my website and LinkedIn on the right, violet accent". For a logo, give its `https://` address. Click **Make**.
+</Step>
+<Step title="Ask for changes">
+    While it writes, it shows "Writing your signature…" (**Stop** ends it). The new signature replaces the old one. Ask again to change it: "smaller", "a link", "two columns".
+</Step>
+<Step title="Undo if needed">
+    **Undo** brings back the signature from before, until you edit it by hand.
+</Step>
+</Steps>
+
+What writing help makes is built for email: tables for the layout, inline styles, web-safe fonts in pixel sizes, colors that read on light and dark backgrounds, at most 600 pixels wide, and no scripts, forms, SVG or background pictures, so it looks the same in Outlook, Gmail and Apple Mail. A logo or photo is used only from an `https://` address you give. The model is told never to invent a phone number, address or link you didn't give it. Its answer is cleaned the same way as HTML you paste, so nothing in it can run, load from elsewhere or track who reads it. A signature cut off by the answer length limit is not used.
+
+<Callout type="info">
+  This sends what you ask, your earlier asks for this signature (while Settings is open), the signature you have, and your account's name to the provider you chose. With a provider that isn't on your computer, Nimbra asks once before the first request: "This sends what you ask, and the signature you have, to …, under its terms. You'll be asked only once."
+</Callout>

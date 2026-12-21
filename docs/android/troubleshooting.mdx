@@ -1,0 +1,227 @@
+---
+title: "Troubleshooting"
+description: "Fixes for sign-in, sync, notifications, sending and other problems in Nimbra for Android."
+date: "2026-12-21"
+category: "Settings"
+categoryOrder: 3
+order: 8
+navIcon: "life-buoy"
+---
+
+# Troubleshooting
+
+Most problems come down to a password, a connection, or Android holding back background work. Find what you're seeing below. Messages in **bold** are what Nimbra shows.
+
+## Installing
+
+<Accordion title="I can't find Nimbra on Google Play">
+
+Nimbra for Android isn't on Google Play yet, and there's no download on nimbra.me for it. You can build it from its source code at [github.com/nimbra-mail/android](https://github.com/nimbra-mail/android). See [Nimbra for Android](/android).
+
+</Accordion>
+
+<Accordion title="Android says the app isn't compatible with my phone">
+
+Nimbra needs Android 10 or newer and a 64-bit phone. Phones that can only run 32-bit apps can't run it.
+
+</Accordion>
+
+<Accordion title="Sign-in with Google (or Microsoft) isn't set up in this build of Nimbra">
+
+A copy of Nimbra built from source needs its own Google and Microsoft sign-in set up before those buttons work. The repository's instructions explain how. Accounts added with **Another address** (IMAP, JMAP and Fastmail) work without it.
+
+</Accordion>
+
+## Signing in
+
+<Accordion title="Gmail doesn't take my password">
+
+While Google reviews Nimbra, Gmail is added with an app password, not your Google password. If Nimbra says **Use an app password from your Google Account, not your Google password.**, make one: turn on 2-Step Verification in your Google Account, then tap **Make an app password** in the Gmail form. See [Add your accounts](/android/add-accounts#gmail).
+
+</Accordion>
+
+<Accordion title="The server did not take that password">
+
+Check the password, then check whether your provider needs an app password. Yahoo, AOL and iCloud take only app passwords in mail apps, and so do most providers once two-step sign-in is on. Nimbra names the provider when it knows, with a **How?** link.
+
+</Accordion>
+
+<Accordion title="Nimbra could not find this account's servers">
+
+Nimbra looks up servers from your address, but some providers don't publish them. Type them in yourself: you'll find them on your provider's help pages, usually under "IMAP" or "mail app settings". See [Enter the servers yourself](/android/add-accounts#enter-the-servers-yourself).
+
+</Accordion>
+
+<Accordion title="Nimbra could not reach the server">
+
+Check that the phone is online. If you typed the servers, check their names, ports and **Security**. Some Wi-Fi networks (at work, in hotels) block mail ports; try mobile data.
+
+</Accordion>
+
+<Accordion title="The server's certificate is for another name">
+
+The server's certificate is made out to a different name than the one you typed. If Nimbra offers **Use** with another name, tap it: Nimbra uses that name and checks the certificate in full. If it says the certificate is for other names **so Nimbra did not connect**, ask your provider for the right server name.
+
+</Accordion>
+
+<Accordion title="My company's mail server won't connect">
+
+Nimbra trusts the same certificate authorities as Firefox, not certificates installed on the phone. A server that uses your company's own certificate authority, or a self-signed certificate, won't connect. See [Privacy and security](/android/privacy-and-security#connections).
+
+</Accordion>
+
+<Accordion title="This address signs in with Microsoft">
+
+Outlook.com, Hotmail and Microsoft 365 addresses sign in on Microsoft's page. Go back and choose **Continue with Microsoft**.
+
+</Accordion>
+
+## Accounts and sync
+
+<Accordion title="An account says it was signed out">
+
+**This account was signed out. Sign in again to keep getting mail.** This happens when you change your password, or the provider ends Nimbra's access. Open **Settings**, tap the account and sign in again. See [Settings reference](/android/settings#when-an-account-is-signed-out).
+
+</Accordion>
+
+<Accordion title="New mail doesn't show up while Nimbra is open">
+
+Pull down on the list to check now. If the top of the Inbox says **OFFLINE**, Nimbra can't reach your mail: check the connection. **Settings › Check for mail** sets how often Nimbra looks while open (30 seconds by default).
+
+</Accordion>
+
+<Accordion title="Your mail service is busy right now. Try again in a minute.">
+
+Your provider is asking apps to slow down. Nimbra tries again by itself after a short wait. Leave it a minute.
+
+</Accordion>
+
+<Accordion title="The mailbox is being listed again.">
+
+Your provider asked Nimbra to list a mailbox from the start, which happens after long gaps. Nimbra does it by itself; give it a moment.
+
+</Accordion>
+
+<Accordion title="Nimbra could not read its secure storage. Unlock your phone and try again.">
+
+Nimbra's keys are sealed by the Android Keystore, which opens them only after the phone has been unlocked. Unlock the phone and try again.
+
+</Accordion>
+
+<Accordion title="Nimbra takes a lot of space on my phone">
+
+Each account's page in Settings shows how much it takes under **STORAGE**. **Clear this account's mail** frees it; the mail stays on the server and downloads again as you need it. **Settings › Privacy & Security › Clear mail kept on this phone** does it for every account.
+
+</Accordion>
+
+## Notifications are late or missing
+
+Nimbra for Android has no push yet. While it's closed, Android lets it check for mail at most every 15 minutes, and often less. See [Notifications and background checks](/android/notifications).
+
+<Accordion title="I get no notifications at all">
+
+Check, in order:
+
+1. **Settings › Notifications › Notify me about new mail** is on.
+2. The account's switch under **FROM** is on, and its [Space](/android/spaces#change-a-space) isn't muted.
+3. **Notify about** is set the way you expect: **Inbox** doesn't notify for mail your filters move into folders or labels.
+4. Android allows Nimbra's notifications: Android **Settings › Apps › Nimbra › Notifications**, including the **New mail** channel.
+5. The sender isn't [blocked](/android/blocking).
+
+</Accordion>
+
+<Accordion title="Notifications come late">
+
+Android delays background work to save battery, especially when the phone rests, when battery saver is on, and on phones whose makers add their own battery limits. To give Nimbra more room, open Android **Settings › Apps › Nimbra › Battery** (the name varies by phone) and allow background use, or set it to unrestricted. Opening Nimbra always checks at once.
+
+</Accordion>
+
+<Accordion title="A snoozed conversation came back late">
+
+Nimbra sets an exact alarm for each snooze when Android allows it. On recent Android versions you may need to allow it: Android **Settings › Apps › Special app access › Alarms & reminders** (the name varies by phone), then turn it on for Nimbra. Without it, Android can hold the alarm for a few minutes.
+
+</Accordion>
+
+<Accordion title="There's no number on Nimbra's icon">
+
+Android doesn't let apps set the number themselves: your launcher counts Nimbra's notifications. With no notification showing, most launchers show no number, and some launchers show only a dot. Check that **Badge app icon** is on in **Settings › Notifications**, and that your launcher shows badges.
+
+</Accordion>
+
+<Accordion title="The notification buttons don't work on the lock screen">
+
+That's on purpose: **Done**, **Mark as read** and **Delete** work only once the phone is unlocked, so nobody else can act on your mail.
+
+</Accordion>
+
+## Sending
+
+<Accordion title="A scheduled message went out late">
+
+Send later is done by your phone, not a server. If Android delayed Nimbra's background work, the message goes as soon as Nimbra can run. Opening Nimbra sends anything due. See [Writing and sending](/android/compose#send-later).
+
+</Accordion>
+
+<Accordion title="A message may already be sent: check Sent">
+
+The connection dropped while the message was going out, so Nimbra can't tell whether it arrived. It never sends twice by itself. Look in **Sent**; if it isn't there, send it again.
+
+</Accordion>
+
+<Accordion title="Attachments can be 25 MB in total">
+
+A message's attachments can add up to 25 MB. Send large files in several messages, or share a link to them instead.
+
+</Accordion>
+
+<Accordion title="This draft was deleted from another device">
+
+You (or another app) deleted or sent the draft elsewhere while it was open here. Keep writing and Nimbra saves it as a new draft, or close it.
+
+</Accordion>
+
+## Reading
+
+<Accordion title="Images don't show in a message">
+
+Check **Settings › Appearance › Load remote images**. With it off, tap **Load images** in the message. In reader view, images follow **Show images in reader mode**. See [Reading mail](/android/reading#remote-images).
+
+</Accordion>
+
+<Accordion title="No app on this phone opens this file">
+
+Android has no app installed for that kind of file. Install one from Google Play (a PDF reader, for example), or touch and hold the file and tap **Share** to send it somewhere else.
+
+</Accordion>
+
+<Accordion title="Deleting for good needs one more permission from Google">
+
+For Gmail accounts signed in with Google, Nimbra asks for full mail access only when you first delete forever or empty Trash or Spam. Tap **Continue** and allow it on Google's page.
+
+</Accordion>
+
+<Accordion title="This message could not be loaded">
+
+Tap **Try again**. If you're offline, Nimbra loads it on its own when you're back online.
+
+</Accordion>
+
+## Contacts
+
+<Accordion title="Nimbra is not allowed to read your contacts">
+
+You turned on **Contacts** but Android was told no. Tap **Open Settings** and allow Contacts for Nimbra, or turn **Contacts** off. See [Privacy and security](/android/privacy-and-security#contacts).
+
+</Accordion>
+
+## New phone
+
+<Accordion title="My accounts didn't move to my new phone">
+
+Nimbra keeps itself out of Android's backup and phone transfer on purpose, so nothing private goes into a Google backup. Export your settings on the old phone and import them on the new one, then sign in to each account. See [Backup and new phones](/android/backup).
+
+</Accordion>
+
+## Still stuck?
+
+If something doesn't work as these pages say, report it in the [Android repository's issues](https://github.com/nimbra-mail/android/issues), with your phone's model, its Android version, and the version shown in **Settings › About**.

@@ -1,0 +1,166 @@
+---
+title: "Notifications"
+description: "Turn on notifications, choose sounds, badges and buttons, and learn how push delivers new mail without anyone else seeing it."
+date: "2026-12-21"
+category: "Settings"
+categoryOrder: 3
+categoryIcon: "settings"
+order: 1
+navIcon: "bell"
+---
+# Notifications
+
+Nimbra sends one quiet notification for each new conversation, with the sender and subject. You can mark it done or read right from the notification. Blocked senders never notify.
+
+## Turning notifications on
+
+The first time new mail arrives while Nimbra is open, it asks with a sheet: **Know when mail arrives**.
+
+- **Turn on notifications** shows iOS's own permission prompt.
+- **Not now** closes it, and Nimbra won't ask again by itself. You can turn notifications on later in **Settings › Mail › Notifications**.
+
+If you said no to iOS's prompt, allow notifications for Nimbra in the iPhone's **Settings › Notifications**.
+
+## Notification settings
+
+Open **Settings › Mail › Notifications**.
+
+| Setting | Choices | Default |
+|---|---|---|
+| **Notify me about new mail** | On, Off | On |
+| **Notify about** | **Inbox**, or **All folders** (your own folders and labels too, never Spam, Trash or Sent) | **Inbox** |
+| **Play a sound** | On, Off | On |
+| **Notification sound** | **Nimbra Chime (Default)**, **Classic Bell**, **Gentle Ping**, **Subtle Chord**, **iOS System Sound** | **Nimbra Chime** |
+| **Badge app icon** | On, Off | On |
+| **Badge counts** | **Inbox** or **All folders** | **Inbox** |
+
+Each sound plays as you pick it. The same sound is used when snoozed mail comes back.
+
+### FROM: per account
+
+Under **FROM**, each account has its own switch. An account that's switched off is still checked, so turning it back on doesn't bring a flood of old mail. These switches are kept on this device.
+
+With [Spaces](/ios/spaces), muting a Space silences all its accounts: no notifications and nothing on the badge.
+
+### NOTIFICATION BUTTONS
+
+Choose which buttons a notification offers when you press it:
+
+| Button | What it does | Default |
+|---|---|---|
+| **Done** | Marks the conversation done. | On |
+| **Mark as read** | Marks it read. | On |
+| **Delete** | Moves it to Trash. | Off |
+
+"Press a notification to use its buttons without opening Nimbra." The buttons work once your iPhone is unlocked.
+
+## What a notification shows
+
+- **One per new conversation**, with the sender's name and the subject. Microsoft accounts also show the first words of the message.
+- **The sender's picture**, with Nimbra's icon small on it, using the same pictures as the app.
+- **A summary** after the first few: "N more new messages".
+- Notifications are **grouped by account** in Notification Center.
+- If you hide previews in iOS, a notification says only "New message".
+- When snoozed mail comes back: **Back from snooze**. When a reminder comes back: **No reply yet**.
+
+Tap a notification to open the conversation in the Inbox, even if Nimbra wasn't running.
+
+While Nimbra is open, new mail shows as a banner too.
+
+### Notifications tidy themselves
+
+When you read, mark done or move a conversation in Nimbra, or read it on another device, its notification is withdrawn the next time Nimbra checks your inbox. Mail in your own folders (with **All folders**) stays until it's read, trashed, marked as spam or deleted. The badge follows.
+
+## How new mail reaches your iPhone
+
+How fast you hear about new mail depends on the account.
+
+| Account | How Nimbra learns of new mail |
+|---|---|
+| Microsoft | **Push.** A notification arrives in moments. Your iPhone fills in the sender, subject and first words itself. |
+| Gmail | **Push wakes Nimbra** to check the inbox, then it shows the notification. |
+| IMAP, JMAP | **Background checks.** iOS decides when Nimbra may check. |
+
+While Nimbra is open, it checks as often as **Settings › Mail › Check for mail** says (every 30 seconds by default). When it's closed, iOS decides when to check, based on how you use your iPhone.
+
+<Callout type="note">
+
+Accounts you signed in to before push existed need one more sign-in to get push. On the account's page, Nimbra says "Sign in to this account again to get its new mail the moment it arrives."
+
+</Callout>
+
+You never get the same notification twice: when push shows a message, the app's own check leaves it alone, and anything push missed is shown by the next check.
+
+## How push works, and what the push server sees
+
+Apple delivers notifications only through its own service, so Nimbra runs a small push server (`push.nimbra.me`) that passes on a wake-up signal. It never sees your mail.
+
+<Steps>
+<Step title="Your iPhone sets up the watch">
+
+When you turn notifications on, your iPhone asks Gmail or Microsoft to watch your inbox (or every folder, with **All folders**) and tell Nimbra's push server when something changes.
+
+</Step>
+<Step title="Your provider says something changed">
+
+Gmail sends only your address and a change number. Microsoft sends only a subscription id and a message id. No sender, subject or text.
+
+</Step>
+<Step title="The push server wakes your iPhone">
+
+It sends your iPhone a signal through Apple's push service, carrying an id that means nothing outside your iPhone.
+
+</Step>
+<Step title="Your iPhone fetches the mail itself">
+
+Nimbra connects straight to your provider, reads the new message on the device, and shows the notification.
+
+</Step>
+</Steps>
+
+### What the push server keeps
+
+The push server is told this iPhone's push token and, for each account, a random id and either a hash of your Gmail address or Microsoft's subscription id. In detail:
+
+| Kept | Why |
+|---|---|
+| Your iPhone's push token | To reach your iPhone through Apple. |
+| A device id, a random id per account, and a hash of a secret your iPhone holds | So only your iPhone can change its own registration. |
+| A one-way hash of your Gmail address (never the address) | To match Gmail's signal to your iPhone. |
+| Microsoft's subscription id | To match Microsoft's signal to your iPhone. |
+| Whether you chose **All folders**, and Gmail's last change number | To know what to watch. |
+| Rate limit counters | To stop abuse. |
+
+No folder or label name is ever sent or kept.
+
+Everything there expires by itself. When you register, your iPhone sends the server a short-lived access token once, so it can check the account is really yours. The token is used for that one check and dropped: never stored, never logged. The server's logs carry no addresses, tokens or ids.
+
+<Callout type="success">
+
+The push server never receives your mail: no senders, subjects, text or attachments. It only knows that something changed, and tells your iPhone to look.
+
+</Callout>
+
+Your iPhone renews its registration at least once a day and renews each account's watch before it runs out. Push stops for an account when you turn its notifications off and before you remove it.
+
+## Troubleshooting
+
+<Accordion title="I don't get notifications">
+
+Check **Settings › Mail › Notifications** in Nimbra (**Notify me about new mail** and the account's switch under **FROM**), that the account's Space isn't muted, and that Nimbra is allowed to notify in the iPhone's **Settings › Notifications**. Focus modes can hold notifications back.
+
+</Accordion>
+
+<Accordion title="Notifications for my IMAP account come late">
+
+IMAP and JMAP accounts have no push. When Nimbra is closed, iOS decides when it may check, and that can take a while. Open Nimbra to check at once.
+
+</Accordion>
+
+<Accordion title="A notification says only New message">
+
+Either iOS previews are hidden for Nimbra, or the message couldn't be read in time. Open Nimbra to see it.
+
+</Accordion>
+
+On the desktop app, see [Notifications](/notifications).

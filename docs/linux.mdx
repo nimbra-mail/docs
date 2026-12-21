@@ -1,0 +1,109 @@
+---
+title: "Linux notes"
+description: "What Nimbra needs and how it behaves on Linux: packages, updates, the keyring, the tray, Wayland and the email view."
+date: "2026-12-21"
+category: "Help"
+categoryOrder: 9
+order: 3
+navIcon: "terminal"
+---
+
+# Linux notes
+
+Nimbra runs natively on Linux, on Wayland and X11, on x86_64 and ARM64. Linux desktops differ more than macOS or Windows do, so a few things depend on your distribution and desktop: how updates arrive, where sign-ins are kept, whether there is a tray, and how the dock shows your unread count. This page collects those details. To install, see [Install Nimbra](/install).
+
+## Packages and how they update
+
+| Install | For | Updates |
+|---|---|---|
+| .deb | Ubuntu 24.04 and newer, Debian 13 | Adds Nimbra's APT repository. Software Updater, `apt upgrade`, or **Update** in Nimbra. |
+| .rpm | Fedora 40 and newer, openSUSE Tumbleweed | Adds Nimbra's repository. dnf, zypper, GNOME Software, or **Update** in Nimbra. |
+| pacman repository | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -Syu`. |
+| PKGBUILD | Arch, built on your computer | By hand, or switch to the pacman repository. |
+| AppImage | Any distribution with glibc 2.35 or newer | Nimbra updates itself, when the AppImage's folder is writable. |
+| Tarball | Installs into `~/.local`, no root needed | Nimbra updates itself. |
+
+Every package and repository is signed with the key `DFD9 A1F5 CE28 3D88 4C38 6096 E9C5 9CB2 22B3 28D5`.
+
+There is no Flatpak, Snap or AUR package yet.
+
+On Arch and on copies Nimbra didn't install (Nix, self-built), Nimbra doesn't update itself and **Check for updates** says "This build doesn't update itself." On Arch, use `sudo pacman -Syu`. See [Updates](/updates).
+
+### What the .deb brings with it
+
+The .deb needs Ubuntu 24.04 or newer, or Debian 13. It brings bubblewrap, xdg-dbus-proxy, glib-networking and the Mesa graphics libraries, and recommends Vulkan drivers, PackageKit (for **Update** in Nimbra) and a Hunspell dictionary. It also installs an AppArmor profile so Ubuntu lets Nimbra's email view run in its sandbox.
+
+### The tarball
+
+Unpack it and run `./install.sh` to install into `~/.local` (set `PREFIX` for another place). `./uninstall.sh` removes Nimbra again; your mail and settings stay in `~/.local/share/nimbra`. On Debian and Ubuntu, the installer suggests the packages Nimbra needs:
+
+```bash
+sudo apt install bubblewrap xdg-dbus-proxy libsoup-3.0-0 glib-networking hunspell-en-us libxkbcommon-x11-0 libvulkan1 libegl1 libgles2 libgl1-mesa-dri
+```
+
+## The keyring
+
+Nimbra keeps your sign-ins, and the key to its encrypted store, in your login keyring through the Secret Service. Any keyring that offers it works: GNOME Keyring, KWallet or KeePassXC. GNOME, KDE and most desktops start one for you.
+
+- **If you log in without a password**, your desktop never makes the default keyring. Nimbra asks the keyring to make one, and your desktop asks you to choose a password for it.
+- **If no keyring runs**, Nimbra says "Nimbra can't keep or read your sign-in: the keyring didn't start. Install or start one that offers the Secret Service, such as GNOME Keyring, KWallet or KeePassXC, then try again."
+- **If the keyring is locked**, Nimbra shows **Waiting for the keyring** while your desktop asks for its password, perhaps behind another window.
+
+The .deb and .rpm don't install a keyring for you. On minimal desktops and window managers (Sway, Hyprland and others), install and start one, such as `gnome-keyring`, before adding accounts. See [Troubleshooting](/troubleshooting#keychain-and-keyring).
+
+## The email view
+
+Nimbra shows emails in their original formatting with a web view (WPE WebKit, included with Nimbra) that runs inside a sandbox (bubblewrap). For that it needs:
+
+- `bwrap` (bubblewrap) in `/usr/bin`,
+- `xdg-dbus-proxy` in `/usr/bin`,
+- unprivileged user namespaces, which most distributions allow.
+
+If one is missing, Nimbra never turns the sandbox off. It shows emails in its own reader view and gives you a plain message editor instead. If emails only ever show in reader view, and the message editor is plain, install `bubblewrap` and `xdg-dbus-proxy`. The reason is written in Nimbra's log (see [Troubleshooting](/troubleshooting#diagnostics)).
+
+Spell checking uses your system's Hunspell dictionaries. Install the one for your language (for example `hunspell-en-us` or `hunspell-de-de`).
+
+## Wayland, X11 and GNOME
+
+- Nimbra runs natively on whichever your session uses, Wayland or X11.
+- On Wayland, a window reopens at its last size, but your compositor decides where it goes.
+- On GNOME, which draws no title bar for apps, Nimbra draws its own. Drag the top bar to move the window, double-click it to maximize, and right-click it for the window menu. The **Minimize**, **Maximize** (or **Restore**) and close buttons follow GNOME's button layout.
+- In a virtual machine with a virtio graphics card (QEMU, UTM), Nimbra switches to software drawing by itself, so it still runs, more slowly.
+
+## The tray
+
+With **Settings › General › Keep Nimbra in the tray** on (the default), closing the window keeps Nimbra running in the tray. The tray icon is a standard status icon, and works on:
+
+- KDE Plasma,
+- GNOME with the AppIndicator extension (Ubuntu includes it),
+- waybar and other bars with a tray.
+
+Plain GNOME has no tray. There, Settings says "Your desktop has no tray to keep Nimbra in, so closing the window quits Nimbra." Install the AppIndicator extension to keep Nimbra running with its window closed. See [Desktop integration](/desktop-integration#closing-and-quitting).
+
+## Badge and notifications
+
+- **Unread count**: Nimbra sets the count on its launcher icon, which GNOME's docks (Ubuntu Dock, Dash to Dock), KDE and Plank show. Desktops without this show no count.
+- **Notifications** are standard desktop notifications, with an **Open** button and the buttons you chose in **Settings › Notifications**. There is no test button on Linux.
+- **Sound**: Nimbra plays its chime itself (with `pw-play`, `paplay` or `aplay`). On some desktops it may still play while Do Not Disturb is on; turn off **Play a sound** in **Settings › Notifications** if it bothers you.
+
+See [Notifications](/notifications).
+
+## Default mail app and login
+
+- **Default mail app** sets Nimbra as your desktop's handler for email links. It needs Nimbra's desktop entry, which the AppImage doesn't add, so the row is hidden there.
+- **Open Nimbra at login** adds an entry in `~/.config/autostart`. At login, Nimbra starts in the tray without a window.
+
+See [Desktop integration](/desktop-integration).
+
+## Sleep and network changes
+
+Nimbra listens for your computer waking up and for the network coming back (through logind and NetworkManager). About two seconds later it checks for mail and reconnects. See [Sync and offline](/sync-and-offline).
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Mail and settings | `~/.local/share/nimbra` |
+| Cache and log | `~/.cache/nimbra` |
+| Autostart entry | `~/.config/autostart/com.riangle.nimbra.desktop` |
+| Sign-ins and the store key | Your login keyring, under `nimbra` |

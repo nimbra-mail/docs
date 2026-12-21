@@ -1,0 +1,6 @@
+# The generated Next.js app: rebuilt from docs/ by Doccupine
+nextjs-app/
+node_modules/
+.DS_Store
+.env
+.env.*

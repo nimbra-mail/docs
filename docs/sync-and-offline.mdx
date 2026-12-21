@@ -1,0 +1,199 @@
+---
+title: "Sync and offline"
+description: "How Nimbra checks for new mail, keeps your mail on your computer, and keeps working when you're offline."
+date: "2026-12-21"
+category: "Accounts and sync"
+categoryOrder: 2
+order: 2
+navIcon: "refresh-cw"
+---
+# Sync and offline
+
+Nimbra keeps a copy of your mail on your computer, encrypted, so it opens at once, searches without the server, and keeps working when the connection drops. Changes you make go to the server as soon as they can, in order. This page explains how Nimbra stays in step with your accounts, and what it does when it can't.
+
+## The first sync
+
+When you add an account, Nimbra shows "Fetching your inbox" while it loads your most recent mail. This takes a few seconds. While the account is on screen, a card in the list reads "Loading your mail for the first time…" (or names Gmail or Outlook) with a count of the conversations so far, until everything is listed.
+
+If the server is slow, Nimbra keeps trying by itself and tells you why after about 15 seconds:
+
+- "The mail server is taking a while to answer: a large mailbox can take some minutes the first time."
+- "The mail service asked Nimbra to slow down for a moment."
+
+Nothing is needed from you in either case. If a server stays unreachable for 20 minutes, Nimbra shows **Try again**.
+
+Older mail then fills in quietly in the background (see Mail kept on this computer, below). After the first time, Nimbra opens straight into your mail, read from your computer before the window even appears.
+
+## Checking for new mail
+
+**Settings › General › Check for new mail** sets how often Nimbra looks for new mail:
+
+| Choice | |
+|---|---|
+| 10 s | |
+| 30 s | Default |
+| 1 min | |
+| 5 min | |
+
+A new choice takes effect at once.
+
+### Mail that arrives at once
+
+Most accounts don't wait for the timer: the server tells Nimbra about new mail as it arrives.
+
+| Account | How new mail reaches Nimbra |
+|---|---|
+| IMAP (iCloud, Yahoo, Zoho, Gmail with an app password, your own server) | The server pushes new mail in the inbox at once (IMAP IDLE). Other folders are checked at your interval. |
+| Microsoft (Outlook.com, Microsoft 365) | Pushed at once, as for IMAP. |
+| JMAP (Fastmail, Stalwart) | Pushed at once. |
+| Gmail with Google sign-in | Checked at your interval. |
+
+This instant delivery applies to the account on screen. Your other accounts are checked on the timer: a few seconds after Nimbra opens, then at your interval.
+
+On servers that support it, Nimbra fetches only what changed since the last look and skips folders that didn't change, which keeps checks light on large mailboxes.
+
+### Check now
+
+- Press <Kbd>Mod+R</Kbd>.
+- Click **Check for mail** in the sidebar's top bar.
+- Choose **File › Check for Mail**.
+- Pull the message list down.
+- Choose **Check for Mail** from Nimbra's menu bar or tray icon. This also reconnects the live connections to your servers.
+
+### After sleep and network changes
+
+When your computer wakes, or the network comes back, Nimbra checks for mail about two seconds later and reconnects to your servers. On a Mac it notices Wi-Fi, Ethernet and VPN changes; on Linux it listens to your system's power and network services.
+
+## Mail kept on this computer
+
+Nimbra downloads your mail in the background and keeps it encrypted on your computer, so it opens and searches without the server. You choose how far back it goes.
+
+**Settings › Privacy & Security › Keep mail on this computer for** (on a Mac, "this Mac"; on Windows, "this PC"):
+
+| Choice | |
+|---|---|
+| 1 week | |
+| 1 month | |
+| 3 months | |
+| 6 months | |
+| 1 year | Default |
+| 2 years | |
+| 5 years | |
+| Everything | |
+
+With several accounts, this choice is for every account, and each account can have its own on its page in **Settings › Accounts** (see [Manage accounts](/manage-accounts)). Mail older than your choice is removed from your computer once a day. It stays on the server.
+
+### Following the download
+
+Under the setting, Nimbra shows where it is:
+
+- "Counting mail", with the conversations counted so far
+- "Downloading mail", with how many conversations are left
+- "Kept through" a date, once it is done
+
+A small card above **Settings** in the sidebar shows the same: **Counting mail**, then **Downloading mail** with a percentage, then **Mail downloaded** for a few seconds. Click it to open the account's page.
+
+When the download pauses, the card says why, and when it will try again:
+
+| Reason | What it means |
+|---|---|
+| **You're offline** | No connection. It carries on when you're back. |
+| **Signed out. Sign in again to continue** | The account needs you to [sign in again](/manage-accounts). |
+| **The server asked to slow down** | The provider's rate limit. Nimbra waits. |
+| **The server isn't responding** | The server is slow or down. Nimbra retries later. |
+| **Daily download limit reached** | Gmail with an app password: see below. It carries on the next day. |
+
+<Callout type="info">
+  Google locks an account out of IMAP for a while if an app downloads too much in one day. So for Gmail added with an app password, Nimbra downloads at most about 2 GB a day, and picks up the rest the following day.
+</Callout>
+
+### How much space it uses
+
+**Used on this computer** shows how many messages Nimbra keeps, across how many accounts, with a bar of the space Nimbra, your other apps and free space use.
+
+To free space, clear one account's mail on its page (**Clear this account's mail**), or everything with **Clear all** under **Clear mail kept on this computer**. Your mail stays on the server and downloads again as needed. See [Privacy and security](/privacy-and-security).
+
+## Working offline
+
+When the connection drops, Nimbra keeps working with the mail on your computer. You can:
+
+- read and search your kept mail
+- archive, mark read or unread, star, label, move and delete
+- write messages, and press Send
+
+Each change shows at once and waits to go out. Changes to the same conversation go out in the order you made them.
+
+### The Offline pill
+
+While you're offline, the list's header shows **Offline**, or **Offline · 3 actions waiting** when changes are waiting. Its tooltip reads "Changes are kept and sent when the connection is back". Without a list on screen, an amber dot shows in the sidebar instead.
+
+### The Actions panel
+
+Click the pill to open **Actions**. It also shows bulk actions in progress, such as archiving many conversations at once.
+
+- Each action shows its progress (how many of its conversations are done, out of how many), and what it waits for: "Starts after" another action, or "Waiting to go online".
+- **Cancel** stops one action, **Cancel all** stops them all, and **Retry** tries a failed one again.
+- Open an action to see its conversations, each moved, done, waiting or cancelled. **Cancel this conversation** (×) leaves one out, and **Put back** returns it.
+- "Cancel stops what's left." Undo reverses all of it.
+- Finished actions stay listed for a while (the last three, up to ten minutes).
+- When nothing waits: "Nothing is waiting to go out."
+
+If some conversations couldn't be changed on the server, the action says how many, and they go back where they were until you press **Retry**.
+
+### Catching up
+
+When the connection is back, Nimbra sends the waiting changes in order, and tells you: "Back online.", or "Back online." with how many waiting messages were sent. It retries every 15 seconds while offline, and at once when the network returns or your computer wakes.
+
+A change the server keeps refusing is set aside after four tries (about a minute), and Nimbra says "Back online. One change could not be made on the server."
+
+<Callout type="note">
+  A change you make shows everywhere in Nimbra at once, even before the server has caught up. Nimbra holds it for up to two minutes until the server's own list agrees.
+</Callout>
+
+## Sending while offline or when something fails
+
+- **Offline:** "You're offline. The message will be sent when the connection is back." Nimbra keeps it encrypted on your computer and sends it when it can, then says it sent the message that was waiting.
+- **Server busy:** "The mail server is busy. The message will be sent in a moment."
+- **Account not open:** the message is sent the next time you open its account.
+- **Not sure it went out:** Nimbra never sends a message twice by itself. If a send was interrupted at the wrong moment, it says the message "may already be sent: check Sent before sending it again."
+- **It failed:** Nimbra tells you where the message is: in Drafts, or kept on your computer.
+
+**When you quit**, messages waiting to go out are sent right away, whatever your Undo send delay, and anything you were still writing is saved to Drafts. When you open Nimbra again, it tells you about a message that was being written or wasn't scheduled when it quit.
+
+<Callout type="warning">
+  **Send later** needs Nimbra to be running at the time you chose. Keep it open (or in the menu bar or tray) for scheduled messages to go out. See [Sending, Undo send and Send later](/sending).
+</Callout>
+
+## Sync paused: mail service limits
+
+Providers limit how often an app can ask for mail. When an account hits that limit, Nimbra pauses its sync and retries by itself, waiting 1, 2, 4, 8 and then 15 minutes if it happens again and again.
+
+A card at the bottom of the window reads "Sync paused for" the account, "mail service limit reached", with a countdown, "Retrying in 2:00", then "Retrying…".
+
+The first time in a session, Nimbra also sends a silent **Sync paused** notification (if notifications are on). Clicking it opens that account's inbox. Nothing is needed from you.
+
+## Common questions
+
+<Accordion title="Why doesn't new mail in my other accounts arrive at once?">
+
+Only the account on screen keeps a live connection that hears about new mail instantly. Your other accounts are checked at **Settings › General › Check for new mail**. Choose a shorter interval, or switch to All inboxes to see every account's inbox together.
+
+</Accordion>
+
+<Accordion title="Does Nimbra download all my mail?">
+
+It downloads as far back as **Keep mail on this computer for** says (1 year by default). Older mail stays on the server, and search can still find it there while you're online.
+
+</Accordion>
+
+<Accordion title="Can I quit with changes waiting?">
+
+Yes. Changes waiting to go out are kept on your computer and sent the next time Nimbra is online. Messages waiting to be sent go out as Nimbra quits, if it can reach the server.
+
+</Accordion>
+
+<Accordion title="“The mail server took too long to answer.”">
+
+A mailbox took over a minute to load. Press <Kbd>Mod+R</Kbd> to try again.
+
+</Accordion>

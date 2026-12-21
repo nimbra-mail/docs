@@ -1,0 +1,5 @@
+[
+  { "title": "nimbra.me", "url": "https://nimbra.me", "icon": "globe" },
+  { "title": "GitHub", "url": "https://github.com/nimbra-mail", "icon": "git-fork" },
+  { "title": "Report a bug", "url": "https://github.com/nimbra-mail/desktop/issues", "icon": "bug" }
+]

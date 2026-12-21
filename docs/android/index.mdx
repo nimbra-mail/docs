@@ -1,0 +1,124 @@
+---
+title: "Nimbra for Android"
+description: "What Nimbra for Android is, what it needs, and how it differs from the iPhone and desktop apps."
+date: "2026-12-21"
+section: "Android"
+sectionOrder: 3
+category: "Get started"
+categoryOrder: 1
+categoryIcon: "rocket"
+order: 1
+navIcon: "smartphone"
+---
+
+# Nimbra for Android
+
+Nimbra for Android brings the calm, fast email client to Android phones, tablets and foldables. It reads Gmail, Microsoft and any IMAP or JMAP account, keeps your mail on the phone in an encrypted store, and talks to your mail provider directly, with no Nimbra server in between.
+
+<img style={{ borderRadius: 0 }} src="/images/android.png" alt="Nimbra for Android on a phone, showing the Inbox with conversations grouped under Today and the floating tab bar with Inbox, Mailboxes and the Compose button" />
+
+<Callout type="info">
+
+Nimbra for Android is in development. It is not on Google Play yet, and there is no download on nimbra.me for it. You can build it yourself from its source code at [github.com/nimbra-mail/android](https://github.com/nimbra-mail/android). These pages describe the app as it is being built, so details can still change.
+
+</Callout>
+
+## What you need
+
+| | |
+|---|---|
+| **Android version** | Android 10 or newer |
+| **Phone** | A 64-bit phone or tablet. Phones that can only run 32-bit apps can't run Nimbra. |
+| **Accounts** | Gmail, Outlook.com, Hotmail, Microsoft 365, iCloud, Fastmail, Yahoo, AOL, Zoho, or any address with an IMAP and SMTP server or a JMAP server |
+| **Storage** | Room on the phone for the mail Nimbra keeps. You can see and clear it per account in Settings. |
+
+Nimbra works on phones, tablets and foldables. On a wide screen it shows the list and the conversation side by side, and on a tablet it adds a sidebar. See [Getting around](/android/getting-around).
+
+## What it does
+
+- **Every account in one Inbox.** All inboxes merges your accounts, or you can show one at a time. Gmail's Split Inbox (Primary, Updates, Promotions, Social) is there too.
+- **Done, Snooze and reminders.** Mark a conversation done, put it away until later, or have it come back only if nobody replies.
+- **Spaces.** Group accounts into Spaces such as Work and Personal, and see one at a time.
+- **Private by default.** Mail and sign-ins are encrypted on the phone with keys sealed by the Android Keystore. Mail is shown with no scripts, and nothing goes into Google's backups.
+- **Works offline.** What is on the phone stays readable, and what you do offline is sent when you're back.
+
+## Find your way around
+
+<Columns cols={2}>
+<Card title="Add your accounts" icon="user-plus" href="/android/add-accounts">
+    Gmail with an app password, Microsoft, iCloud, Fastmail and any IMAP or JMAP address.
+</Card>
+<Card title="Getting around" icon="compass" href="/android/getting-around">
+    The tab bar, back gestures, tablets and foldables.
+</Card>
+<Card title="Inbox, swipes and selecting" icon="inbox" href="/android/inbox">
+    All inboxes, Split Inbox, swipes and acting on many conversations.
+</Card>
+<Card title="Reading mail" icon="mail-open" href="/android/reading">
+    Conversations, images, links, attachments and invitations.
+</Card>
+<Card title="Writing and sending" icon="pen-line" href="/android/compose">
+    Compose, signatures, drafts, Undo send and Send later.
+</Card>
+<Card title="Snooze and reminders" icon="alarm-clock" href="/android/snooze-and-reminders">
+    Put mail away until later, or until nobody has replied.
+</Card>
+<Card title="Mailboxes, labels and folders" icon="folder" href="/android/mailboxes">
+    Every mailbox, labels and folders, Empty Trash and Spam.
+</Card>
+<Card title="Spaces" icon="layers" href="/android/spaces">
+    Keep work and life apart.
+</Card>
+<Card title="Search" icon="search" href="/android/search">
+    Find mail by words, people, attachments and more.
+</Card>
+<Card title="Blocking senders" icon="ban" href="/android/blocking">
+    Send someone's mail straight to the Blocked label.
+</Card>
+<Card title="Notifications and background checks" icon="bell" href="/android/notifications">
+    How and when Nimbra tells you about new mail.
+</Card>
+<Card title="Settings reference" icon="sliders-horizontal" href="/android/settings">
+    Every setting and its default.
+</Card>
+<Card title="Appearance" icon="palette" href="/android/appearance">
+    Theme, colors, text size and how mail looks.
+</Card>
+<Card title="Backup and new phones" icon="archive" href="/android/backup">
+    Move your settings in one file.
+</Card>
+<Card title="Privacy and security" icon="shield" href="/android/privacy-and-security">
+    What stays on the phone and what leaves it.
+</Card>
+<Card title="Default mail app" icon="mail" href="/android/default-mail-app">
+    Open email links from other apps in Nimbra.
+</Card>
+<Card title="Keyboard, accessibility and languages" icon="accessibility" href="/android/accessibility">
+    Hardware keyboards, TalkBack, text size and 25 languages.
+</Card>
+<Card title="Troubleshooting" icon="life-buoy" href="/android/troubleshooting">
+    When sign-in, sync or notifications don't behave.
+</Card>
+</Columns>
+
+## Differences from iPhone and Mac
+
+Nimbra on Android shares its mail engine with the iPhone and desktop apps, so accounts, Done, Snooze, reminders, labels, signatures, addresses and Spaces work the same way. A settings backup made on a Mac or iPhone can be imported on Android. Some things differ:
+
+| | Android | iPhone and iPad |
+|---|---|---|
+| New mail while Nimbra is closed | A background check at most every 15 minutes, when Android allows | Push |
+| Notification sound | **Play a sound** on or off; the sound itself is chosen in Android's notification settings | A choice of sounds in Nimbra |
+| Contacts | All of the phone's contacts, or none | All, or only the contacts you choose |
+| Calendar invitations | **Add to Calendar** opens your calendar app's new event, filled in | Added from Nimbra's own sheet |
+On a hardware keyboard, Android has the main mail shortcuts, with the conversation keys on tablets only (see [Keyboard, accessibility and languages](/android/accessibility)). The desktop app has the full set, and lets you change them.
+
+These desktop features are not in the Android app:
+
+- [Writing help](/writing-help) and [assistants (MCP)](/assistants)
+- [S/MIME](/smime) signing and encryption
+- The [command palette](/command-palette) and [custom shortcuts](/custom-shortcuts)
+
+Android also has no home screen widgets, no app lock, and doesn't appear in Android's share sheet, so you can't share a file from another app into a new Nimbra message. Attach it from Compose instead (see [Writing and sending](/android/compose)).
+
+Some things are Android's own: predictive back, the system photo and file pickers (no storage permission), Android's per-app language setting, hinge-aware layouts on foldables, and shortcuts listed in Android's keyboard shortcuts helper.

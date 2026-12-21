@@ -1,0 +1,262 @@
+---
+title: "Reading a conversation"
+description: "Everything in the reading pane: the toolbar and menus, folded messages, the details card, original and reader views, text size, marking as read and quoted text."
+date: "2026-12-21"
+category: "Reading"
+categoryOrder: 3
+order: 4
+navIcon: "mail-open"
+---
+
+# Reading a conversation
+
+When you open a conversation, Nimbra shows it in the reading pane: every message of the thread, oldest at the top and the latest open, with a toolbar for what you'll most likely do next. Emails show in their own design by default, or in Nimbra's calm reader view if you prefer plain text. This page covers everything you can see and do there.
+
+## Opening a conversation
+
+| To | Do this |
+| --- | --- |
+| Open it in the reading pane | Click a row, or move to it with <Kbd>J</Kbd> / <Kbd>K</Kbd> |
+| Read it across the whole window (Full view) | Press <Kbd>Enter</Kbd>. <Kbd>Esc</Kbd> brings the list back. |
+| Open it in its own window | Double-click the row, or press <Kbd>O</Kbd> |
+| Go back or forward through what you opened | <Kbd>Mod+[</Kbd> and <Kbd>Mod+]</Kbd>, or the arrows in the sidebar's top bar |
+
+Nimbra prepares the emails of recent conversations and of the ones next to the open one in advance, so moving with <Kbd>J</Kbd> and <Kbd>K</Kbd> or going back feels instant.
+
+### A conversation in its own window
+
+A conversation opened in its own window has its own toolbar (Snooze, Done, Delete and the rest), and replies, reply-alls and forwards are written in that window. The keys you use in the main window work there too: <Kbd>R</Kbd>, <Kbd>A</Kbd>, <Kbd>F</Kbd>, <Kbd>E</Kbd>, <Kbd>Backspace</Kbd>, <Kbd>S</Kbd>, <Kbd>U</Kbd>. The window stays with the account it was opened from, even if you switch accounts in the main window, and closes by itself when you mark the conversation done or delete it. Close it with <Kbd>Mod+W</Kbd>.
+
+## The toolbar
+
+Above the conversation:
+
+| Button | What it does | Key |
+| --- | --- | --- |
+| **Done** (tooltip **Mark done**) | Archives the conversation. In Done, Trash and Spam it moves it back to the inbox. | <Kbd>E</Kbd> |
+| **Snooze** | Puts it away until a time you pick. See [Snooze and reminders](/snooze-and-reminders). | <Kbd>H</Kbd> |
+| **Star** / **Remove star** | Stars or unstars it | <Kbd>S</Kbd> |
+| **Add a label** | Adds a label. See [Labels and folders](/labels-and-folders). | <Kbd>L</Kbd> |
+| **Move to** | Moves it to a folder or label | <Kbd>V</Kbd> |
+| **Delete** (tooltip **Move to trash**) | Moves it to Trash. In Drafts it is **Discard draft**. | <Kbd>Backspace</Kbd> |
+| **More actions** (⋯) | The menu below | |
+| **Previous conversation** / **Next conversation** | Moves through the list | <Kbd>K</Kbd> / <Kbd>J</Kbd> |
+| **Show or hide message list** | Gives the conversation the whole window, or brings the list back | <Kbd>Mod+Shift+B</Kbd> |
+| **Back to list** | With the reading pane set to No split, returns to the list | <Kbd>Esc</Kbd> |
+| **Edit draft** | In Drafts, opens the draft in the editor | |
+
+Reply, Reply all and Forward are on each message's header, and on the keys <Kbd>R</Kbd>, <Kbd>A</Kbd> and <Kbd>F</Kbd>. See [Writing a message](/compose).
+
+### More actions (⋯)
+
+The conversation's **More actions** menu lists, where they apply:
+
+| Item | When it shows |
+| --- | --- |
+| **Reader view** / **Original view** | HTML emails (not drafts). Switches how this conversation is shown. See [Original formatting and reader view](#original-formatting-and-reader-view). |
+| **Hide images** / **Show images** | In the reader view, when the conversation has images |
+| **Summarize** and **Translate** | When writing help is set up in **Settings › AI**. See [Writing help](/writing-help). |
+| **Remind me if no reply** | When your message is the latest. See [Snooze and reminders](/snooze-and-reminders). |
+| **Print conversation** (or **Print** for a single message) | Always. See [Printing](/emails-as-files#printing). |
+| **Open in Gmail** | Gmail accounts. Opens the conversation in Gmail in your browser. |
+| **Report spam** | Anywhere but Spam |
+
+## Each message
+
+Every message in the conversation has a header with:
+
+- **The sender's picture**, name and time.
+- **Who it went to**, such as "to you", "to Ana, Ben and 3 more" or "to undisclosed recipients".
+- **Reply to this message**, **Reply all to this message** and **Forward this message**.
+- **Text size** (**Aa**). See [Text size](#text-size).
+- **More actions for this message** (⋯).
+
+### The details card
+
+Click the line saying who a message went to. A card opens with the full header:
+
+- **From**, **To**, **Cc** and **Reply-To**, with a **You** pill beside your own address.
+- **Date**, to the second.
+- **Copy address** beside each address, **Copy date**, and **Copy all**, which copies the whole header as text.
+- **View source**, which opens the message's raw source. See [View source](/emails-as-files#view-source).
+
+### Sender colors
+
+Senders without a picture show their initials on a colored circle. Click the initials and pick an **Avatar color** to give that sender a color of your own. It applies to all their mail. Where pictures come from is set in **Settings › Appearance › Profile Pictures**: see [Appearance](/appearance) and [Remote images and dark emails](/remote-images#profile-pictures).
+
+### A message's own menu (⋯)
+
+Each message's **More actions for this message** menu holds, where they apply:
+
+| Item | What it does |
+| --- | --- |
+| **Mark unread from here** | Marks this message and the ones after it unread |
+| **Forward as attachment** | Forwards the whole email as an attached file |
+| **Summarize**, **Translate** | Writing help for this one message (when set up in **Settings › AI**) |
+| **Text size** | Opens the text size slider |
+| **Appearance** | In the dark theme, with the original view: shows this one email light, as it was sent, or dark again |
+| **Print** | Prints this message with its full header (<Kbd>Mod+Shift+P</Kbd>) |
+| **Copy Nimbra link** | Copies a link that opens this email in Nimbra. See [Links to an email](/emails-as-files#links-to-an-email). |
+| **View source** | Shows the raw email |
+| **Block** (the sender's name) / **Unblock** | Blocks or unblocks the sender for this account. Not offered for your own addresses. See [Block and unsubscribe](/blocking-and-unsubscribe). |
+| **Delete this message** | Moves only this message to Trash ("Message moved to Trash"). |
+| **Restore this message** | For a deleted message shown among the others, brings it back. |
+
+Drafts have fewer of these.
+
+## How a conversation opens
+
+- It opens on its latest message, or on what is new to you. The latest message is always open.
+- Earlier messages fold to one line: the sender, the start of the text, a paperclip if files are attached, and the time. Click a line to open that message, and its arrow to fold it again.
+- **Expand all** and **Collapse all**, beside the subject, open or fold every message at once.
+- Long conversations also fold their middle into one line, such as **4 hidden messages from Ana, Ben and 2 others**, with the senders' pictures overlapping. Click it to show them, still folded.
+- With **Settings › Appearance › Newest message first** on, the latest message is at the top. It is off by default.
+- A snoozed conversation shows a chip with when it comes back: **Until** and the date.
+
+### Messages in another mailbox
+
+Like Gmail, a conversation shows only the messages in the mailbox you are looking at. In the inbox, messages you deleted or that went to Spam are set aside under a line such as **1 deleted message**, **2 messages in Spam** or **3 messages in Trash or Spam**. Click **Show** to see them (each marked **Deleted** or **In Spam**) and **Hide** to set them aside again.
+
+In Trash or Spam, it is the other way round: a line such as **2 messages not in Trash** stands for the rest of the conversation. **Restore** and **Not spam** bring back only the messages that are in Trash or Spam.
+
+### Trash and Spam banners
+
+A conversation in Trash or Spam has a banner over it:
+
+| Where | Banner | Button |
+| --- | --- | --- |
+| Trash, Gmail account | **In Trash. Gmail deletes it for good after 30 days.** | **Restore** |
+| Trash, other accounts | **In Trash. Your mail server may delete it after a while.** | **Restore** |
+| Spam | **This message is in Spam. Be careful with its links and attachments.** | **Not spam** |
+
+See [Done, Trash, Spam and Undo](/done-trash-spam) for more.
+
+### Other cards over a conversation
+
+Depending on the mail, you may also see:
+
+- **Unsubscribe** beside the subject of mailing list mail. See [Block and unsubscribe](/blocking-and-unsubscribe).
+- A calendar invitation card, or a **Verification code** card with **Copy code**. See [Attachments, invitations and codes](/attachments).
+- **Brief**, a summary of the conversation, when you ask for one with writing help (<Kbd>Mod+J</Kbd>). See [Writing help](/writing-help).
+- S/MIME badges such as **Signed** or **Encrypted**. See [S/MIME](/smime).
+
+## Original formatting and reader view
+
+Nimbra can show an email two ways:
+
+| View | What it looks like |
+| --- | --- |
+| **Original** | The email in its own design (its colors, layout and fonts), as wide as the reading pane. |
+| **Reader** | Nimbra's own text in a calm, centred column, the same for every email. |
+
+**Settings › Reading › Show original formatting** picks the view emails open in. It is on by default. To switch one conversation, press <Kbd>Shift+V</Kbd>, choose **Reader view** or **Original view** in the ⋯ menu, or on macOS choose **View › Original Formatting or Reader**. Emails with no HTML version show in the reader.
+
+<Callout type="info">
+  However an email is shown, its scripts never run, links open in your browser, and `mailto:` links open a new message in Nimbra. Remote images follow your choice in **Settings › Reading**. See [Privacy and security](/privacy-and-security).
+</Callout>
+
+<Tabs>
+<TabContent title="macOS">
+
+  The original view uses the system's web view. Everything on this page works as described.
+
+</TabContent>
+<TabContent title="Windows">
+
+  The original view uses Microsoft Edge WebView2. An email too large for it shows **This message is too large to show here.** Switch to the reader view (<Kbd>Shift+V</Kbd>) to read it.
+
+</TabContent>
+<TabContent title="Linux">
+
+  The original view uses WPE WebKit, which ships with Nimbra and is drawn inside the app. It runs in a sandbox (bubblewrap): where that can't run, Nimbra shows every email in the reader and says **The original view is not available on this system.** See [Linux notes](/linux).
+
+  Right-click in an email for Nimbra's own menu: **Open link**, **Copy link**, **Copy** and **Select all**.
+
+</TabContent>
+</Tabs>
+
+### Long emails
+
+The reader shows the first 200,000 characters of a very long email, then **This message is long, so the rest of it isn't shown.** Click **Show the whole message** to see it all.
+
+### Images in the reader
+
+The reader shows an email's images by default. For plain text, turn off **Settings › Reading › Show images in reader mode**. See [Remote images and dark emails](/remote-images#images-in-the-reader-view).
+
+### Dark theme
+
+In the dark theme, light emails get a dark page and light text, while pictures keep their colors. See [Remote images and dark emails](/remote-images#dark-emails).
+
+## Text size
+
+Make the text of your emails bigger or smaller without changing the rest of Nimbra. There are seven sizes: **Small**, **Default**, **Medium**, **Large**, **Extra large**, **Huge** and **Largest**. The size applies to every email and to the message you are writing.
+
+| To | Do this |
+| --- | --- |
+| Pick a size with a slider | Click **Aa** on any message. **Back to Default** resets it. |
+| Bigger text | <Kbd>Mod+=</Kbd>, or **View › Bigger Text** (macOS) |
+| Smaller text | <Kbd>Mod+-</Kbd>, or **View › Smaller Text** (macOS) |
+| Default size | <Kbd>Mod+0</Kbd>, or **View › Default Text Size** (macOS) |
+| Set it in Settings | **Settings › Appearance › Mail text size** |
+
+To make all of Nimbra bigger (lists, sidebar, buttons), use the interface zoom instead: <Kbd>Mod+Alt+=</Kbd>, <Kbd>Mod+Alt+-</Kbd> and <Kbd>Mod+Alt+0</Kbd>, or **Settings › Appearance › Interface size**. See [Appearance](/appearance).
+
+## Mark as read
+
+**Settings › Reading › Mark as read** decides when an opened conversation counts as read:
+
+| Choice | What happens |
+| --- | --- |
+| **When opened** (default) | As soon as you open it |
+| **After 2 seconds** | Once it has been open for two seconds, so a quick look doesn't count |
+| **Manually** | Only when you mark it read yourself |
+
+Press <Kbd>U</Kbd> (**Read or unread**) to flip a conversation between read and unread, or use **Mark unread from here** on a message to mark it and everything after it unread. A message you send to yourself stays unread.
+
+## Scrolling and moving on
+
+| Key | What it does |
+| --- | --- |
+| <Kbd>Space</Kbd> or <Kbd>PageDown</Kbd> | Page down in the message |
+| <Kbd>Shift+Space</Kbd> or <Kbd>PageUp</Kbd> | Page up |
+| <Kbd>J</Kbd> / <Kbd>K</Kbd> | Next or previous conversation |
+
+With **Settings › Reading › Space opens the next unread** on, pressing <Kbd>Space</Kbd> at the end of a message moves on to the next unread conversation. It is off by default. With it on and no conversation open, the first unread row is lit, and <Kbd>Space</Kbd> opens it.
+
+## Quoted text
+
+Replies often carry the whole earlier conversation below them. Nimbra folds that quoted history behind a **•••** button, so you read only what is new. Click it (**Show trimmed content**) to see the quoted text, and again (**Hide expanded content**) to fold it.
+
+Nimbra recognises quoted history in many languages and from many mail apps: "On … wrote:" lines, Outlook's header blocks, "Original Message" separators, `>` quoting, and the quote blocks of Gmail, Yahoo and Proton.
+
+## Selecting and copying text
+
+In the reader view, you can select text the way you would in a document:
+
+- Drag across paragraphs, and even across messages.
+- <Kbd>Shift</Kbd>-click to extend the selection.
+- Double-click a word, or triple-click a line.
+- Copy with <Kbd>Mod+C</Kbd>, **Edit › Copy** (macOS), or the right-click menu.
+
+The subject can be selected and copied too.
+
+## Links
+
+Web addresses written as plain text become links. Point at a link to see where it goes before you click. Links open in your default browser, and email links (`mailto:`) open a new message in Nimbra.
+
+## Related
+
+<Columns cols={2}>
+<Card title="Remote images and dark emails" icon="image" href="/remote-images">
+    Tracking protection, trusted senders and dark mode for emails.
+</Card>
+<Card title="Attachments, invitations and codes" icon="paperclip" href="/attachments">
+    Preview, open and save files, and calendar invitations.
+</Card>
+<Card title="Files, links, source and printing" icon="file-text" href="/emails-as-files">
+    .eml files, Nimbra links, the raw source and printing.
+</Card>
+<Card title="Keyboard shortcuts" icon="keyboard" href="/keyboard-shortcuts">
+    Every key in one place.
+</Card>
+</Columns>

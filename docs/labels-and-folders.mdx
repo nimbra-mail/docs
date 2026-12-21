@@ -1,0 +1,170 @@
+---
+title: "Labels and folders"
+description: "Add labels, move mail to folders, and make, nest, color and delete them, on Gmail, IMAP, Microsoft, JMAP and Proton."
+date: "2026-12-21"
+category: "Organise"
+categoryOrder: 4
+order: 2
+navIcon: "tag"
+---
+# Labels and folders
+
+Labels and folders are how you file mail beyond the inbox. Nimbra uses each provider's own kind: Gmail and JMAP accounts have labels, IMAP and Microsoft accounts have folders, and some servers add tags. Whatever you make or change in Nimbra is made or changed on your mail server too, so your other apps see the same thing.
+
+## How providers differ
+
+The words matter, because they behave differently. A **label** goes on a conversation without moving it, and a conversation can have several. A **folder** holds a message, and a message is in one folder at a time. A **tag** is a keyword on a message that leaves it in its folder.
+
+| Account | Sidebar section | What you get | Deleting one |
+| --- | --- | --- | --- |
+| Gmail (signed in with Google) | **LABELS** | Gmail labels, with Gmail's colors. Mail can carry several labels and stay in the inbox. | Removes the label from Gmail. The mail it was on stays where it is. |
+| IMAP (your own servers, iCloud, Yahoo, Gmail with an app password, and others) | **FOLDERS**, plus **TAGS** on servers that keep tags | Folders on your server. Moving a message puts it in that folder. Tags, where the server keeps them, mark messages without moving them. | A folder is deleted **with the mail in it**. A tag is removed from the messages, which stay where they are. |
+| Microsoft (Outlook.com, Microsoft 365) | **FOLDERS**, and **SHARED** for shared mailboxes | Outlook folders. Shared mailboxes you have Full Access to appear under SHARED with their own folders. | The folder is deleted **with the mail in it**. |
+| JMAP (Fastmail and others) | **LABELS** | Labels kept on your mail server. | Removes the label. The mail it was on stays. |
+| Proton Mail (through Proton Mail Bridge) | **FOLDERS** and **LABELS**, apart | Proton's folders and Proton's labels, shown without Bridge's `Folders/` and `Labels/` prefixes. A message is in one folder at most and can have any number of labels. | A folder is removed from Proton Mail, and its mail stays in All Mail. A label is removed, and its mail stays where it is. |
+
+<Callout type="warning">
+
+On IMAP and Microsoft accounts, deleting a folder deletes the mail inside it on the server. Nimbra says so in the confirmation before anything happens. Move the mail out first if you want to keep it.
+
+</Callout>
+
+Colors work the same everywhere in Nimbra, but only Gmail keeps a label's color on the server. For other accounts, the color you pick is kept on this computer (and in your [settings backup](/backup)).
+
+Outlook's categories are not shown in Nimbra; Microsoft accounts use their folders.
+
+## Add a label or move to a folder
+
+There are two actions, and the toolbar has a button for each:
+
+| Action | Key | Button | What it does |
+| --- | --- | --- | --- |
+| **Add a label** | <Kbd>L</Kbd> | The tag button | Puts a label (or a tag) on the conversation. It stays where it is. Offered on Gmail, JMAP, Proton Mail Bridge and IMAP servers with tags. |
+| **Move to** | <Kbd>V</Kbd> | The folder button | Moves the conversation to a folder, a label, the inbox or Spam. On Gmail, moving to a label adds that label and takes the conversation out of the inbox. |
+
+Both also sit in a conversation's right-click menu in the list (**Add a label ›** and **Move to ›**), in the [command palette](/command-palette) (**Label…** and **Move to…**), in the toolbar when several conversations are picked (**Label** and **Move to**), and on a Mac in **Message › Move To…**.
+
+### The label picker
+
+**Add a label** opens a list of the account's labels with a **Search** field at the top. Type a few letters to narrow it down, and pick one. <Kbd>Right</Kbd> shows the labels nested inside the one you're on, and <Kbd>Left</Kbd> folds them again. If nothing matches, **Create new…** makes a label with the name you typed.
+
+### Move to
+
+**Move to** opens the command palette on the places you can move to: the account's labels or folders (not the one the mail is in already), **Inbox** and **Spam**.
+
+- With nothing typed, **RECENT** lists the last three places you moved mail to in this account. Press <Kbd>1</Kbd>, <Kbd>2</Kbd> or <Kbd>3</Kbd> to move there at once.
+- Type a few letters to find a place by name.
+- The last row, **New folder…** or **New label…**, makes one and moves the mail into it.
+- <Kbd>Backspace</Kbd> in the empty field goes back to the palette's commands, and <Kbd>Esc</Kbd> closes it.
+
+A conversation moves only within its own account. Under All inboxes, the places listed are those of the conversation's account.
+
+### Drag to the sidebar
+
+Drag one or more conversations from the list onto a label or folder in the sidebar to move them there, as Move to does. Dropping works only within the conversations' own account. See [The message list](/message-list) for everything else you can drop on.
+
+<Callout type="note">
+
+With **Swipe with the mouse** on (Settings › General › Swipe Actions), rows can't be dragged to a folder or label. Use Move to or the right-click menu instead. See [Swipe actions](/swipe-actions).
+
+</Callout>
+
+### Label chips
+
+Conversations show their labels as small chips, in the list and in the reading pane. Click the **×** on a chip (**Remove label**) to take that label off. In a label's own list, its own chip isn't repeated on every row.
+
+### A few rules
+
+- Labels need a connected account. Offline, Nimbra says "Labels need a connected account."
+- A label belongs to one account. To label several conversations at once, pick them from one account.
+- **Undo** (<Kbd>Z</Kbd> or <Kbd>Mod+Z</Kbd>) takes back a move or a label. Undoing a move to a label takes the conversation out of that label again. See [Done, Trash, Spam and Undo](/done-trash-spam).
+
+## Make a label, folder or tag
+
+<Steps>
+<Step title="Start a new one">
+
+Do any of these:
+
+- Click **+** beside the **LABELS**, **FOLDERS** or **TAGS** title in the sidebar (**New label**, **New folder**, **New tag**).
+- Right-click a label or folder and choose **New label inside…** or **New folder inside…**.
+- Choose **Create new…** in the label picker, or **New label…** / **New folder…** in Move to.
+
+</Step>
+<Step title="Name it">
+
+Type its name. A slash nests it: "Work/Clients" makes Clients inside Work.
+
+</Step>
+<Step title="Pick the account, color and parent">
+
+- **Account**: under All inboxes, choose **All accounts** or one account. With All accounts, it is made in every account that doesn't have it yet.
+- **Color**: pick a color for the sidebar and chips.
+- **Nest under**: put it inside another label or folder, or choose **No parent label** / **No parent folder**. On Proton Mail Bridge, choose **Folders** or **Labels** to make a folder or a label.
+
+</Step>
+<Step title="Create it">
+
+Click **Create**. The line under the fields says where it is made, for example "It is added to Gmail's label list." or "It is made on your mail server too."
+
+</Step>
+</Steps>
+
+If a server refuses (for example, a name it doesn't allow), Nimbra tells you which account refused and why.
+
+## Rename, move or delete
+
+Right-click a label, folder or tag in the sidebar:
+
+- **Edit…** opens the same sheet to rename it, change its color or nest it under another. Labels or folders inside it move with it. Under All inboxes, it is renamed in every account that has it.
+- **Delete label…**, **Delete folder…** or **Delete tag…** asks first and says what happens to the mail (see the [table above](#how-providers-differ)). Under All inboxes, when several accounts have the same label, you pick the accounts to remove it from.
+
+## Nest and reorder by dragging
+
+In the sidebar, drag a label or folder:
+
+- **Onto the middle of another** and hold it there for a moment (the row lights up): it goes inside, with everything nested in it. It is renamed on the server, for example to "Work/Clients", and **Undo** puts it back.
+- **Onto the top or bottom edge of a row**, or let go at once: it changes place in the list.
+- **Onto the section's title**: it goes back to the top.
+
+The sidebar scrolls when you drag near its top or bottom. <Kbd>Esc</Kbd> puts back what you're dragging. The order of labels is kept on this computer only. To go back to the original order, right-click a label and choose **Reset Labels order**.
+
+Nested labels show as a tree. Click the arrow beside one (**Show labels inside** / **Hide labels inside**) to fold or unfold it. Labels whose names start with an emoji sort first.
+
+## Tags on IMAP
+
+Some IMAP servers keep tags: keywords stored on each message. Nimbra shows them under **TAGS**, beside the account's folders, and offers **Add a label** for them. A tag never moves mail: "The mail stays in its folder." Tags are only offered on servers that keep them.
+
+## Shared mailboxes (Microsoft 365)
+
+Mailboxes you have Full Access to in Microsoft 365, such as support@, show under **SHARED** in the sidebar, each with its own folders and its own Archive. Add them on the account's page in **Settings › Accounts**. Mail in a shared mailbox moves only within that mailbox. See [Manage accounts](/manage-accounts).
+
+## Labels under All inboxes
+
+With several accounts, **All inboxes** lists every account's labels and folders by name, merged, so a label that several accounts have shows once. Making, renaming and deleting from there act on every account that has it (deleting asks which).
+
+## The sidebar look
+
+Labels and folders use their own colors in the sidebar. With a Custom color set, **Sidebar icons** can be **Multicolor** or **One color**, and Move to follows the same choice. See [Appearance](/appearance). To hide mailboxes you never use, see [The sidebar](/sidebar).
+
+## Archive with a label (Gmail)
+
+On a Gmail account, marking a conversation done can also add a label of your choice. Set it on the account's page in **Settings › Accounts**, under the mailbox choices. See [Manage accounts](/manage-accounts) and [Done, Trash, Spam and Undo](/done-trash-spam).
+
+<Accordion title="Why can't I add a label on my IMAP account?">
+
+On IMAP and Microsoft accounts, labels are folders, so Nimbra offers **Move to** instead. **Add a label** appears there only when the server keeps tags.
+
+</Accordion>
+
+<Accordion title="Why did a label's color not show on my phone or in Gmail?">
+
+Only Gmail keeps label colors on its server. Colors for other accounts are kept on the computer where you set them.
+
+</Accordion>
+
+<Accordion title="Can I move mail from one account to another?">
+
+No. A conversation moves only within its own account, and a label belongs to one account. Nimbra says "Those conversations belong to another account." if you try.
+
+</Accordion>

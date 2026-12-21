@@ -1,0 +1,167 @@
+---
+title: "Files, links, source and printing"
+description: "Open emails saved as .eml files, link to an email from your notes, look at an email's raw source, and print conversations."
+date: "2026-12-21"
+category: "Reading"
+categoryOrder: 3
+order: 7
+navIcon: "file-text"
+---
+
+# Files, links, source and printing
+
+An email doesn't have to stay inside your mailbox. Nimbra opens emails saved as files, gives every email a link you can paste into your notes or tasks, shows an email's raw source when you need to see exactly what arrived, and prints conversations on clean, light pages.
+
+## Emails saved as files
+
+An email saved as a file (an `.eml` file) can be opened in Nimbra and read like any other.
+
+### Open one
+
+<Tabs>
+<TabContent title="macOS">
+
+  In Finder, right-click the file and choose **Open With › Nimbra**.
+
+</TabContent>
+<TabContent title="Windows">
+
+  In File Explorer, right-click the file and choose **Open with › Nimbra**.
+
+</TabContent>
+<TabContent title="Linux">
+
+  In your file manager, right-click the file and open it with Nimbra.
+
+</TabContent>
+</Tabs>
+
+Nimbra doesn't make itself the app for `.eml` files on its own. If you make it the default in your system, a double-click opens them in Nimbra too.
+
+An email attached to another email (such as one sent with **Forward as attachment**) opens the same way: click its attachment card.
+
+### What you can do with it
+
+The email opens in a window of its own. It isn't in any of your accounts, so it is read straight from the file:
+
+| You can | You can't |
+| --- | --- |
+| Read it, in the original or reader view | Mark it done, star it or move it |
+| **Reply**, **Reply all** or **Forward**, from your default account | Label or snooze it |
+| Preview and save its attachments, read from the file | Open S/MIME encrypted emails |
+| Print it, and view its source | |
+
+Opening the same file again brings its window forward rather than opening a second one.
+
+<Callout type="note">
+  An email from a file is treated as untrusted mail with no one vouching for its sender. Its remote images never load until you click **Load images**, whatever your settings say. See [Remote images and dark emails](/remote-images).
+</Callout>
+
+If a file isn't an email Nimbra can read, or is over 64 MB, Nimbra says so instead: "Nimbra can't open … : it isn't an email Nimbra can read." or "… is too big to open as an email."
+
+## Links to an email
+
+Every email can have a link that opens it in Nimbra. Paste it into a note, a task or a calendar event, and one click brings the email back.
+
+<Steps>
+<Step title="Copy the link">
+
+  Right-click the conversation in the list and choose **Copy Nimbra link**, or choose **Copy Nimbra link** in a message's own ⋯ menu. Nimbra says **Link copied**.
+
+</Step>
+<Step title="Paste it anywhere">
+
+  The link looks like `nimbra://message/` followed by the email's Message-ID.
+
+</Step>
+<Step title="Click it to open the email">
+
+  The email opens in a window of its own, whichever mailbox the main window shows.
+
+</Step>
+</Steps>
+
+How links behave:
+
+- **They keep working when mail moves.** The link names the email itself, not where it is, so archiving or moving it doesn't break the link.
+- **They work on any computer** where Nimbra has the account that received the email. Nimbra looks in the mail kept on the computer first, then asks each account's server.
+- **They only open.** A link can never act on an email (delete, move or send anything), so a link someone sends you can at most show you your own mail.
+- If no account has the email, Nimbra says **Nimbra couldn't find that email in your accounts.**
+
+Nimbra handles `nimbra:` links on macOS, Windows and Linux. See [Desktop integration](/desktop-integration).
+
+## View source
+
+The source is the email exactly as it arrived: every header line and the raw body. It helps when you need to check where an email really came from, or share it with someone who's troubleshooting.
+
+### Open the source
+
+- Choose **View source** in a message's own ⋯ menu.
+- Or click the line saying who the message went to and use **View source** in the details card.
+- Or on macOS, choose **Message › View Source**.
+- Or use the command palette (<Kbd>Mod+K</Kbd>).
+
+The **Message source** window has two tabs:
+
+| Tab | What it shows | Button |
+| --- | --- | --- |
+| **Whole message** | The entire email | **Copy source** |
+| **Headers** | Only the header lines | **Copy headers** |
+
+**Save source** saves the email as an `.eml` file, to the folder set in **Settings › General › Save attachments to**.
+
+The command palette also has **Copy source**, which copies the source without opening the window.
+
+### Limits
+
+- The window shows the first 256 KB, to keep it responsive: "Showing the first 256 KB to keep the viewer responsive. Use Copy source or Save source for the whole message."
+- An email over 10 MB isn't copied to the clipboard. Use **Save source** instead.
+- Drafts have no source to show.
+
+## Printing
+
+Nimbra prints on clean, light pages, even in the dark theme: a header for each message (sender, recipients and date), the email as you see it, the attachments listed by name, and "Printed from Nimbra on" today's date at the foot.
+
+| To print | Do this |
+| --- | --- |
+| The whole conversation, oldest first | <Kbd>Mod+P</Kbd>, **Print conversation** in the conversation's ⋯ menu, or **File › Print Conversation…** on macOS |
+| One message, with its full header | <Kbd>Mod+Shift+P</Kbd>, **Print** in the message's own ⋯ menu, or **File › Print This Message…** on macOS |
+
+Each email prints the way it is shown: in the original or the reader view. Remote images print only if they are showing.
+
+<Tabs>
+<TabContent title="macOS">
+
+  Nimbra opens the system's print dialog, where you can also save the pages as a PDF.
+
+</TabContent>
+<TabContent title="Windows">
+
+  Nimbra opens the system's print dialog.
+
+</TabContent>
+<TabContent title="Linux">
+
+  Nimbra makes a PDF of the pages and opens your desktop's print dialog. If your desktop has no print dialog for apps, the PDF opens in your PDF viewer instead: "No print dialog on this desktop, so it opened as a PDF. Print it from there."
+
+  Printing needs the same web engine as the original view. Where it can't run, Nimbra says **Couldn't get the pages ready to print.** See [Linux notes](/linux).
+
+</TabContent>
+</Tabs>
+
+## Related
+
+<Columns cols={2}>
+<Card title="Reading a conversation" icon="mail-open" href="/reading">
+    Menus, the details card and the original view.
+</Card>
+<Card title="Attachments, invitations and codes" icon="paperclip" href="/attachments">
+    Preview, open and save files.
+</Card>
+<Card title="Desktop integration" icon="monitor" href="/desktop-integration">
+    Default mail app, links and the dock.
+</Card>
+<Card title="Command palette and Move to" icon="command" href="/command-palette">
+    Reach every action by typing.
+</Card>
+</Columns>

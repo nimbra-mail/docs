@@ -1,0 +1,119 @@
+---
+title: "Attachments and drafts"
+description: "Attach files, get reminded when you forget one, and know how Nimbra saves and syncs your drafts."
+date: "2026-12-21"
+category: "Write"
+categoryOrder: 5
+order: 3
+navIcon: "file-up"
+---
+# Attachments and drafts
+
+Files go along with a message as attachments, up to 25 MB in total. While you write, Nimbra saves the message to your account's Drafts on its own, so it is there on your other devices and nothing is lost if you close the composer or quit. This page covers both.
+
+## Attach files
+
+Any of these adds files to the message you are writing:
+
+- Click **Attach** (the paperclip, tooltip "Attach files") and pick files.
+- Press <Kbd>Mod+Shift+A</Kbd>.
+- Drag files onto the composer. While you drag, it says "Drop files here to attach them."
+- Copy files in Finder or File Explorer and paste them into the message.
+
+A picture dropped or pasted onto the **text** of the message goes into the text rather than becoming an attachment. See [Pictures in the message](/formatting#pictures-in-the-message).
+
+### Limits
+
+- A message's attachments and pictures come to **25 MB in total**. Over that, Nimbra says "Attachments can be 25 MB in total."
+- Folders can't be attached: "Folders can't be attached. Zip them first."
+
+### The attachment strip
+
+Attached files sit in a strip above **Send**. Each file has:
+
+- **Preview** (the eye), on a Mac: opens the file in a Quick Look panel, with Share, Markup and Open with. Files carried over from a forward or a saved draft are downloaded first.
+- **Remove** (×): takes the file off.
+
+With many files, the strip folds to one line. **Show every attachment** opens it and **Show one line** folds it again.
+
+### Files when you change From
+
+Changing **From** to another account moves the files to that account. While they move, the composer shows "Moving the attachments…", and **Send** waits with "The attachments are still moving to the account you picked. Try again in a moment." If they can't be read, From stays as it was: "From was not changed: the attachments could not be read (…)". See [Addresses and aliases](/addresses).
+
+## The attachment reminder
+
+With **Attachment reminder** on (**Settings › Composing**, on by default), Nimbra checks your message before it goes out. If you mention an attachment but nothing is attached, **Send** and **Send later** stop and ask:
+
+> You wrote "attached", but nothing is attached. Did you mean to attach files?
+
+Attach the files, or click **Send anyway**.
+
+Nimbra looks for words such as "attached", "attachment", "attach", "see attached", "I've attached" and "included the file" in your app's language, and always in English too. Your signature and the quoted message are not checked.
+
+## Drafts
+
+### Saving
+
+Drafts save themselves about 2.5 seconds after you stop typing, or about 10 seconds when the message has files or pictures (those have to upload). To save right now, press <Kbd>Mod+S</Kbd> (**Save draft**).
+
+The bottom of the composer shows **Saving…** and then **Saved to Drafts**.
+
+Drafts are saved in your account's own **Drafts** mailbox on the server, so they show in your other mail apps and devices too. A draft that is still saving shows dimmed in Drafts ("Saving to Drafts") and opens once the server has it.
+
+### Closing the composer
+
+Closing a composer with something in it asks **Save this draft?** "Keep it in Drafts to finish later, or discard what you wrote."
+
+| Choice | Key |
+| --- | --- |
+| **Save draft** | <Kbd>Enter</Kbd> |
+| **Discard** | <Kbd>Mod+Backspace</Kbd> |
+| **Cancel** (back to writing) | <Kbd>Esc</Kbd> |
+
+An empty composer closes without asking.
+
+### Discarding a draft
+
+**Discard draft** (the trash button in the composer's bottom row) deletes the draft. A **Draft discarded** notice offers **Undo**, which brings it back, and a discarded reply returns to where it was.
+
+### Opening a draft
+
+In **Drafts**, the reading pane shows a draft in its own formatting (reader view shows it plain). To keep writing:
+
+- Click **Edit draft** ("Open this draft in the editor"), or press <Kbd>O</Kbd>.
+- In reader view, click the draft's text.
+
+**Discard draft** (the trash button) there deletes it.
+
+A draft you scheduled with **Send later** shows its send time in Drafts. Opening it says "This message is scheduled for … Your edits keep that time; Send sends it now." Deleting it ends the schedule. See [Sending, Undo send and Send later](/sending#send-later).
+
+### Drafts changed on another device
+
+Because drafts live on the server, another app or device can change them while you write:
+
+| What happened | What Nimbra says |
+| --- | --- |
+| The draft was deleted elsewhere | "This draft was deleted from another device. Keep writing to save it as a new draft." |
+| It was already sent elsewhere | "This message was already sent from another device. Keep writing to save your changes as a new draft." |
+| It disappeared just as you pressed Send | "Not sent: this draft was sent or deleted from another device. Send again to send it as a new message." |
+
+### When Nimbra quits
+
+When you quit, Nimbra finishes or saves every message being written. If a message was still being written when Nimbra last quit, you see "… was being written when Nimbra quit." at the next launch. One you were scheduling when it quit: "… was not scheduled before Nimbra quit."
+
+### Errors
+
+- "The draft was not saved: …" and "The draft was not deleted: …" carry the server's own explanation.
+- "That draft is still saving. Try again in a moment." appears if you act on a draft before its save finishes.
+- "That account is not connected yet. Try again in a moment." appears while the account is still connecting.
+
+## Related
+
+<Columns cols={2}>
+<Card title="Attachments you receive" icon="paperclip" href="/attachments">
+    Previewing, saving and opening files in mail you get.
+</Card>
+<Card title="Sending" icon="send" href="/sending">
+    Undo send, offline sending and Send later.
+</Card>
+</Columns>

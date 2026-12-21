@@ -1,0 +1,201 @@
+---
+title: "Desktop integration"
+description: "Make Nimbra your mail app, open links and .eml files, open at login, and keep it running in the tray or menu bar."
+date: "2026-12-21"
+category: "Help"
+categoryOrder: 9
+order: 2
+navIcon: "monitor"
+---
+
+# Desktop integration
+
+Nimbra fits into your system like any other mail app. It can open email links from your browser and other apps, open `.eml` files, start when you log in, and keep checking for mail from the tray or menu bar after you close its window. This page covers each of these, and how they differ between macOS, Windows and Linux.
+
+## Default mail app
+
+Make Nimbra the app that opens email links (`mailto:` links) from your browser and other apps.
+
+Open **Settings › General › Default mail app** and click **Make default**. Once Nimbra is the default, the row shows a check mark and "Nimbra" instead of the button.
+
+<Tabs>
+<TabContent title="macOS">
+
+Nimbra asks macOS to use it for email links. macOS may ask you to confirm.
+
+</TabContent>
+<TabContent title="Windows">
+
+Windows doesn't let apps make themselves the default, so **Make default** opens Windows Settings at Default apps, on Nimbra. Choose Nimbra for email there. When you come back, Nimbra reads the choice again.
+
+</TabContent>
+<TabContent title="Linux">
+
+Nimbra sets itself as your desktop's handler for email links.
+
+The row needs Nimbra's desktop entry, which the .deb, the .rpm, the Arch package and the tarball's installer add. The AppImage adds none, so the row stays hidden there. See [Linux notes](/linux).
+
+</TabContent>
+</Tabs>
+
+The row only shows for an installed copy of Nimbra. If it fails, Nimbra says "macOS did not make Nimbra the default mail app. Try again in a moment." (or Windows, or "Your system"), "Nimbra is not installed for this desktop." or "Could not make Nimbra the default mail app."
+
+### Email links
+
+An email link opens a new message, with the address, subject and text the link carries. With several accounts, it is written from the account set in **Settings › Composing › Send new messages from**. See [Writing a message](/compose).
+
+- If you are already writing a message, Nimbra says "Finish or close the message you are writing, then open the link again."
+- A broken link gives "This email link is not valid."
+- Links longer than 8 KB are ignored.
+
+## Links to an email
+
+**Copy Nimbra link**, in a message's menu, copies a link that starts with `nimbra://message/`. Paste it in your notes, a task app or a calendar. Opening it shows that email in its own Nimbra window, on any computer that has the account. Nimbra looks in the mail it keeps first, then on your accounts' servers, so it still works after the message has moved to another folder.
+
+A link only opens the email. It never archives, deletes or sends anything.
+
+If the email can't be found, Nimbra says "Nimbra couldn't find that email in your accounts." A link Nimbra doesn't understand gives "Nimbra can't open that link." See [Files, links, source and printing](/emails-as-files).
+
+## .eml files
+
+Nimbra appears in your file manager's **Open With** list for `.eml` files. It is offered there but never made the default for them. An `.eml` file opens in a message window, where you can read it, reply or forward from your own account, print it and view its source. Remote images don't load until you ask.
+
+- Files up to 64 MB open.
+- "Nimbra can't open … : it isn't an email Nimbra can read." means the file isn't an email.
+- "… is too big to open as an email." means it is over the limit.
+
+See [Files, links, source and printing](/emails-as-files).
+
+## One copy at a time
+
+Only one Nimbra runs for you at a time. Opening it again, from the Dock, the Start menu or a launcher, brings the running copy to the front. Any email link, `nimbra://` link or `.eml` file you opened is handed to it (up to 16 at once).
+
+## Open Nimbra at login
+
+Turn on **Settings › General › Open Nimbra at login** to start Nimbra when you log in, so mail and notifications are there from the start. It is off by default, and the switch always shows what your system has set.
+
+<Tabs>
+<TabContent title="macOS">
+
+Needs macOS 13 or later. On macOS 12 the row is hidden. Nimbra uses Login Items, so you can also see it in **System Settings › General › Login Items**. At login, Nimbra starts with its window hidden.
+
+It only works from Nimbra.app. Messages you may see:
+
+- "Open at login works from Nimbra.app."
+- "Open at login needs macOS 13 or later."
+- "macOS did not allow Nimbra to open at login. Check System Settings › General › Login Items."
+- "Could not turn off opening at login."
+
+</TabContent>
+<TabContent title="Windows">
+
+Nimbra adds itself to your startup apps, which you can also see in **Settings › Apps › Startup**. At login it starts in the tray, with no window, and checks for mail.
+
+</TabContent>
+<TabContent title="Linux">
+
+Nimbra adds an autostart entry in `~/.config/autostart`. At login it starts in the tray with no window, if your desktop has a tray. The entry follows Nimbra if it moves, for example when you move an AppImage.
+
+Messages you may see:
+
+- "Could not find your settings folder."
+- "Could not find Nimbra's program file."
+- "Could not save the login item."
+
+</TabContent>
+</Tabs>
+
+## Tray and menu bar icon
+
+Nimbra can keep an icon in the menu bar (Mac) or the tray (Windows and Linux). It is on by default.
+
+| System | Setting in Settings › General | What it says |
+|---|---|---|
+| macOS | **Show Nimbra in the menu bar** | Open Nimbra, check for mail or quit from its icon in the menu bar. |
+| Windows and Linux | **Keep Nimbra in the tray** | Closing the window leaves Nimbra running in the tray, checking for mail and notifying you. Quit from the tray icon's menu. |
+
+Click the icon to open Nimbra, or open its menu:
+
+| Item | What it does |
+|---|---|
+| **Open Nimbra** | Brings the window back. |
+| **Check for Mail** | Checks every account now, and reconnects to servers that push new mail. |
+| **Quit Nimbra** | Quits. |
+
+On Windows, the icon comes back by itself if Explorer restarts. On Linux, the tray needs a desktop that has one: see [Linux notes](/linux#the-tray).
+
+## Closing and quitting
+
+Closing Nimbra's window and quitting Nimbra are different. While Nimbra runs, it keeps checking for mail, notifies you, sends mail you scheduled, and keeps the badge up to date.
+
+<Tabs>
+<TabContent title="macOS">
+
+- The window's close button, <Kbd>Cmd+W</Kbd> and **File › Close Window** hide the window. Nimbra keeps running.
+- Click Nimbra in the Dock, or **Open Nimbra** in the menu bar icon, to bring it back.
+- <Kbd>Cmd+Q</Kbd> or **Nimbra › Quit Nimbra** quits.
+
+</TabContent>
+<TabContent title="Windows">
+
+- With **Keep Nimbra in the tray** on, closing the window hides it to the tray. Click the tray icon to bring it back as it was.
+- With it off, closing the window quits.
+- <Kbd>Ctrl+Q</Kbd> or **Quit Nimbra** in the tray menu quits.
+
+</TabContent>
+<TabContent title="Linux">
+
+- With **Keep Nimbra in the tray** on and a tray on your desktop, closing the window keeps Nimbra running in the tray. The next window opens where you left off.
+- With it off, or on a desktop with no tray (plain GNOME), closing the window quits.
+- <Kbd>Ctrl+Q</Kbd> or **Quit Nimbra** in the tray menu quits.
+
+</TabContent>
+</Tabs>
+
+<Callout type="note">
+When you quit, mail waiting to go out is sent first, and a message you are still writing is saved to Drafts. See [Sending, Undo send and Send later](/sending).
+</Callout>
+
+## Dock menu
+
+<Badge color="purple" size="sm">macOS</Badge>
+
+Right-click Nimbra in the Dock for:
+
+- **New Message**
+- **Inbox**
+- **Starred**
+- **Snoozed**
+- **Drafts**
+- **Sent**
+
+The Dock icon also shows your unread count. On Windows the count shows on the taskbar button, and on Linux on docks that support it. See [Notifications](/notifications).
+
+## Where attachments are saved
+
+**Settings › General › Save attachments to** decides where attachments go when you save them:
+
+| Choice | What happens |
+|---|---|
+| **Downloads** (default) | Saved in your Downloads folder. |
+| **Other…** | Choose a folder; its name then shows in the row. |
+| **Ask each time** | Asks where to save each file. |
+
+See [Attachments, invitations and codes](/attachments).
+
+## Related
+
+<Columns cols={2}>
+<Card title="Notifications" icon="bell" href="/notifications">
+    Notifications, the badge and what never notifies.
+</Card>
+<Card title="Menus" icon="menu" href="/menus">
+    The Mac menu bar, and where its items are on Windows and Linux.
+</Card>
+<Card title="Appearance" icon="palette" href="/appearance">
+    Themes, and the app icon on a Mac.
+</Card>
+<Card title="Linux notes" icon="terminal" href="/linux">
+    Trays, keyrings, Wayland and packages on Linux.
+</Card>
+</Columns>

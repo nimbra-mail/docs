@@ -1,0 +1,241 @@
+---
+title: "Writing a message"
+description: "Start a new message, reply or forward, pick who it goes to, and choose where the composer sits."
+date: "2026-12-21"
+category: "Write"
+categoryOrder: 5
+order: 1
+categoryIcon: "pen-line"
+navIcon: "pen-line"
+---
+# Writing a message
+
+Nimbra's composer is where you write new messages, replies and forwards. It opens under the conversation you are answering, floats as a card over your mail, or gets a window of its own, and it saves your work to Drafts as you type. This page covers starting a message, the fields at the top, and where the composer lives. Formatting, files, sending and signatures each have a page of their own.
+
+<Columns cols={2}>
+<Card title="Formatting and pictures" icon="bold" href="/formatting">
+    The toolbar, links, lists, pasting and pictures in the text.
+</Card>
+<Card title="Attachments and drafts" icon="file-up" href="/attachments-and-drafts">
+    Adding files, the attachment reminder, and how drafts are saved.
+</Card>
+<Card title="Sending, Undo send and Send later" icon="send" href="/sending">
+    Undo send, sending offline, and scheduling a message.
+</Card>
+<Card title="Addresses and aliases" icon="at-sign" href="/addresses">
+    Sending from another address, and the name your mail goes out with.
+</Card>
+</Columns>
+
+## Start a new message
+
+Any of these opens a new, empty message:
+
+- Press <Kbd>C</Kbd> or <Kbd>Mod+N</Kbd>.
+- Click the **New message** button above the message list.
+- On a Mac, choose **File › New Message**, or **New Message** from Nimbra's icon in the Dock.
+- On the Inbox Zero screen, click **Compose** at the top right.
+- Click an email link (`mailto:`) in another app, when Nimbra is your default mail app. See [Email links from other apps](#email-links-from-other-apps).
+
+A new message floats over your mail as a card. You can move it, resize it, or give it a window of its own (see [Where the composer sits](#where-the-composer-sits)).
+
+### Which account it comes from
+
+- Inside one account, a new message is from that account's own address.
+- On **All inboxes**, and for email links from other apps, it is from the account chosen in **Settings › Composing › Send new messages from**. That row appears once you have two or more accounts turned on.
+- With [Spaces](/spaces), the **From** menu lists only the accounts in the Space you are in.
+- With no account added yet, **From** shows **Add account**, which opens **Settings › Accounts**.
+
+You can always change the sender in the **From** menu before you send. See [Addresses and aliases](/addresses).
+
+## Reply, Reply all and Forward
+
+Open a conversation, then:
+
+| Action | Key | Also in |
+| --- | --- | --- |
+| Reply | <Kbd>R</Kbd> | **Message › Reply**, or the reply button on a message |
+| Reply all | <Kbd>A</Kbd> | **Message › Reply All**, or **Reply all to this message** on a message |
+| Forward | <Kbd>F</Kbd> | **Message › Forward**, or **Forward this message** on a message |
+
+A reply opens under the conversation, across the reading pane. Drag its top edge to make it taller. When you reply to an earlier message in a long conversation, the reply opens right under that message instead of at the bottom.
+
+Once you press **Send**, your reply shows in the conversation straight away. It goes away again if you undo the send or the send fails, and it gives way to the server's copy once the server has it.
+
+### Who a reply goes to
+
+- **Reply** goes to the sender. A reply to a message you sent yourself goes to the people you sent it to, not back to you.
+- **Reply all** goes to the sender and everyone the message went to, and keeps the Cc and Bcc lines. On your own sent message, Reply all adds the Cc line too.
+- Your own addresses are never added as recipients.
+
+A reply carries the conversation's full history of message references, so it stays in its conversation on every kind of account, IMAP included. Nimbra adds "Re:" or "Fwd:" to the subject, and never doubles it when the subject already has another app's mark, such as "AW:", "SV:", "Re[2]:", "Fw:" or "WG:".
+
+### Switch between Reply, Reply all and Forward
+
+A reply or forward has a switch beside **Cc Bcc** (its tooltip reads "Reply, reply all or forward"). It offers **Reply**, **Reply all** (only on a message with other people on it) and **Forward**.
+
+- Switching keeps what you wrote, your files and your signature, in the same draft.
+- **Reply all** adds everyone the message went to. Switching back to **Reply** takes out only those people, never an address you typed yourself.
+- **Forward** clears the recipients and brings the message's files along.
+- A forward switched back to a reply is from the address the message was sent to.
+
+Pressing <Kbd>R</Kbd>, <Kbd>A</Kbd> or <Kbd>F</Kbd> on the message the open reply already answers switches it the same way.
+
+### Reply from another account
+
+In a reply, **From** lists all your accounts. Picking another account still sends a reply as far as the recipient can tell. Switching back to the original account puts it in the conversation again.
+
+### The quoted message
+
+With **Include the original in replies** on (**Settings › Composing**, on by default), a reply or forward carries the message you are answering, folded behind a "•••" button (tooltip "Show the quoted message"). Click it to see the quote. The quote is yours to edit: delete parts of it, format it, or add links.
+
+Quoted text that would be hard to read on your theme is shown in readable colors while you write, and sent exactly as it was.
+
+### Forwarding
+
+A forward keeps the original message's formatting, links, tables and pictures, with anything unsafe (scripts, forms) taken out, and carries its attachments. If the original was moved or deleted on the server before you send, its attachments are taken off and the composer says so: "The forwarded message is no longer on the server, so its attachments were removed. Send your message without them, or forward that message again from where it is now."
+
+### Forward as attachment
+
+To send an email exactly as it arrived, as a file, choose **Forward as attachment** in the ⋯ menu above that email, or **Message › Forward as Attachment** on a Mac. The original goes along as an `.eml` file with nothing quoted in your message. Nimbra reads the file from the account when it saves or sends.
+
+### Mark done after replying
+
+Turn on **Mark done after replying or forwarding** in **Settings › Composing** (off by default) and the conversation leaves the inbox once your reply or forward has been sent, as if you had pressed <Kbd>E</Kbd>. If you undo the send, the conversation stays where it is. See [Done, Trash, Spam and Undo](/done-trash-spam).
+
+## Replacing the message you are writing
+
+With a composer already open, pressing <Kbd>Mod+N</Kbd>, **Compose**, or <Kbd>R</Kbd>, <Kbd>A</Kbd> or <Kbd>F</Kbd> on another message saves what you were writing to Drafts and opens the new one in its place. A **Draft saved** notice offers **Undo**, which brings the first message back. A message with nothing in it is closed without saving.
+
+<Callout type="note">
+  While you type in the composer, single-letter keys such as <Kbd>R</Kbd>, <Kbd>A</Kbd> and <Kbd>F</Kbd> type letters. They work again once the keyboard leaves the composer, for example after you click the email.
+</Callout>
+
+## The fields
+
+From top to bottom, the composer has **From**, **To**, the **Cc Bcc** pill (and the Cc and Bcc fields once opened), **Subject**, and the message itself ("Write your message…").
+
+### To, Cc and Bcc
+
+- Type an address and it becomes a pill.
+- Click **Cc Bcc** to open both fields. While both are empty, the arrow on the line between them ("Hide Cc and Bcc") hides them again.
+- Drag a pill to another field to move it there, or before or after another pill to reorder. A line shows where it will land. A pill dropped on the **Cc Bcc** pill opens the fields and lands in Cc.
+- Long addresses end in an ellipsis rather than running under the switch.
+
+### Address suggestions
+
+As you type in To, Cc or Bcc, Nimbra suggests people from every account by name, address or domain, ignoring accents. People you write to come first. On a Mac with Apple Contacts turned on, people in your contacts rank above everyone else, with the names they are saved under.
+
+- Nimbra learns people from mail you list, open and send. Once per account it also reads the headers of your newest 2,000 sent and 1,000 received messages, slowly in the background, and never from Promotions, Social, Updates or Forums.
+- It keeps up to 3,000 people and shows 5 at a time.
+- Your own addresses are never suggested, and show as Me or You.
+- The list floats over the fields and never takes the keyboard. Picking a person closes it.
+
+<Callout type="info">
+  Suggestions are kept encrypted on your computer. **Clear mail kept on this Mac** (this PC, this computer) in **Settings › Privacy & Security** forgets them too. See [Privacy and security](/privacy-and-security).
+</Callout>
+
+### Subject and message
+
+Send needs at least a subject, some text, a file or a picture. An empty message is refused with "Write a subject or a message first."
+
+### Moving between fields
+
+<Kbd>Tab</Kbd> and <Kbd>Shift+Tab</Kbd> walk through From (with two or more accounts), To, the **Cc Bcc** pill, Cc, Bcc, Subject and the message. In the message, <Kbd>Up</Kbd> at the very start goes back to Subject.
+
+## Where the composer sits
+
+A composer can sit in three places:
+
+| Place | What it is |
+| --- | --- |
+| Under the conversation | A reply docks across the reading pane, under the messages. |
+| Floating | A card over your mail. New messages always start here. |
+| Its own window | A separate window you can move anywhere. |
+
+The buttons at the top of the composer move it:
+
+| Button | Does |
+| --- | --- |
+| **Pop out** | Takes a docked reply out from under the conversation as a floating card. |
+| **Under the conversation** | Docks a floating reply back under its conversation. |
+| **Open in its own window** | Moves the message into a window of its own. |
+| **Back into the window** | Brings it from its own window back into the main window. |
+| **Close** | Closes it, asking to save if you wrote something. |
+
+<Kbd>Mod+Shift+F</Kbd> (**Open in its own window, or back**) does the same from the keyboard, also from a conversation's own window.
+
+- The floating card opens where you last moved and sized it.
+- A reply opens docked or floating, whichever you used last.
+- Opening another conversation turns a docked reply into a floating card, so you keep it.
+- Replies dock in a conversation's own window too.
+- The composer is at least 460 by 320 points. In a short window, the recipients and subject scroll so the message and **Send** stay in reach. In a narrow one, **Send later** and **Send** drop their shortcut labels.
+
+### Several messages at once
+
+Each window holds one composer. To write several messages at once, give each one its own window. Each saves its own draft and asks its own "Save this draft?". When you quit, Nimbra finishes or saves every one.
+
+In a message window whose composer is busy, moving another composer into it says "Finish the message in that window first, then put this one back."
+
+### Text size while writing
+
+The composer's text follows your mail text size (**Settings › Appearance**, or the Aa button). While writing, <Kbd>Mod+=</Kbd>, <Kbd>Mod+-</Kbd> and <Kbd>Mod+0</Kbd> change it. Only the size on your screen changes, not what is sent. See [Appearance](/appearance).
+
+## Open a draft
+
+In **Drafts**, select a draft and click **Edit draft** ("Open this draft in the editor") or press <Kbd>O</Kbd>. In reader view, a click on the draft's text opens it too. The trash button, **Discard draft**, deletes it. More in [Attachments and drafts](/attachments-and-drafts).
+
+## Email links from other apps
+
+When Nimbra is your default mail app (**Settings › General**), an email link (`mailto:`) opens a new message in Nimbra. Links can fill in `to`, `cc`, `bcc`, `subject` and `body`.
+
+Nimbra also understands `from=`, which ordinary email links do not have. A script, Alfred, Shortcuts or any other app can use it to pick which of your addresses to write from:
+
+```text
+mailto:ana@example.com?from=me@work.example&subject=Hello
+```
+
+This opens a message to Ana from me@work.example, with that address's signature.
+
+- The address can be an account's own address or one of its other addresses (see [Addresses and aliases](/addresses)), in any letter case.
+- An address that is not yours, or one of an account that is turned off or not connected, is ignored. The message then starts from **Send new messages from** as usual.
+- Links clicked inside an email never choose the sender: `from=` there is ignored, and the message is from the account that email is in.
+- On Windows, Nimbra takes email links of up to 8 KB.
+
+Either way, **From** shows the address before you send, and you can change it. See [Desktop integration](/desktop-integration) for making Nimbra the default mail app.
+
+## Keyboard shortcuts for writing
+
+| Action | Key |
+| --- | --- |
+| New message | <Kbd>C</Kbd>, <Kbd>Mod+N</Kbd> |
+| Reply / Reply all / Forward | <Kbd>R</Kbd> / <Kbd>A</Kbd> / <Kbd>F</Kbd> |
+| Send | <Kbd>Mod+Enter</Kbd> |
+| Send later | <Kbd>Mod+Shift+Enter</Kbd> |
+| Save draft | <Kbd>Mod+S</Kbd> |
+| Attach files | <Kbd>Mod+Shift+A</Kbd> |
+| Open in its own window, or back | <Kbd>Mod+Shift+F</Kbd> |
+| Writing help | <Kbd>Mod+J</Kbd> |
+| Next / previous field | <Kbd>Tab</Kbd> / <Kbd>Shift+Tab</Kbd> |
+
+These can be changed in **Settings › Shortcuts**. Keys used inside the composer must include <Kbd>Mod</Kbd> or <Kbd>Ctrl</Kbd>, so they never type into your message. See [Keyboard shortcuts](/keyboard-shortcuts) and [Change shortcuts and presets](/custom-shortcuts).
+
+## Questions
+
+<Accordion title="Can I use templates, snippets or canned replies?">
+
+Nimbra has no templates or canned replies. For quick replies, [writing help](/writing-help) offers **Accept**, **Decline politely** and **Ask for more time** when you reply, if you have set it up.
+
+</Accordion>
+
+<Accordion title="Can I write in plain text only?">
+
+There is no plain-text-only mode. Every message is sent with both a formatted part and a plain-text part, so mail apps that show only plain text still read it. See [Formatting and pictures](/formatting).
+
+</Accordion>
+
+<Accordion title="Why did a reply turn into a floating card?">
+
+Opening another conversation while a reply is docked moves the reply into a floating card, so you don't lose it. Click **Under the conversation** to dock it again once you are back in its conversation.
+
+</Accordion>

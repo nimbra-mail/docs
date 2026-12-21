@@ -1,0 +1,203 @@
+---
+title: "Manage accounts"
+description: "Rename, color, reorder, turn off, sign in again and sign out of your accounts, and how to end Nimbra's access at your provider."
+date: "2026-12-21"
+category: "Accounts and sync"
+categoryOrder: 2
+order: 1
+categoryIcon: "users"
+navIcon: "users"
+---
+# Manage accounts
+
+Everything about your accounts lives in **Settings › Accounts**. Open Settings with <Kbd>Mod+,</Kbd>, from the app menu's **Settings…**, or from the **Settings** row at the bottom of the sidebar. From there you can give an account a name and a color, choose its picture, change its servers, pause it, or sign out.
+
+## The accounts list
+
+Each account has a row with:
+
+- **Its picture**, with the provider's badge. Click it to choose a picture of your own.
+- **Its name**: the name you gave it, or else its address.
+- **A provider line**, such as **Gmail**, **Gmail · IMAP**, **Microsoft · Outlook**, **IMAP** with the server's name, **Fastmail** or **JMAP**, with how many messages are kept on this computer and the space they use.
+- **An on/off switch** (with two or more accounts): **Turn off account** or **Turn on account**.
+- **A pencil**, **Edit account**, which opens the account's page.
+- **Sign out**.
+- **A drag handle**, **Drag to reorder** (with two or more accounts).
+
+Fastmail accounts also show **New token**, and other JMAP accounts **Sign in again**, right in the row.
+
+**Add account** adds another. See [Add your accounts](/add-accounts).
+
+### Reorder your accounts
+
+Drag an account by its handle, or focus the handle and press <Kbd>↑</Kbd> or <Kbd>↓</Kbd>. The order is used in the sidebar, in All inboxes and in the From list when you write. Your default account for new messages stays the same.
+
+### Choose a picture
+
+Click the account's picture (**Choose a picture**) and pick a file. To go back to the provider's photo, hover your picture and click **×** (**Remove picture**).
+
+| | |
+|---|---|
+| Formats | PNG, JPEG, GIF or WebP |
+| Size | At most 1 MB, and 32 to 2048 pixels on each side |
+| Where it's kept | Encrypted with the account, on this computer. It is never sent anywhere, and stays when you clear the account's mail. |
+
+Nimbra shows the first picture it has, in this order:
+
+1. The picture you chose.
+2. Your photo at the provider (Google or Microsoft).
+3. On a Mac with [Apple Contacts](/privacy-and-security) on, the photo on your own contact card.
+4. Your Gravatar, when Gravatar is on in **Settings › Appearance › Profile Pictures**.
+5. Your initial.
+
+A Gmail account signed in with Google may show **Show your Google photo** with **Allow**: Google opens in your browser once so you can share your basic profile, with the same account. A Microsoft account added before Nimbra asked for your profile shows **Show your Microsoft photo**: click **Sign in again** so Microsoft shares it.
+
+## An account's page
+
+Click the pencil to open an account's page. It has these groups:
+
+### Name and colors
+
+| Setting | What it does |
+|---|---|
+| **Name** | Shown in the sidebar instead of the address. It is never sent to anyone. Up to 100 characters. |
+| **Color** | Tints what is selected in the sidebar while this account is shown. |
+| **Avatar color** | The color behind your initials wherever there is no photo, on your mail too. |
+| **Mute new mail notifications** | No new mail alerts for this account, and it is left off the badge. The same switch is in [Notifications](/notifications). |
+| **Space** | The [Space](/spaces) this account belongs to. Shown when you have two or more Spaces. |
+
+### Sign-in
+
+One row shows the account's address and how it signs in, with a button to sign in again or change the details:
+
+| Account | Button | What happens |
+|---|---|---|
+| IMAP | **Change servers** | Opens the form with the servers showing. Change the servers or the password, and Nimbra checks them before keeping them. |
+| Fastmail | **New token** | Opens the form to paste a new API token, for when the old one stopped working. |
+| Other JMAP | **Sign in again** | Opens the form for a new password or API key. |
+| Microsoft | **Sign in again** | Microsoft opens in your browser; Nimbra continues in its main window. |
+| Gmail with Google sign-in | **Sign in again** | Google opens in your browser. Sign in with the same Google account. |
+
+### Protocol (IMAP accounts)
+
+Some servers offer both IMAP and the newer JMAP, which pushes new mail at once. On an IMAP account signed in with a password, **Check for JMAP** asks the server whether it offers JMAP (Nimbra asks only when you press it). It then says "This server also offers JMAP.", "This server doesn't offer JMAP." or "Couldn't reach the server to check for JMAP."
+
+**Switch to JMAP** moves the account over:
+
+- **What stays:** the account's place in the list, its signatures, whether it's the default, its mute, the picture you chose, address suggestions and blocked senders.
+- **What starts again:** mailbox behaviors and label colours. The IMAP sign-in and the mail kept on this computer are deleted, and the mail downloads again over JMAP.
+- Finish drafts, pending changes and sending first ("Finish drafts and pending changes first."), and clear any scheduled messages and snoozes ("Clear schedules and snoozes first.").
+- If the switch fails, IMAP is left as it was. A switch that was interrupted finishes the next time Nimbra opens.
+
+This isn't offered for Gmail or Microsoft accounts.
+
+### Shared mailboxes (Microsoft 365)
+
+On a Microsoft account, **Shared mailboxes** lists mailboxes you have Full Access to in Microsoft 365, such as support@. They show under **Shared** in the sidebar, with their folders.
+
+<Steps>
+<Step title="Type the address">
+    Type the shared mailbox's address and click **Add**. It reads **Checking…** while Nimbra checks with Microsoft.
+</Step>
+<Step title="Find it in the sidebar">
+    The mailbox appears under **Shared**. To remove it, click the trash icon beside it (**Remove shared mailbox**).
+</Step>
+</Steps>
+
+You can add up to 10 shared mailboxes per account. If Microsoft refuses, check with your admin that you have Full Access to the mailbox and that IMAP is on for it. A new permission can take up to an hour to work.
+
+Shared mail isn't part of All inboxes and doesn't notify. On JMAP and IMAP servers, mailboxes shared with you are found by themselves, with no setting.
+
+### Mailbox behaviors
+
+Choose which of the account's folders Nimbra uses for **Archive**, **Trash**, **Spam**, **Sent** and **Drafts**. Each starts at **Server default**. Picking a folder for Trash or Spam asks first, because emptying it deletes everything in that folder for good. If a folder you picked is deleted on the server, Nimbra goes back to the default.
+
+Gmail shows only **Archive**, since archiving there can also add a label; Gmail keeps its own Trash, Spam, Sent and Drafts.
+
+### S/MIME
+
+Import a certificate to sign and encrypt this account's mail. See [S/MIME](/smime).
+
+### Storage
+
+- **Keep mail on this computer for** sets how far back this account's mail is kept on your computer. It follows the choice in **Settings › Privacy & Security** unless you pick another here.
+- **On this computer** shows how many messages are kept, and since when.
+- **Clear this account's mail** frees the space. Its mail stays on the server and downloads again as needed, and the account stays signed in. Click twice: the button reads **Click again to clear** for a few seconds.
+
+Clearing leaves your other accounts, sender pictures, Apple Contacts and the picture you chose alone. See [Sync and offline](/sync-and-offline).
+
+## Turn an account off
+
+Turning an account off is for when you want a break from it without signing out: a work account on holiday, for example.
+
+While it is off, Nimbra stops checking it. It leaves the sidebar, All inboxes, search, the From list, notifications and the badge. Its sign-in, its mail on this computer and its settings all stay, and it keeps its place in the list.
+
+To turn it off, use its switch in **Settings › Accounts**. Nimbra says "Turned off" with the address, and how to turn it on again. Turning it back on reconnects the account and checks it.
+
+- At least one account always stays on.
+- You can't turn an account off while a message from it is being sent. Try again in a moment.
+- If the account is on screen, Nimbra switches to another first, one in the same Space when it can.
+- Whether an account is off is kept on this computer only. A [settings backup](/backup) doesn't carry it.
+
+## Sign out
+
+**Sign out** takes an account off this computer. Nimbra asks first: "Nimbra signs out of it and deletes its mail from this computer. Its mail on the server, and your other accounts, stay as they are."
+
+**What is deleted from this computer:**
+
+- the account's sign-in, password or API token, and its S/MIME certificate, from your keychain
+- all of its mail kept on this computer
+
+**What is not touched:** your mail on the server, and your other accounts.
+
+**Signing out of the account on screen** keeps its signatures, label colours, how long its mail is kept, and its S/MIME choices in your settings, so adding it back later brings them back. **Signing out of another account** from the list removes those too.
+
+If the last account that was on is signed out, Nimbra turns on the first account that is off and shows it. Signing out of your last account also deletes what Nimbra kept from Apple Contacts, and turns Apple Contacts off.
+
+You can't sign out while a message from the account is being sent. Try again in a moment.
+
+### Signing out doesn't end access at your provider
+
+<Callout type="warning">
+  Signing out only forgets the account on this computer. It does **not** revoke Nimbra's access at Google, Microsoft or your provider. Google ends every sign-in of an app at once when one of them is revoked, so revoking from Nimbra would also sign the same account out of Nimbra on your other devices.
+</Callout>
+
+To end Nimbra's access completely, do it at your provider:
+
+| Account | Where to end access |
+|---|---|
+| Gmail with Google sign-in | Your Google Account, **Security › Your connections to third-party apps & services** ([myaccount.google.com/connections](https://myaccount.google.com/connections)). Remove Nimbra. |
+| Gmail with an app password | Delete the app password at [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords). |
+| Microsoft | Your Microsoft account's app permissions, where you can remove Nimbra. For a work or school account, ask your admin. |
+| Fastmail | Delete the API token in Fastmail's settings, under API tokens. |
+| iCloud | Revoke the app-specific password at [account.apple.com](https://account.apple.com), under Sign-In and Security. |
+| Other providers | Delete the app password you made for Nimbra, or change your password. |
+
+## Signing in again
+
+When a provider stops accepting an account's sign-in (a changed password, an expired token, a revoked app password), Nimbra shows what happened with a **Sign in again** button:
+
+| Account | What Nimbra says |
+|---|---|
+| Microsoft | "Microsoft ended this account's sign-in. Nimbra opens Microsoft in your browser to sign in again." |
+| Gmail with Google sign-in | "Your Google sign-in expired. Connect again to continue." |
+| Gmail with an app password | "Google stopped taking this account's app password. Sign in again with a new one." |
+| IMAP | "The mail server stopped taking this account's password. Sign in again, or use an app password if the account has two-step sign-in." |
+| Fastmail and JMAP | That the password or token was refused, with **Sign in again**. |
+| Another account than the one on screen | "The sign-in for" that account "expired. Switch to it to connect again." |
+
+While your browser is open for Microsoft or Google, Nimbra shows "Waiting for Microsoft" or "Waiting for Google": finish signing in in your browser, then come back. Signing in again to Google must use the same Google account.
+
+After a refused sign-in, Nimbra checks that account less often (every 10 minutes, then up to every hour) until you sign in again.
+
+## Several accounts
+
+- **All inboxes** appears in the sidebar when the open Space has two or more accounts that are on. It merges every inbox, newest first, loading more as you scroll. Replies and actions go to each message's own account, and labels stay per account. Shared mailboxes aren't part of it.
+- **Account colors** in **Settings › Appearance** draws a thin bar in each account's color down the left of its emails in a list of several accounts. See [Appearance](/appearance).
+- **Send new messages from** in **Settings › Composing** picks the account used on All inboxes and for email links from other apps. It starts as the first account that is on. See [Addresses and aliases](/addresses).
+- **[Spaces](/spaces)** group accounts, such as Work and Personal. The sidebar, All inboxes, search and the From list then show only the open Space's accounts, while every account keeps getting mail.
+- **Switch accounts** from the sidebar's **Accounts** section, with <Kbd>Mod+1</Kbd> to <Kbd>Mod+9</Kbd>, or from the [command palette](/command-palette) (<Kbd>Mod+K</Kbd>), which lists each account.
+
+## Privacy of your sign-ins
+
+Passwords, app passwords, API tokens and sign-in tokens are kept only in your system's secret store: the Keychain on macOS, Windows Credential Manager, or the Secret Service on Linux (GNOME Keyring, KWallet or KeePassXC). They never go into a settings file, the log or a backup. If Nimbra can't read your keychain, it waits or asks you to allow access, and never deletes anything because of it. See [Privacy and security](/privacy-and-security).

@@ -1,0 +1,105 @@
+---
+title: "Getting around"
+description: "The tab bar, back gestures, toasts and Undo, and how Nimbra lays itself out on phones, tablets and foldables."
+date: "2026-12-21"
+category: "Get started"
+categoryOrder: 1
+order: 3
+navIcon: "compass"
+---
+
+# Getting around
+
+Nimbra keeps its screens few: the Inbox, Mailboxes, a conversation, Compose and Settings. This page shows how to move between them on a phone, and how the layout grows on a foldable or a tablet.
+
+## On a phone
+
+A floating tab bar sits at the bottom of the screen with two tabs and a round button beside it:
+
+| | What it does |
+|---|---|
+| **Inbox** | Your inbox: All inboxes, or one account. See [Inbox, swipes and selecting](/android/inbox). |
+| **Mailboxes** | Your accounts, every mailbox, labels and folders, and the Space switcher. See [Mailboxes, labels and folders](/android/mailboxes). |
+| **Compose** | Starts a new message. See [Writing and sending](/android/compose). |
+
+Snoozed and Reminders are mailboxes on the Mailboxes tab, not tabs of their own.
+
+- Each tab remembers where you were in it. Switching tabs and back returns you there.
+- Tapping the tab you're on goes back to its first page. Tapping it again on the first page scrolls to the top.
+- When you open a conversation or Search, the tab bar slides away. The conversation's action bar, or the selection bar when you're selecting, takes its place.
+
+### Account menu and Settings
+
+Your account picture sits at the top left of the Inbox and Mailboxes. Tap it for the account menu:
+
+- **All inboxes** (with two or more accounts in the Space), then each account by address. The checked one is what the Inbox shows.
+- **Add account**
+- **Settings**
+
+On Mailboxes, the menu has **Add account** and **Settings**, and the sun button beside the title changes the theme (**System**, **Light** or **Dark**).
+
+Settings opens as a sheet that fills the screen. Its pages open inside it, and back takes you one page back. See [Settings reference](/android/settings).
+
+### Back and predictive back
+
+Nimbra follows Android's back button and back gesture, including predictive back, which shows where you're going before you let go:
+
+- In a conversation or Search, back returns to the list.
+- In Settings, back goes one page back.
+- In Compose, the message shrinks and rounds as you swipe, and letting go closes it and saves it to Drafts.
+
+### Toasts and Undo
+
+After you mark something done, trash it, snooze it or report it as spam, a short message (a toast) floats above the tab bar with **Undo**. Tap **Undo** to take it back.
+
+| Toast | Shown for |
+|---|---|
+| Most actions | 4 seconds |
+| Snooze | 4 seconds, 12 seconds with TalkBack on |
+| Blocking a sender | 6 seconds |
+| Results of acting on many conversations | 8 seconds |
+
+With a hardware keyboard, <Kbd>Z</Kbd> does Undo while a toast offers it.
+
+### When you're offline
+
+Below **Inbox**, the date gives way to **OFFLINE** while Nimbra can't reach your mail. Everything on the phone stays readable, and what you do (Done, Trash, labels, sending) waits on the phone and goes out when you're back. With messages waiting to send, the line shows how many, such as **OFFLINE · 2 WAITING**. See [Writing and sending](/android/compose#offline).
+
+## On foldables and tablets
+
+Nimbra picks its layout from the width of its window, so it changes when you unfold a phone, turn a tablet, or use split screen.
+
+<Tabs>
+<TabContent title="Phone">
+
+  Narrow windows (a phone, a foldable's cover screen, half of a split screen) use the tab bar described above.
+
+</TabContent>
+<TabContent title="Foldable or mid-size">
+
+  A foldable opened flat, or a mid-width window on a tablet, shows the list and the conversation side by side.
+
+  - Opened like a book, the list sits on one side of the hinge with the tab bar and Compose under it, and the conversation on the other side.
+  - Half-folded on a table, or held upright, the list is a narrow column beside the conversation.
+  - **Hide list** over the conversation gives it the whole screen. **Show list** brings the list back.
+  - On Mailboxes, the conversation side shows the mailbox you picked.
+
+  Nimbra knows where the hinge is, so nothing important sits on the fold.
+
+</TabContent>
+<TabContent title="Tablet">
+
+  Wide windows show three parts:
+
+  - **A sidebar** with Search, your accounts and All inboxes, Split Inbox, mailboxes, labels and folders, the Space switcher, and Settings at the foot. **Hide sidebar** tucks it away, and **Show sidebar** brings it back. In landscape it sits beside the list; in portrait, or a narrow landscape window, it floats over the list.
+  - **The list**, with the mailbox's title and date or account, **More** and **Compose**. The conversation you're reading is highlighted.
+  - **The conversation**, with its own bar: **Done**, **Snooze**, **Reply**, **Reply all** (when it reaches someone Reply doesn't), **Forward**, **Star**, **More**, and **Previous thread** and **Next thread**.
+
+  **Hide sidebar and list** shows the conversation on its own, with **Back to Inbox** and a quick reply bar (**Reply to** and the sender's name). Compose and Settings open as pages in the middle of the screen, and Search covers the screen.
+
+</TabContent>
+</Tabs>
+
+On a foldable open in landscape, the sidebar floats over the list instead of sitting beside it.
+
+With a hardware keyboard on a tablet, you can move between conversations and act on them with keys. See [Keyboard, accessibility and languages](/android/accessibility).

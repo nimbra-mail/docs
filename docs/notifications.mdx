@@ -1,0 +1,193 @@
+---
+title: "Notifications"
+description: "Choose which new mail notifies you, set up and test notifications, and control the badge and the menu bar or tray icon."
+date: "2026-12-21"
+category: "Accounts and sync"
+categoryOrder: 2
+order: 3
+navIcon: "bell"
+---
+# Notifications
+
+Nimbra tells you about new mail with a notification, a count on its app icon, and a small icon in the menu bar or tray that keeps it checking while the window is closed. All of it is quiet by design: one notification per conversation, never for spam, and nothing for accounts or Spaces you mute. You'll find every option in **Settings › Notifications**.
+
+## Settings › Notifications
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Notify me about new mail** | On | The main switch. When it's off, the settings below it are dimmed. |
+| **Notify about** | **Inbox** | **Inbox**, or **All folders**: your own folders and labels too. Never Spam, Trash or Sent. |
+| **Play a sound** | On | Nimbra's chime. **Hear it** plays it. |
+| **Show sender pictures** | On | Shows the sender's picture on the notification. |
+| **Notification buttons** | **Archive** and **Mark as Read** | Which buttons a notification has: **Archive**, **Mark as Read** and **Delete**. They always show in that order. |
+| **Badge app icon** | On | Shows the unread count on Nimbra's icon. |
+| **Badge counts** | **Inbox** | **Inbox**, or **All folders** to count your own folders and labels too. |
+| **Spaces on the badge** | All on | With [Spaces](/spaces), one switch per Space: turn one off to leave its unread mail off the badge. |
+| **Mute new mail notifications** | None muted | One switch per account. A muted account sends no notifications and is left off the badge. |
+| **Mute Spaces** | None muted | With Spaces, one switch per Space. A muted Space sends no notifications and shows no badge, only a grey dot in the Space switcher. |
+
+<Callout type="note">
+  With **All folders**, an IMAP account checks each of its folders every time Nimbra checks for mail. On a large account that is more work for the server, so **Inbox** is the lighter choice.
+</Callout>
+
+You can also mute an account on its page in **Settings › Accounts**, and mute a Space or hide it from the badge from its right-click menu in the Space switcher (**Mute notifications**, **Hide from badge**).
+
+## Set up notifications
+
+<Tabs>
+<TabContent title="macOS">
+
+macOS asks once whether Nimbra may send notifications, when your first account opens. Under **Notify me about new mail**, a guide shows where things stand and walks you through the rest:
+
+<Steps>
+<Step title="Allow notifications">
+    If macOS hasn't asked yet, you'll see **Allow new mail alerts**. Click **Request permission** and choose **Allow** in the macOS request.
+</Step>
+<Step title="Fix anything that's off">
+    If notifications are off for Nimbra, or banners are off, the guide says so. Click **Open System Settings**, and in **System Settings › Notifications › Nimbra** turn on **Allow Notifications** and choose **Banners** or **Alerts**. Come back and click **Check again**.
+</Step>
+<Step title="Send a test">
+    Once it says **Notifications are allowed**, click **Send test**. Nimbra sends a test banner without using any of your mail.
+</Step>
+<Step title="Confirm">
+    Nimbra asks **Did you see the test banner?** Click **Yes, I saw it**, and the guide reads **Notifications are working**. If you click **No**, it suggests checking whether a Focus is silencing Nimbra in Control Center, and that banners are on.
+</Step>
+</Steps>
+
+Notifications need Nimbra.app: if you run Nimbra from elsewhere, the guide says "Open Nimbra.app to set up notifications."
+
+</TabContent>
+<TabContent title="Windows">
+
+Windows doesn't ask for permission: notifications work as soon as you add an account. If Windows has turned them off for Nimbra, Settings shows "Turned off for Nimbra in Settings › System › Notifications." under **Notify me about new mail**. Turn them on there.
+
+</TabContent>
+<TabContent title="Linux">
+
+Nimbra sends standard desktop notifications, so they follow your desktop's notification settings. There is nothing to allow first.
+
+</TabContent>
+</Tabs>
+
+## What notifies you
+
+You get one notification for each new unread conversation, with the sender as the title and the subject below. When a lot arrives at once, the first three come one by one, and the rest come together as one "Nimbra" notification, saying how many more new messages there are. That one has no buttons and opens your inbox.
+
+A new message in a conversation replaces that conversation's earlier notification, so it never piles up. Reading, archiving, deleting or reporting the conversation in Nimbra takes its notification away.
+
+**These never notify:**
+
+- mail from [blocked senders](/blocking-and-unsubscribe), which goes straight to Blocked, marked read
+- Spam, Trash, Sent, Drafts and Archive
+- shared mailboxes
+- muted accounts and muted Spaces
+- accounts that are turned off
+- mail that was already unread the first time Nimbra looked
+- with **Notify about › Inbox**, mail your server's filters move to another folder
+
+<Callout type="info">
+  When a snoozed conversation comes back, Nimbra notifies you with "Back from snooze", and a reminder with "No reply yet". These follow only **Notify me about new mail**: they still come for muted accounts and muted Spaces, because you asked for them. See [Snooze and reminders](/snooze-and-reminders).
+</Callout>
+
+### Acting from a notification
+
+Click a notification to open the conversation in Nimbra. Its buttons act without bringing Nimbra forward:
+
+| Button | What it does |
+|---|---|
+| **Archive** | Marks the conversation done, as <Kbd>E</Kbd> does. |
+| **Mark as Read** | Marks it read. |
+| **Delete** | Moves it to the trash. |
+
+If the account isn't connected yet, the button waits up to two minutes for it, then tells you it couldn't do it.
+
+### How notifications look on each system
+
+<Tabs>
+<TabContent title="macOS">
+
+- Banners show even while Nimbra is in front.
+- Notifications are grouped by account.
+- The sender's picture shows on the notification.
+- The sound is Nimbra's own chime, played by macOS.
+- Focus and Do Not Disturb work as they do for any app.
+
+</TabContent>
+<TabContent title="Windows">
+
+- Notifications show the sender's round picture, grouped by account.
+- Nimbra plays its chime itself, except in Do not disturb, during a presentation or a full-screen game. Nimbra's own notices inside the app wait in those cases too.
+- A notification's buttons are tied to your Windows account, so a web page can't act on your mail through them.
+
+</TabContent>
+<TabContent title="Linux">
+
+- Notifications go through your desktop's notification service, with an **Open** button as well as the ones you chose.
+- Nimbra plays its chime with PipeWire, PulseAudio or ALSA, whichever your system has.
+- Some desktops may still let the chime play in Do Not Disturb. If that bothers you, turn off **Play a sound**.
+
+</TabContent>
+</Tabs>
+
+## The badge
+
+The badge is the unread count on Nimbra's icon. It counts unread conversations in the inbox of every connected account, plus your own folders and labels when **Badge counts** is set to **All folders**.
+
+It leaves out muted accounts, muted Spaces, Spaces you turned off under **Spaces on the badge**, signed-out accounts and shared mailboxes.
+
+| System | Where the badge shows |
+|---|---|
+| macOS | On the Dock icon, up to 9999+. |
+| Windows | A red count over the taskbar button, up to 99+. Screen readers announce it as unread. |
+| Linux | On docks that show counts: GNOME's Ubuntu Dock and Dash to Dock, KDE and Plank. Desktops without a dock count show nothing. |
+
+On a Mac, if badges are turned off for Nimbra in System Settings, Settings says so under **Badge app icon**.
+
+## Tray and menu bar icon
+
+Nimbra keeps an icon in the menu bar (macOS) or the tray (Windows and Linux), so it can keep checking for mail and notifying you with its window closed. It is on by default, in **Settings › General**:
+
+- macOS: **Show Nimbra in the menu bar**. "Open Nimbra, check for mail or quit from its icon in the menu bar."
+- Windows and Linux: **Keep Nimbra in the tray**. "Closing the window leaves Nimbra running in the tray, checking for mail and notifying you. Quit from the tray icon's menu."
+
+Click the icon to open Nimbra, or open its menu for **Open Nimbra**, **Check for Mail** and **Quit Nimbra**. **Check for Mail** there also reconnects Nimbra's live connections to your servers.
+
+### Closing the window and quitting
+
+| System | Closing the window | Quitting |
+|---|---|---|
+| macOS | The close button and <Kbd>Cmd+W</Kbd> hide the window. Nimbra keeps running; click its Dock icon to bring it back. | <Kbd>Cmd+Q</Kbd> |
+| Windows | With the tray icon on, the window hides to the tray. Otherwise Nimbra quits. | <Kbd>Ctrl+Q</Kbd>, or **Quit Nimbra** from the tray |
+| Linux | With the tray icon on, the window closes and Nimbra keeps running in the tray. Otherwise Nimbra quits. | <Kbd>Ctrl+Q</Kbd>, or **Quit Nimbra** from the tray |
+
+<Callout type="note">
+  On Linux, the tray icon works on KDE, waybar and other desktops with AppIndicator support. Plain GNOME has no tray: install the AppIndicator extension to get one. Without it, Settings says "Your desktop has no tray to keep Nimbra in, so closing the window quits Nimbra." See [Linux notes](/linux).
+</Callout>
+
+To have Nimbra start with your computer, straight into the tray, turn on **Open Nimbra at login** in **Settings › General**. See [Desktop integration](/desktop-integration).
+
+## Troubleshooting
+
+<Accordion title="I don't get any notifications">
+
+Check that **Notify me about new mail** is on, and that the account and its Space aren't muted. On a Mac, use the guide under the switch to check System Settings and send a test. On Windows, check **Settings › System › Notifications**. Remember that by default only the inbox notifies, and only for the account's new mail since Nimbra last looked.
+
+</Accordion>
+
+<Accordion title="I get notifications only while Nimbra is open">
+
+Nimbra has to be running to check for mail. Leave **Show Nimbra in the menu bar** or **Keep Nimbra in the tray** on, so closing the window doesn't quit it, and consider **Open Nimbra at login**.
+
+</Accordion>
+
+<Accordion title="The badge count looks wrong">
+
+The badge counts unread conversations, not messages, in your inboxes only unless **Badge counts** is **All folders**. Muted accounts and Spaces, and Spaces turned off under **Spaces on the badge**, aren't counted.
+
+</Accordion>
+
+<Accordion title="Mail sorted by my server's filters doesn't notify">
+
+With **Notify about › Inbox**, only mail that lands in the inbox notifies. Choose **All folders** to be told about mail in your own folders and labels too.
+
+</Accordion>

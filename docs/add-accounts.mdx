@@ -1,0 +1,290 @@
+---
+title: "Add your accounts"
+description: "Add Gmail, Microsoft, iCloud, Fastmail, Proton Mail and any IMAP or JMAP account to Nimbra."
+date: "2026-12-21"
+category: "Get started"
+categoryOrder: 1
+order: 3
+navIcon: "user-plus"
+---
+# Add your accounts
+
+Nimbra signs in with your provider and keeps your mail on your computer, encrypted. You can add as many accounts as you like: Gmail, Microsoft accounts, and any address with IMAP or JMAP. For most addresses you type the address and a password, and Nimbra finds the servers by itself.
+
+## Where to add an account
+
+- **The welcome screen.** With no account yet, Nimbra opens on the cards described below.
+- **Settings › Accounts › Add account.** The cards and the form open inside Settings, with an **Accounts** link to go back.
+- **The sidebar.** Before you have an account, the sidebar's bottom row reads **Add account** and opens Settings › Accounts.
+- **An empty Space.** A [Space](/spaces) with no account in it shows the same cards, and an account added there joins that Space.
+
+A new account always joins the Space that is open when you add it.
+
+## The three cards
+
+| Card | For | What happens |
+|---|---|---|
+| **Google** | Gmail and Google Workspace | Opens the Gmail form, which takes an app password from your Google Account. |
+| **Microsoft** | Outlook.com, Hotmail, Live, MSN and Microsoft 365 | Opens Microsoft's sign-in page in your browser. |
+| **Another address** | iCloud, Fastmail, Yahoo, AOL, Zoho, GMX, mail.com, Yandex, your own domain, and any IMAP or JMAP server | Opens a form for the address and password. Nimbra finds the servers. |
+
+Use <Kbd>↑</Kbd> and <Kbd>↓</Kbd> to move between the cards, <Kbd>Tab</Kbd> and <Kbd>Shift+Tab</Kbd> to move through a form, <Kbd>Space</Kbd> or <Kbd>Return</Kbd> to press the focused button, and <Kbd>←</Kbd> or <Kbd>→</Kbd> to switch a Security choice.
+
+## Gmail and Google Workspace
+
+<Callout type="info">
+  Google is still reviewing Nimbra. Until that review is done, Google lets only a small, fixed number of people sign in to an unreviewed app with Google's own sign-in page, so new Gmail accounts are added with an **app password** instead. It takes a minute. Nimbra connects to Gmail over IMAP and SMTP, and the account shows as **Gmail · IMAP** in Settings.
+</Callout>
+
+An app password is a 16-letter password that Google makes for one app. It needs **2-Step Verification** turned on for your Google Account.
+
+<Steps>
+<Step title="Turn on 2-Step Verification">
+    If it isn't on yet, turn it on in your Google Account under **Security**.
+</Step>
+<Step title="Make an app password">
+    In Nimbra, click **Google**, then **Make an app password**. This opens [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords). Give it a name such as "Nimbra" and create it. Google shows the 16 letters once.
+</Step>
+<Step title="Paste it into Nimbra">
+    Type your Gmail address in **Email** and paste the 16 letters into **App password**. Spaces between the letters don't matter. Click **Add**.
+</Step>
+</Steps>
+
+The **Step by step** button opens a short guide on nimbra.me. There are no server fields to fill in: Nimbra knows Gmail's servers.
+
+If you type your normal Google password by mistake, Nimbra says "Use an app password from your Google Account, not your Google password." and offers **Make an app password** again.
+
+**Who can't make an app password.** Google doesn't offer app passwords for accounts with Advanced Protection, accounts that sign in only with a security key, and work or school accounts whose admin has turned app passwords off. Those accounts can't be added until Google's review of Nimbra is done.
+
+**Signed in with Google before?** If you added this Gmail account to Nimbra with Google's sign-in page in the past, you can use it again: under the Gmail form, click **Use Google sign-in**. It opens Google in your browser. If Google's page gets stuck, **Use an app password** takes you back to the form.
+
+### What differs between the two ways
+
+| | App password (Gmail · IMAP) | Google sign-in (Gmail) |
+|---|---|---|
+| Who can use it | Everyone with 2-Step Verification | Accounts that used Google sign-in in Nimbra before |
+| Split Inbox (Primary, Updates, Promotions, Social) and Important | No | Yes |
+| Labels, search with Gmail's syntax | Yes | Yes |
+| New mail | Arrives at once (IMAP IDLE) | Checked at your interval |
+| Sign-in kept in your keychain | The app password | A Google sign-in token |
+
+Google sign-in asks for permission to read, organise and send your mail, and for your basic profile (for your photo). Deleting mail forever needs Google's full mail access, which Nimbra asks for only the first time you delete something permanently.
+
+## Microsoft (Outlook.com, Hotmail and Microsoft 365)
+
+<Steps>
+<Step title="Click Microsoft">
+    Microsoft's sign-in page opens in your browser. The card shows "Finish signing in with Microsoft in your browser…" while it waits, with **Cancel**.
+</Step>
+<Step title="Sign in and allow Nimbra">
+    Pick your account, sign in, and allow Nimbra to read and send your mail. Microsoft always shows its account picker, so you can choose which account to add.
+</Step>
+<Step title="Come back to Nimbra">
+    Nimbra checks it can reach your mailbox and starts loading your mail. The browser waits up to five minutes; picking another card cancels it.
+</Step>
+</Steps>
+
+Nimbra reads and sends Microsoft mail over IMAP and SMTP, signed in with your Microsoft account. It also asks for your basic profile, to show your photo.
+
+<Callout type="note">
+  Some organisations turn off sending over SMTP. Nimbra then says "Sign in to Microsoft again to send this account's mail: its organization has turned off sending over SMTP." Sign in again when it asks, and Nimbra sends that account's mail through Microsoft's own service from then on.
+</Callout>
+
+If your organisation gives you Full Access to other mailboxes (such as support@), you can add them to your account afterwards: see [Shared mailboxes](/manage-accounts).
+
+## Another address (IMAP and JMAP)
+
+For everything that isn't Gmail or Microsoft, click **Another address**, type your **Email** and **Password**, and click **Add**. The button reads **Checking…** while Nimbra finds the servers and tries the password.
+
+Nimbra checks both the incoming (IMAP) and outgoing (SMTP) server at once, and keeps the account only when both accept the sign-in. The **Help** button opens a guide to app passwords for your provider.
+
+<Callout type="note">
+  If your account has two-step sign-in, most providers want an **app password** here, not your normal password. Nimbra keeps the password in your Mac's keychain, Windows Credential Manager or your login keyring, never in a file.
+</Callout>
+
+### How Nimbra finds your servers
+
+You don't need to know your server names. Nimbra tries these, in order, until one gives an answer:
+
+1. **Built-in settings** for well-known providers: iCloud, Fastmail, Yahoo, AOL, Zoho (in each region), GMX, mail.com and Yandex. Gmail and Microsoft addresses are sent to their own cards.
+2. **Your provider's published settings** (autoconfig), fetched over HTTPS from your domain.
+3. **Your domain's mail records** (MX), which reveal domains hosted by Google, Microsoft, iCloud or Zoho.
+4. **Thunderbird's database** of mail providers.
+5. **Trying common names**, such as `mail.yourdomain`, `imap.yourdomain` and `smtp.yourdomain`, on the usual secure ports.
+
+If a provider can only be used with its own sign-in page (which Nimbra doesn't have for it), Nimbra says so rather than asking for a password that wouldn't work.
+
+### Typing the servers yourself
+
+When Nimbra can't find the servers, or the ones it found refuse, it shows "Nimbra could not find this account's servers. Check them above." with the server fields open:
+
+| Field | What to type | Default |
+|---|---|---|
+| **User name** | Your sign-in name for the server, usually your address | Your address |
+| **Incoming (IMAP)** | The IMAP server's name, such as `imap.example.com` | `imap.` and your domain |
+| Port | The IMAP port | 993 |
+| Security | **SSL/TLS** or **STARTTLS** | SSL/TLS |
+| **Outgoing (SMTP)** | The SMTP server's name, such as `smtp.example.com` | `smtp.` and your domain |
+| Port | The SMTP port | 465 |
+| Security | **SSL/TLS** or **STARTTLS** | SSL/TLS |
+
+Switching Security moves the port to match (993 and 143 for IMAP, 465 and 587 for SMTP), unless you typed a port of your own.
+
+<Callout type="warning">
+  Nimbra always encrypts the connection and always checks the server's certificate. There is no option for an unencrypted connection.
+</Callout>
+
+**A different login for sending.** If your outgoing server uses another user name or password, check **Use a different login for the outgoing server (SMTP)** and fill in both. Nimbra keeps that password separately in your keychain.
+
+### Certificate prompts
+
+Sometimes a server's certificate doesn't match the name Nimbra connected to. Nimbra explains what it found and offers one button to fix it:
+
+- **The certificate is for another name.** Common with shared hosting. Nimbra shows the name on the certificate and offers **Use** with that name, which puts it in the server field. The certificate is still checked as usual.
+- **A server on this computer has a certificate of its own.** This is how programs such as Proton Mail Bridge work. Nimbra shows the certificate's SHA-256 fingerprint and offers **Trust this certificate**, which trusts that one certificate for that one server only. Trust it only if you set up such a program yourself. Nimbra offers this only for servers on your own computer.
+
+### JMAP (Fastmail, Stalwart and other servers)
+
+JMAP is a newer, faster way to reach a mail server, with new mail pushed to you at once. When you type an address under **Another address**, Nimbra also looks for a JMAP server for it. If it finds one, the form changes to match.
+
+**Fastmail** signs in with an **API token**, so your Fastmail password stays with Fastmail:
+
+<Steps>
+<Step title="Make a token">
+    Click **Make an API token**. This opens Fastmail's token settings. Make a token with access to **Mail**, and to **Email submission** so Nimbra can send.
+</Step>
+<Step title="Paste it">
+    Paste it into **API token** and click **Add**. Nimbra checks that the token can read and send as your address.
+</Step>
+</Steps>
+
+You can revoke the token at Fastmail at any time. If you'd rather use IMAP, click **Use a password instead** under the form and type a Fastmail app password.
+
+**Other JMAP servers** (such as Stalwart) show "This server has JMAP". Sign in with your password, or an app password or API key where your provider makes them. **Use IMAP instead** switches to the IMAP form. Going the other way, **Use JMAP instead** or **Use an API token instead** appears when the server also offers it.
+
+If you have an IMAP account on a server that also offers JMAP, you can switch it later: see [Manage accounts](/manage-accounts).
+
+## Provider notes
+
+<Accordion title="iCloud Mail">
+
+iCloud takes only an **app-specific password**, not your Apple Account password.
+
+1. Go to [account.apple.com](https://account.apple.com) and sign in.
+2. Under **Sign-In and Security**, open **App-Specific Passwords** and make one for Nimbra.
+3. Paste it into **Password** in Nimbra.
+
+If you type your Apple Account password, Nimbra explains this and offers **Make an app-specific password**.
+
+**iCloud with your own domain.** iCloud signs in an address on a custom domain with your iCloud address. Nimbra notices and opens the server fields with **User name** empty: type your address that ends in @icloud.com, @me.com or @mac.com there, and use an app-specific password.
+
+</Accordion>
+
+<Accordion title="Yahoo and AOL">
+
+Yahoo and AOL take only an **app password** here, not your normal password. Make one in Yahoo's or AOL's **Account security** settings and paste it in. If a password is refused, Nimbra says so and offers **Step by step**.
+
+</Accordion>
+
+<Accordion title="Proton Mail (with Proton Mail Bridge)">
+
+Proton Mail encrypts your mail end to end, so other apps reach it through **Proton Mail Bridge**, Proton's program that runs a small mail server on your own computer.
+
+<Steps>
+<Step title="Set up Bridge">
+    Install Proton Mail Bridge, sign in to your Proton account in it, and open the account's mailbox details to see its IMAP and SMTP settings and the Bridge password.
+</Step>
+<Step title="Start the form">
+    In Nimbra, click **Another address**. Type your Proton address and the **Bridge password** (not your Proton password), and click **Add**.
+</Step>
+<Step title="Type Bridge's servers">
+    When the server fields open, type what Bridge shows. By default: **Incoming (IMAP)** `127.0.0.1`, port 1143, **STARTTLS**; **Outgoing (SMTP)** `127.0.0.1`, port 1025, **STARTTLS**. Click **Add**.
+</Step>
+<Step title="Trust Bridge's certificate">
+    Nimbra says the server on this computer has a certificate of its own. Click **Trust this certificate**. If it asks again for the other server, trust that one too.
+</Step>
+</Steps>
+
+Keep Bridge running while you use Nimbra. Proton's folders show under **Folders** and its labels under **Labels**, without Bridge's `Folders/` and `Labels/` in their names.
+
+</Accordion>
+
+<Accordion title="Zoho, GMX, mail.com and Yandex">
+
+Nimbra knows their servers, including Zoho's regions, so typing your address and password is enough. If your account has two-step sign-in, use an app password from the provider's security settings.
+
+</Accordion>
+
+<Accordion title="Your own domain">
+
+Type your address and password under **Another address**. If your domain's mail is hosted by Google, Microsoft, iCloud or Zoho, Nimbra recognises it from your domain's records and connects there. Otherwise it looks for your host's published settings, then tries the usual server names. If nothing is found, ask your host for the IMAP and SMTP server names and ports, and type them in.
+
+</Accordion>
+
+## Provider comparison
+
+| Provider | Add with | Signs in with | New mail |
+|---|---|---|---|
+| Gmail, Google Workspace | **Google** | App password (2-Step Verification needed) | At once |
+| Gmail, signed in with Google before | **Google**, then **Use Google sign-in** | Google's sign-in page | At your check interval |
+| Outlook.com, Hotmail, Microsoft 365 | **Microsoft** | Microsoft's sign-in page | At once |
+| Fastmail | **Another address** | API token, or app password over IMAP | At once |
+| Other JMAP servers | **Another address** | Password, app password or API key | At once |
+| iCloud | **Another address** | App-specific password | At once |
+| Yahoo, AOL | **Another address** | App password | At once |
+| Zoho, GMX, mail.com, Yandex, own domain | **Another address** | Password or app password | At once |
+| Proton Mail | **Another address** | Proton Mail Bridge's password | At once |
+
+"At once" means the server tells Nimbra about new mail as it arrives, for the account on screen; your other accounts are checked at your check interval. See [Sync and offline](/sync-and-offline).
+
+## What isn't supported
+
+- **POP3.** Nimbra needs IMAP or JMAP.
+- **Exchange through EWS or ActiveSync.** Microsoft 365 and Outlook.com work through the **Microsoft** card. An Exchange server of your own works if it offers IMAP.
+- **Unencrypted connections.** Every server must offer SSL/TLS or STARTTLS.
+- **Providers that allow only their own sign-in page**, other than Google and Microsoft.
+
+## After you add an account
+
+- Its password, token or sign-in goes to your keychain (the Keychain on macOS, Windows Credential Manager, or your login keyring on Linux). It is never written to a file.
+- It gets a first signature, "Sent with Nimbra", which you can change or remove in [Signatures](/signatures).
+- Its mail starts loading at once: see [Sync and offline](/sync-and-offline).
+- Adding an address that is already in Nimbra but turned off, with the same kind of sign-in, turns it back on instead of adding it twice.
+
+## If something goes wrong
+
+<Accordion title="“The incoming (IMAP) server did not take that password.”">
+
+The server refused the password. Check that IMAP is turned on for the account (some providers turn it off by default), and if the account has two-step sign-in, use an app password. Nimbra adds the server's own words when it gave any. The same message for the outgoing (SMTP) server means the sending side refused: check **Use a different login for the outgoing server (SMTP)** if your provider uses another login for sending.
+
+</Accordion>
+
+<Accordion title="“The incoming (IMAP) server could not be reached. Check its name and port.”">
+
+The server name or port is wrong, or the server is down. Check the name and port your provider gives, and the Security choice.
+
+</Accordion>
+
+<Accordion title="“Nimbra could not find a JMAP server for this address.”">
+
+The address's domain doesn't publish a JMAP server. Check the address, or add it with a password over IMAP.
+
+</Accordion>
+
+<Accordion title="“That account is already in Nimbra.”">
+
+The address is already added. To sign in to it again, use **Sign in again** or **Change servers** on its page in [Manage accounts](/manage-accounts).
+
+</Accordion>
+
+<Accordion title="“Type your whole email address.”">
+
+Type the full address, with the part after the @.
+
+</Accordion>
+
+<Accordion title="Nimbra is waiting for the keychain">
+
+Nimbra shows "Waiting for the Keychain" (or Credential Manager, or keyring) while your system asks you for a password or for permission, perhaps behind another window. Answer it and Nimbra carries on. On Linux, if no keyring starts at all, install or start one that offers the Secret Service, such as GNOME Keyring, KWallet or KeePassXC. See [Troubleshooting](/troubleshooting).
+
+</Accordion>

@@ -1,0 +1,167 @@
+---
+title: "Done, Trash, Spam and Undo"
+description: "Clear your inbox with Done, delete and empty Trash, report spam, and take any of it back with Undo."
+date: "2026-12-21"
+category: "Organise"
+categoryOrder: 4
+order: 3
+navIcon: "check-circle"
+---
+# Done, Trash, Spam and Undo
+
+Most mail needs one of three things once you've read it: keep it but get it out of the way (**Done**), throw it away (**Trash**), or mark it as junk (**Spam**). Each is one key, and **Undo** takes back any of them. Clear everything in the inbox and you reach [Inbox Zero](/inbox-zero).
+
+## At a glance
+
+| Action | Key | In that mailbox, the same key |
+| --- | --- | --- |
+| **Mark done** | <Kbd>E</Kbd> | In Done, Trash, Spam, Snoozed and Reminders: **Move to inbox** |
+| **Move to trash** | <Kbd>Backspace</Kbd>, <Kbd>Delete</Kbd> or <Kbd>Mod+Backspace</Kbd> | In Trash, swipe or right-click for **Delete permanently** |
+| **Report spam** | <Kbd>!</Kbd> (<Kbd>Shift+1</Kbd>) | In Spam: moves back to the inbox |
+| **Undo** | <Kbd>Z</Kbd> or <Kbd>Mod+Z</Kbd> | |
+
+These keys can be changed in **Settings › Shortcuts**. See [Change shortcuts and presets](/custom-shortcuts).
+
+## Done
+
+Done is Nimbra's word for archiving. The conversation leaves the inbox and stays in your account, in **Done** (and in All Mail), where search still finds it.
+
+Mark a conversation done in any of these ways:
+
+- Press <Kbd>E</Kbd>.
+- Click **Done** in the reading pane's toolbar.
+- Click the **Mark done** button that appears when you point at a row in the list.
+- Swipe right on a row (the default swipe). See [Swipe actions](/swipe-actions).
+- Drag it onto **Done** in the sidebar.
+- Choose **Mark done** in the row's right-click menu, the [command palette](/command-palette), or on a Mac **Message › Mark Done**.
+- Click **Archive** on a new mail notification, when that button is on in Settings › Notifications. See [Notifications](/notifications).
+
+After it goes, a pill says "Marked done" (or "3 marked done") with **Undo**.
+
+### Bring it back
+
+In **Done**, the same key and button become **Move to inbox**. They do the same in Trash, Spam, Snoozed and Reminders. You can also drag a conversation onto an inbox in the sidebar.
+
+### What Done does on each account
+
+| Account | Done |
+| --- | --- |
+| Gmail | Removes the Inbox label, as Gmail's Archive does. Gmail can also add a label of your choice when you mark mail done: set it on the account's page in Settings › Accounts. |
+| IMAP and Microsoft | Moves the conversation to the account's Archive folder, made if the account has none. You can pick another folder on the account's page in Settings › Accounts. |
+| JMAP | Takes the conversation out of the inbox. If it has no other label left, it goes to the account's Archive. |
+
+See [Manage accounts](/manage-accounts) for the mailbox choices on an account's page.
+
+### Done after replying
+
+Turn on **Settings › Composing › Mark done after replying or forwarding** and a conversation leaves the inbox once your reply or forward has been sent, as if you had pressed <Kbd>E</Kbd>. It is off by default. See [Sending](/sending).
+
+## Trash
+
+**Move to trash** takes a conversation out of wherever it is and into Trash. Use <Kbd>Backspace</Kbd>, <Kbd>Delete</Kbd> or <Kbd>Mod+Backspace</Kbd>, the trash button in the toolbar (**Move to trash**), the row's hover button or right-click menu, a full swipe left (the default), or drag it onto **Trash**. In Drafts, the same button is **Discard draft**.
+
+Mail in Trash doesn't stay forever. A conversation in Trash shows a banner that says so:
+
+- On Gmail: "In Trash. Gmail deletes it for good after 30 days."
+- On other accounts: "In Trash. Your mail server may delete it after a while."
+
+Click **Restore** on the banner to put it back where it was.
+
+### Delete one message
+
+To delete a single message from a conversation, open its **⋯** menu (**More actions for this message**) and choose **Delete this message**. Nimbra says "Message moved to Trash". If you show a deleted message in its conversation (see below), its ⋯ menu offers **Restore this message**.
+
+On IMAP accounts, deleting a whole conversation also deletes your own replies in it.
+
+### Delete permanently
+
+In Trash, you can delete conversations for good:
+
+- Right-click and choose **Delete permanently**.
+- Press the delete key or click the toolbar's Delete button.
+- Swipe left: in Trash the button is **Delete** (**Delete forever**).
+
+Nimbra asks first: "Delete forever? They are deleted from the server for good. This can't be undone." Click **Delete forever** to go ahead.
+
+<Callout type="info">
+
+On a Gmail account, the first permanent delete asks for one more permission: "Deleting permanently needs Google's full mail access, which Nimbra does not ask for until it is needed." Click **Continue in browser** to allow it in Google. Nothing is deleted until you do.
+
+</Callout>
+
+Under All inboxes, if another Gmail account still needs this permission, Nimbra asks you to open that account and delete there once. After that, permanent deletes work from All inboxes too.
+
+### Empty Trash or Spam
+
+Right-click **Trash** or **Spam** in the sidebar and choose **Empty trash…** or **Empty spam…**. Nimbra asks first ("Everything in Trash is deleted from the server for good. This can't be undone."), then shows "Emptying Trash…" and finally how many messages it deleted. Under All inboxes, it empties Trash or Spam in every account of the open Space at once, and says how many accounts.
+
+<Callout type="danger">
+
+Emptying Trash or Spam, and Delete permanently, can't be undone. The messages are deleted from your mail server.
+
+</Callout>
+
+## Spam
+
+Press <Kbd>!</Kbd>, or choose **Report spam** in the right-click menu, the ⋯ menu or the toolbar when several are picked. The conversation moves to Spam (called Junk by Outlook and most mail servers) and the next conversation opens. A pill says "Reported as spam" with **Undo**.
+
+A conversation in Spam shows a banner: "This message is in Spam. Be careful with its links and attachments." Click **Not spam**, or press <Kbd>!</Kbd> again, to move it back to the inbox.
+
+## Deleted and spam messages inside a conversation
+
+Like Gmail, a conversation shows only the messages in the mailbox you're looking at.
+
+- In the inbox, messages you deleted or that went to Spam are left out, with a line such as "1 deleted message", "2 messages in Spam" or "3 messages in Trash or Spam". Click **Show** to see them, marked **Deleted** or **In Spam**, and **Hide** to fold them away.
+- In Trash or Spam, the other messages of the conversation are left out the same way ("2 messages not in Trash").
+- **Restore** and **Not spam** bring back only the messages that were in Trash or Spam.
+
+## Undo
+
+Almost everything you do to a conversation can be taken back. After each action, a pill at the bottom says what happened, with **Undo**.
+
+Undo with any of these:
+
+- <Kbd>Z</Kbd> or <Kbd>Mod+Z</Kbd>
+- **Undo** in the pill
+- **Message › Undo** on a Mac, or **Undo** in the [command palette](/command-palette)
+
+Undo takes back:
+
+- Done and Move to inbox
+- Move to trash, Restore and Discard draft
+- Report spam and Not spam
+- Moves to a folder or label, and nesting a label by dragging it
+- Snooze and reminders
+- Cancelling a scheduled message
+- Blocking a sender
+- A sent message, for a few seconds (see [Sending](/sending))
+
+When you act on several conversations at once, one Undo brings the whole batch back. Marking read or unread has no Undo: press <Kbd>U</Kbd> again instead.
+
+## Several at once
+
+Pick several conversations (<Kbd>Mod</Kbd>-click, <Kbd>Shift</Kbd>-click, <Kbd>X</Kbd>, or <Kbd>Mod+A</Kbd> for all) and the list header becomes a toolbar with **Mark done** (or **Move to inbox**), **Read or unread**, **Star**, **Label**, **Move to**, **Snooze**, **Spam** and **Trash**. The keys above work on everything picked. See [The message list](/message-list).
+
+Big batches run in the background. While they do, a pill in the list header shows the progress ("Mark as read · 120 of 580"). Click it to open **Actions**, where you can follow each one, **Cancel** it, **Cancel all**, **Retry** what failed, or **Put back** single conversations.
+
+## Offline
+
+Done, Trash, Spam, star, read and moves all work offline too. The changes are kept, encrypted, on this computer and sent once the server can be reached. The list header shows "Offline · 3 actions waiting"; click it to see them in **Actions**. Each account has its own queue, so a slow server only delays its own changes. See [Sync and offline](/sync-and-offline).
+
+<Accordion title="Where does mail I mark done go on Gmail?">
+
+It loses the Inbox label and stays in All Mail, exactly as Gmail's Archive. In Nimbra it's listed under **Done**, and search finds it.
+
+</Accordion>
+
+<Accordion title="Can I get back something I deleted forever?">
+
+No. Delete permanently, Empty trash and Empty spam delete the mail from your server, and Nimbra asks before doing it for that reason. Moving to Trash, on the other hand, can be undone or restored from Trash until the server clears it.
+
+</Accordion>
+
+<Accordion title="Why did Gmail ask for more access when I deleted permanently?">
+
+Nimbra asks Google only for what it needs to read, organise and send. Deleting for good needs Google's full mail access, so Nimbra asks for it the first time you do it, in your browser, and never before.
+
+</Accordion>

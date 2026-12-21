@@ -1,0 +1,46 @@
+{
+  "default": {
+    "primaryLight": "#b3a9fb",
+    "primary": "#6e5cf6",
+    "primaryDark": "#5443d6",
+    "secondaryLight": "#f3a9c8",
+    "secondary": "#e4528f",
+    "secondaryDark": "#b8366c",
+    "tertiaryLight": "#f5c493",
+    "tertiary": "#e58a2e",
+    "tertiaryDark": "#b86818",
+    "grayLight": "#f4f2ee",
+    "gray": "#8c8a95",
+    "grayDark": "#55535e",
+    "success": "#1faf7c",
+    "error": "#e4528f",
+    "warning": "#e58a2e",
+    "info": "#2b93e0",
+    "dark": "#17161c",
+    "light": "#ffffff"
+  },
+  "dark": {
+    "primaryLight": "#c5bdff",
+    "primary": "#8b7cff",
+    "primaryDark": "#6e5cf6",
+    "secondaryLight": "#ffb3d4",
+    "secondary": "#ff7ab6",
+    "secondaryDark": "#e4528f",
+    "tertiaryLight": "#ffd3a6",
+    "tertiary": "#ffb86b",
+    "tertiaryDark": "#e58a2e",
+    "grayLight": "#17171f",
+    "gray": "#77757f",
+    "grayDark": "#b4b2bc",
+    "success": "#5ee6b0",
+    "error": "#ff7ab6",
+    "warning": "#ffb86b",
+    "info": "#6cc4ff",
+    "dark": "#f5f3ef",
+    "light": "#0e0e14"
+  },
+  "logo": {
+    "light": "/logo-light.svg",
+    "dark": "/logo-dark.svg"
+  }
+}

@@ -1,0 +1,139 @@
+---
+title: "Backup and moving computers"
+description: "Save your Nimbra settings to a file, bring them back, and move to a new computer."
+date: "2026-12-21"
+category: "Privacy and security"
+categoryOrder: 8
+order: 3
+navIcon: "archive"
+---
+
+# Backup and moving computers
+
+Your mail lives on your mail provider's servers, so it never needs a backup from Nimbra: on a new computer it downloads again. What you set up in Nimbra is a different matter. A settings backup saves it in one file, so you can bring it back after a reinstall or take it to a new computer.
+
+## What a backup holds
+
+**Settings › General › Backup › Back up settings** makes one file with:
+
+- your preferences from every Settings page,
+- your accounts: how each connects (Gmail, its servers, or its JMAP server), its name, the addresses you typed for it, its signatures (with their pictures), and its label colours and label order,
+- your Spaces,
+- your keyboard shortcuts and swipe actions,
+- the tray or menu bar choice, where attachments are saved, the sidebar, the list's look, scroll bars and the app icon,
+- your writing help choices.
+
+## What it never holds
+
+| Left out | Why, and what to do on the new computer |
+|---|---|
+| Passwords, app passwords, API tokens and sign-ins | They stay in your secret store. Sign in to each account again. |
+| Your mail | It stays on the server and downloads again. |
+| S/MIME certificates | Import your `.p12` or `.pfx` file again. See [S/MIME](/smime). |
+| Writing help API keys | Type them again in **Settings › AI**. See [Writing help](/writing-help). |
+| What assistants may do | Turn on and set levels again in **Settings › Assistants MCP**. See [Assistants (MCP)](/assistants). |
+| Apple Contacts | Turn it on again in **Settings › Privacy & Security**. |
+| Certificates you trusted (such as Proton Mail Bridge's) | Trust it again when you sign in. |
+| Whether an account is turned off | Turn it off again in **Settings › Accounts**. |
+| Window sizes and recent searches | These belong to one computer. |
+
+<Callout type="warning">
+The backup file is not encrypted. It has no passwords or mail, but it does name your accounts, your servers and your signatures. Keep it somewhere safe and delete copies you no longer need.
+</Callout>
+
+## Make a backup
+
+<Steps>
+<Step title="Open Backup">
+
+Open **Settings › General** and scroll to **Backup**.
+
+</Step>
+<Step title="Export">
+
+Click **Export…**. The save dialog starts in your Downloads folder with the name `Nimbra Settings.json`.
+
+</Step>
+<Step title="Keep it safe">
+
+Nimbra says "Saved as" the file's name. Keep it somewhere safe.
+
+</Step>
+</Steps>
+
+## Bring settings back
+
+<Steps>
+<Step title="Import">
+
+Open **Settings › General › Backup** and click **Import…**, then choose the file.
+
+</Step>
+<Step title="Confirm">
+
+Nimbra asks **Replace your settings?** and says what changes:
+
+- Your preferences, shortcuts and swipe actions become the ones in the file.
+- For accounts on this computer, so do their signatures, addresses and label colours.
+- Accounts in the file that aren't on this computer are added, signed out.
+- If the file has Spaces, they replace yours.
+
+Click **Replace**.
+
+</Step>
+<Step title="Sign in">
+
+Nimbra says "Imported from" the file, and asks you to sign in to the accounts it added from the sidebar. Sign in to each one.
+
+</Step>
+</Steps>
+
+Some older files don't say how an account connects. For those, Nimbra asks you to add the account yourself, then import again to bring back its signatures.
+
+## Move to a new computer
+
+<Steps>
+<Step title="Export on the old computer">
+
+Make a backup as above, and copy `Nimbra Settings.json` to the new computer.
+
+</Step>
+<Step title="Install Nimbra on the new one">
+
+See [Install Nimbra](/install).
+
+</Step>
+<Step title="Import">
+
+Open **Settings › General › Backup › Import…** and choose the file.
+
+</Step>
+<Step title="Sign in to each account">
+
+The accounts appear signed out. Sign in to each from the sidebar. Their mail downloads again, as far back as your **Keep mail on this computer for** choice says.
+
+</Step>
+<Step title="Set up what the file leaves out">
+
+Import your S/MIME certificates, enter writing help keys, and turn on Apple Contacts or assistants if you used them.
+
+</Step>
+</Steps>
+
+<Callout type="info">
+Copying Nimbra's data folder to another computer doesn't move your mail: it is encrypted with a key kept only in the old computer's secret store. Use a settings backup and let the mail download again.
+</Callout>
+
+## Limits
+
+- A file over 8 MB, or one made by a newer version of Nimbra, is refused.
+- At most 100 accounts, and 100 typed addresses per account, are read from a file.
+- Every value is checked as Settings would check it, and anything unknown is passed over.
+
+If a backup can't be made or read, Nimbra says "The backup could not be made", "It could not be opened" or "It could not be read", with the reason.
+
+## Related
+
+- [Privacy and security](/privacy-and-security): where your data is kept and how to remove it.
+- [Manage accounts](/manage-accounts): signing in again and turning accounts off.
+- [Settings reference](/settings): every setting a backup carries.

@@ -1,0 +1,133 @@
+---
+title: "Attachments, invitations and codes"
+description: "Preview, open and save the files people send you, see calendar invitations at a glance, and copy sign-in codes in one click."
+date: "2026-12-21"
+category: "Reading"
+categoryOrder: 3
+order: 6
+navIcon: "paperclip"
+---
+
+# Attachments, invitations and codes
+
+Files attached to an email show as cards under the message, ready to preview or save. Calendar invitations get a card of their own over the conversation, with the event's time, place and a button to join, and sign-in codes are picked out so you can copy them without hunting through the text.
+
+## Attachments
+
+Every attached file shows as a card under its message, with:
+
+- **A colored tile** for the kind of file: red for PDFs, green for spreadsheets, blue for documents, and so on.
+- **The file's name** (point at it to see the whole name when it is cut short), its kind (such as **PDF**, or **FILE** when the name has no extension) and its size.
+- **A preview button** and **a save button**, described below.
+
+In the message list, a conversation with attachments shows a paperclip. Folded messages in a conversation show one too.
+
+Pictures placed inside the text of an email are part of the email, not attachments, so they aren't listed as cards.
+
+### Preview and open
+
+<Tabs>
+<TabContent title="macOS">
+
+  Click **Quick Look** (the eye) to preview the file in macOS's preview panel, without saving it anywhere you'd have to clean up. Nothing is opened in another app.
+
+</TabContent>
+<TabContent title="Windows">
+
+  Click a PDF's or a picture's name to open it in the app your system uses for it.
+
+  Nimbra first checks that the file really is what its name says. If a "PDF" turns out to be something else, it isn't opened, and Nimbra says **This attachment isn't what its name says it is, so it wasn't opened.** Other kinds of files are never opened by a click: save them first.
+
+  The button beside the name is **Show in Folder**: it saves the file and shows it, selected, in its folder.
+
+</TabContent>
+<TabContent title="Linux">
+
+  Click a PDF's or a picture's name to open it in the app your system uses for it.
+
+  Nimbra first checks that the file really is what its name says. If a "PDF" turns out to be something else, it isn't opened, and Nimbra says **This attachment isn't what its name says it is, so it wasn't opened.** Other kinds of files are never opened by a click: save them first.
+
+  The button beside the name is **Show in Folder**: it saves the file and shows it, selected, in its folder.
+
+</TabContent>
+</Tabs>
+
+An email attached to another email (for example, one forwarded as an attachment) opens in Nimbra, in a window of its own, on every system. See [Files, links, source and printing](/emails-as-files#emails-saved-as-files).
+
+### Save
+
+The save button says where the file goes: **Save to Downloads**, then **Saved to Downloads** once it's there. Where files go is set in **Settings › General › Save attachments to**:
+
+| Choice | What happens | Button reads |
+| --- | --- | --- |
+| **Downloads** (default) | Saved straight to your Downloads folder | **Save to Downloads** |
+| **Other…** | Pick a folder with **Choose**. Files are saved straight there. | **Save to** and the folder's name |
+| **Ask each time** | A Save dialog asks every time, starting in that folder | **Save…** |
+
+- If a file with the same name is already there, Nimbra adds a number instead of replacing it, such as `Plan 2.pdf`.
+- If the folder you chose is gone, the file goes to Downloads and Nimbra tells you: "… isn't there, so it was saved to Downloads."
+- After saving, **Show in Folder** shows the file in its folder.
+
+<Callout type="info">
+  On macOS, saved attachments are marked as downloaded, as your browser marks downloads. So when you open one, macOS checks it with Gatekeeper first, and an app hidden in a zip can't run unchecked.
+</Callout>
+
+<Callout type="note">
+  Attachments are fetched from your mail server when you preview or save them, so they need the account to be connected: "Attachments need a connected account."
+</Callout>
+
+### Forward with attachments
+
+To send a whole email, with its attachments, as a file, use **Forward as attachment** in the message's own ⋯ menu (or **Message › Forward as Attachment** on macOS). See [Writing a message](/compose).
+
+## Calendar invitations
+
+Conversations carrying a calendar invitation (an `.ics` file) show a small calendar in the message list. Open one, and a card over the conversation shows each event in it:
+
+- **The title.**
+- **When**: **All day**, or the start and end time, in your computer's time zone.
+- **Where**, when the invitation says.
+- **A phone number** to dial in, when there is one. Click it to copy it (**Copy number**).
+- **Join**, when the invitation has a video call link (secure `https` links only).
+- **Cancelled**, when the event was called off.
+
+When the same event is updated in later emails, the card shows the newest version.
+
+To put the event in your calendar, click **Add to Calendar** on the `.ics` attachment's card. It opens the invitation in your system's calendar app, which offers to add it.
+
+<Callout type="note">
+  Nimbra shows invitations but doesn't answer them: accept or decline from your calendar app. Invitations larger than 1 MB aren't read into a card.
+</Callout>
+
+## Verification codes
+
+When an email gives you a sign-in or verification code, a **Verification code** card under the subject shows it with **Copy code**, so you can paste it where you're signing in.
+
+Nimbra looks for a code of 4 to 8 digits (or two even groups, such as `123 456`) that the email names as a code, in any language Nimbra speaks: "Your code is 123456", or a code on its own line under "Please enter the following code:". To avoid picking the wrong number, it never takes:
+
+- prices, dates and times,
+- phone numbers, addresses, links and order numbers,
+- promo, gift, postal or tracking codes.
+
+If an email names two different codes, Nimbra shows none rather than guess.
+
+<Callout type="success">
+  Codes are found on your computer, from the email's own text. Nothing is sent anywhere.
+</Callout>
+
+## Related
+
+<Columns cols={2}>
+<Card title="Reading a conversation" icon="mail-open" href="/reading">
+    Everything in the reading pane.
+</Card>
+<Card title="Attachments and drafts" icon="file-up" href="/attachments-and-drafts">
+    Attaching files to what you write.
+</Card>
+<Card title="Files, links, source and printing" icon="file-text" href="/emails-as-files">
+    .eml files, Nimbra links, source and printing.
+</Card>
+<Card title="Settings reference" icon="sliders-horizontal" href="/settings">
+    Every setting, with its default.
+</Card>
+</Columns>

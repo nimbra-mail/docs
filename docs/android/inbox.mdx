@@ -1,0 +1,146 @@
+---
+title: "Inbox, swipes and selecting"
+description: "All inboxes, Split Inbox, thread rows, pull to refresh, swipe actions, the row menu and acting on many conversations at once."
+date: "2026-12-21"
+category: "Mail"
+categoryOrder: 2
+categoryIcon: "mail"
+order: 1
+navIcon: "inbox"
+---
+
+# Inbox, swipes and selecting
+
+The Inbox is where Nimbra opens. It lists the conversations waiting for you, newest first, and lets you clear them with a swipe, a long press, or many at once. When it's empty, you reach [Inbox zero](#inbox-zero).
+
+## The top bar
+
+| Part | What it does |
+|---|---|
+| Your account picture (left) | Opens the account menu: **All inboxes**, each account, **Add account** and **Settings** |
+| **Inbox** and the date (middle) | Shows what you're looking at. While offline the date reads **OFFLINE**, and with messages waiting to send, for example **2 WAITING** or **OFFLINE · 2 WAITING**. |
+| **Search** | Opens [Search](/android/search) |
+| **More** | **Show** (**All** or **Unread**), **Select**, and **Mark all as read** |
+
+Choosing **Unread** under **Show** lists only unread conversations. With none, the Inbox says **No unread mail**.
+
+## All inboxes or one account
+
+With more than one account, the Inbox shows **All inboxes** at first: every account's inbox in one list. Tap your account picture and choose an account to see only its inbox, or **All inboxes** to merge them again. The checked item is what you see.
+
+Nimbra remembers your choice: when you open it again, you're back on the same account, Split Inbox category or All inboxes. With [Spaces](/android/spaces), All inboxes covers the accounts of the Space you're in.
+
+## How the list is grouped
+
+Conversations are grouped under **TODAY** and **EARLIER**. If you set **Settings › Appearance › Inbox type** to **Starred first**, starred conversations sit in a **STARRED** section at the top and the rest under **EVERYTHING ELSE**.
+
+More conversations load as you scroll. After every check for mail, Nimbra also downloads the ten newest conversations ahead of time, so they open at once, even offline.
+
+## Split Inbox (Gmail)
+
+For Gmail accounts that use inbox categories, chips above the list split the inbox the way Gmail sorts it: **Inbox** (the whole inbox), **Primary**, **Updates**, **Promotions** and **Social**.
+
+Each chip shows its unread count. On All inboxes the chips appear when any account is Gmail with categories. Other providers have a single inbox.
+
+## A conversation's row
+
+Each row shows:
+
+- The sender's picture (when Nimbra finds one) or their initials. See [Profile pictures](/android/appearance#profile-pictures).
+- The sender, and how many messages the conversation has.
+- Its first label as a pill, with a dot in the label's color.
+- The time of the latest message.
+- The subject on its own line, with two lines of the message below. Turn off **Subject on its own line** in **Settings › Appearance** to put the subject and preview side by side.
+
+Rows in Sent and Drafts show your own picture, and drafts say **Draft**. In Snoozed and Reminders, a row shows when it comes back, such as **Fri 8:00 AM**. With **Account colors** on, rows in All inboxes have a thin bar in their account's color on the left edge.
+
+Tap a row to open the conversation. See [Reading mail](/android/reading).
+
+## Pull to refresh
+
+Pull the list down to check for mail now. A circle with an inbox appears and its ring fills as you pull: **Pull to check mail**, then **Release to check mail**. Let go and it shows **Checking mail**, then **Up to date** or how many arrived, such as **3 new**. The phone gives a small tap when you pass the point of release and when new mail comes in.
+
+Pull to refresh works at Inbox zero too. Nimbra also checks on its own while it's open; see [Notifications and background checks](/android/notifications).
+
+## Swipe actions
+
+Swipe a row sideways to act on it without opening it.
+
+| Gesture | Default | What it does |
+|---|---|---|
+| Swipe right | **Done** | Marks the conversation done (archives it) |
+| Swipe left | **Snooze** and **Trash** | Shows two buttons; tap one |
+| Full swipe left | **Trash** | Runs the button at the edge straight away |
+
+Change them in **Settings › Swipe actions**. Each can be **None**, **Done**, **Snooze**, **Trash**, **Read** or **Star**. Your choices are kept on the phone.
+
+Some actions change with the mailbox:
+
+- In **Done**, **Spam** and **Trash**, Done becomes **Inbox**, which moves the conversation back to the inbox.
+- Snooze appears only in an inbox.
+- In **Trash**, Trash becomes **Delete**, which deletes forever. It always asks first, and never runs on a full swipe.
+- **Read** shows **Read** or **Unread**, and **Star** shows **Star** or **Unstar**, depending on the conversation.
+
+Only one row stays open at a time. Tap the open row to close it. After Done or Trash, a toast offers **Undo**.
+
+## The row menu
+
+Touch and hold a row for its menu. The same menu works in the Inbox and every mailbox.
+
+| Item | What it does |
+|---|---|
+| **Select** | Starts selecting, with this row picked |
+| **Mark as read** or **Mark as unread** | |
+| **Star** or **Remove star** | |
+| **Mark done** or **Move to inbox** | Move to inbox appears in Done, Spam and Trash |
+| **Label…** | Adds or removes labels (Gmail and JMAP accounts) |
+| **Move to…** | Moves the conversation to a mailbox, folder or label |
+| **Move to trash** or **Delete forever** | Delete forever appears in Trash and asks first |
+| **Report spam** | Not shown in Spam or Trash |
+| **Mail from** the sender | Searches for mail from that address |
+| **All mail with** the sender | Searches for all mail with that address |
+| **Mail with this subject** | Searches for the same subject |
+| **Open in Gmail** | Gmail accounts: opens the conversation in Gmail in your browser |
+
+## Select many conversations
+
+To act on many conversations at once:
+
+<Steps>
+<Step title="Start selecting">
+
+  Tap **More › Select** in the top bar, or touch and hold a row and tap **Select**.
+
+</Step>
+<Step title="Pick conversations">
+
+  Tap rows to pick them. The title shows how many are picked, such as **3 selected**. **Select all** picks the whole mailbox, and **Deselect all** clears it.
+
+</Step>
+<Step title="Act on them">
+
+  Use the bar at the bottom, where the tab bar was.
+
+</Step>
+</Steps>
+
+The selection bar has **Done** (or **Move to inbox** in Done, Spam and Trash), read or unread, star or unstar, **Move to**, and **Trash** (or Delete forever in Trash). Its **More** button adds **Label…**, **Snooze…** and **Report spam** where they apply. **Move to** works when the picked conversations all belong to one account.
+
+- **Select all** loads the rest of the mailbox as it goes, up to 2,000 conversations. Beyond that Nimbra says **Selected the first 2000.**
+- Large jobs run in batches. The toast shows progress (for example **Moving 600 to trash…**) with **Cancel**, which stops what hasn't gone out yet. When it's done, the toast shows the result (such as **600 marked done**) with **Undo**, which reverses all of it.
+- If some couldn't be changed, the toast says how many and why.
+- Deleting forever asks first: **Delete 3 forever?** **They are deleted from the server for good. This can't be undone.**
+- Snoozing many with **Only if nobody replies** sets a reminder on each.
+
+Selecting ends when you tap Cancel (the X), press back, or switch to another account, category or mailbox. On a tablet with a mouse or keyboard, Shift-click picks a range, <Kbd>Ctrl+A</Kbd> selects all, and <Kbd>Esc</Kbd> cancels.
+
+## Inbox zero
+
+When the inbox (or All inboxes) is empty, Nimbra shows a sky instead of a list: an aurora, glinting stars and now and then a falling star, with a line for the day. Pull down to check for mail as usual.
+
+Pick the look in **Settings › Appearance › Inbox zero**:
+
+- **Sun and moon** (the default): the sun by day (6 AM to 6 PM) and the moon at night, rising as the screen appears and standing higher or lower with the time of day.
+- **Classic**: **Inbox zero.** in large letters under a full starry sky.
+
+With Android's **Remove animations** on, the sky stays still. See [Appearance](/android/appearance#inbox-zero).

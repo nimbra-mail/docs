@@ -1,0 +1,7 @@
+[
+  { "label": "Desktop", "slug": "" },
+  { "label": "iOS", "slug": "ios" },
+  { "label": "Android", "slug": "android" },
+  { "label": "Download", "url": "https://nimbra.me/download" },
+  { "label": "Release notes", "url": "https://nimbra.me/release-notes" }
+]

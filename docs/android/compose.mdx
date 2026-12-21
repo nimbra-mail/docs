@@ -1,0 +1,150 @@
+---
+title: "Writing and sending"
+description: "Write, reply and forward on Android: addresses, formatting, attachments, signatures, drafts, Undo send, Send later and sending offline."
+date: "2026-12-21"
+category: "Mail"
+categoryOrder: 2
+order: 3
+navIcon: "pen-line"
+---
+
+# Writing and sending
+
+Compose is where you write new messages, replies and forwards. It saves as you type, holds every message for a moment so you can take it back, and can send at a time you choose.
+
+## Start a message
+
+| To | Do this |
+|---|---|
+| Write a new message | Tap the round **Compose** button beside the tab bar, or press <Kbd>Ctrl+N</Kbd> on a hardware keyboard |
+| Reply | Tap **Reply** in a conversation's bar |
+| Reply to everyone | **More › Reply all** (on a tablet it's on the bar) |
+| Forward | Tap **Forward** in a conversation's bar |
+| Forward the message as a file | **More › Forward as attachment** |
+| Finish a draft | Tap it in the **Drafts** mailbox |
+| Write from an email link | Tap a `mailto:` link in a message or another app. See [Default mail app](/android/default-mail-app). |
+
+Compose opens with a title such as **New message**, **Reply** or **Forward**. You can have one message open at a time: starting another keeps the first one as a draft.
+
+## The fields
+
+At the top are **Close** (the X), the title, and **Send**, which shows a spinner while it sends.
+
+### From
+
+**From** shows which address the message goes from. When you have a choice, tap it for a menu of the accounts in the Space you're in, each with its other addresses (aliases), plus **Edit addresses…**, which opens [Addresses](/android/settings#addresses).
+
+- Changing From changes only this message.
+- If the signature was the account's default, it changes to the new address's.
+- A reply sent from a different account goes out as a new conversation.
+
+### To, Cc and Bcc
+
+Type addresses in **To**. Tap **Cc Bcc** to show **Cc** and **Bcc**, and the arrow (**Hide Cc and Bcc**) to hide them again while they're empty.
+
+An address turns into a chip when you type a comma or semicolon, press Next on the keyboard, or leave the field. Tap a chip's X to remove it.
+
+### Suggestions
+
+As you type, **Suggestions** appear under the field, best match first, with pictures. They come from people you've exchanged mail with and, if you turn on **Contacts** in **Settings › Privacy & Security**, from your phone's contacts. Suggestions never include your own addresses or people already on the message, and they ignore accents, so typing "eva" finds "Éva".
+
+### Subject and message
+
+Type the **Subject**, then the message below. Formatted text you paste from a web page or another app is reduced to simple formatting, so it doesn't bring its styles along.
+
+On a phone in landscape, the address rows scroll out of the way when the keyboard leaves too little room for the message.
+
+## Formatting and attachments
+
+A bar floats above the keyboard:
+
+| Button | What it does |
+|---|---|
+| **Attach** | **Photos** opens Android's photo picker (up to 10 at once). **Files** opens Android's file picker. |
+| **Bold**, **Italic**, **Underline** | Formats the selected text |
+| **Bulleted list** | Starts or ends a list |
+| **Link** | Adds a link: **Paste or type a link. An address becomes a mail link.** Tap **Add**, or **Remove link** when you're in one. |
+| **Send later** | Schedules the message. See [Send later](#send-later). |
+
+Attached files appear in a strip with their name, kind and size, and an X to remove them. A line shows the total, such as **2 files · 3.1 MB of 25 MB**. Attachments can be 25 MB in total. Photos in HEIC are turned into JPEG so everyone can open them.
+
+Nimbra doesn't need permission to read your photos or storage: the pickers give it only the files you choose.
+
+## Signatures
+
+Your signature shows under what you write. Tap it for a menu:
+
+- Each of the account's signatures, with a check on the one in use.
+- **Reset to saved signature**, if you've edited it.
+- **No signature**.
+- **New signature**, which opens the signature editor. A signature you make there signs this message.
+
+You can also edit the signature in the message itself. Your change is for this message only, and the signature shows **Edited**. Set up signatures in [Settings](/android/settings#signatures).
+
+In a reply, the earlier message is quoted under yours; tap **Show the quoted message** to see it. Turn quoting off with **Quote in replies** in Settings.
+
+## Drafts
+
+Nimbra saves the message to the account's **Drafts** as you write, a moment after you stop typing (a little longer with attachments).
+
+- **Back** (or the back gesture) closes Compose and keeps the draft.
+- **Close** (the X) on a new message asks **Save this draft?**: **Save draft**, **Delete draft** or **Keep writing**. A draft you opened from Drafts closes without asking.
+- Open a draft from the **Drafts** mailbox to carry on. Nimbra opens the latest copy from the server.
+
+While a draft is open, Nimbra checks now and then whether it was deleted or sent on another device. If so, it tells you: **This draft was deleted from another device. Keep writing to save it as a new draft.** or **This message was already sent from another device. Keep writing to save your changes as a new draft.**
+
+## Send and Undo send
+
+Tap **Send**. Nimbra keeps the message on the phone first, then holds it for the **Undo send** time. A toast shows **Sending…** with a countdown and **Undo**. Tap **Undo** to bring the message back into Compose, exactly as you wrote it. Then the toast says **Message sent.**
+
+Set the time in **Settings › Undo send**: **Off**, **5 seconds** (the default), **10 seconds**, **20 seconds** or **30 seconds**.
+
+If a message can't go (no recipient, or too large), it stays in Compose with **Not sent:** and the reason.
+
+**Done after reply or forward** (off by default) marks a conversation done when you send a reply or forward from it.
+
+### Offline
+
+If you send while offline, Nimbra says **You're offline. It's sent when you're back.** and keeps the message on the phone. The Inbox shows how many are waiting, such as **1 WAITING**. When you're back online, Nimbra sends them and tells you: **Back online. The waiting message was sent.**
+
+Nimbra never sends a message twice on its own. If it can't tell whether a message went out (the connection dropped while sending), it says the message **may already be sent: check Sent before sending it again.**
+
+If the account was signed out in the meantime, Nimbra says the message **was not sent: its account was signed out. Sign in again to send it.**
+
+## Send later
+
+Send later writes the message now and sends it at a time you pick.
+
+<Steps>
+<Step title="Open Send later">
+
+  Tap **Send later** in the formatting bar.
+
+</Step>
+<Step title="Pick a time">
+
+  Choose **In an hour**, **This evening** (6 PM, shown before 5 PM), **Tomorrow morning** (8 AM) or **Monday morning** (8 AM, when Monday isn't tomorrow). Or tap **Pick a date and time** for a calendar and a time.
+
+</Step>
+<Step title="Done">
+
+  Nimbra says **Scheduled for** and the time. The message waits in Drafts until then.
+
+</Step>
+</Steps>
+
+<Callout type="warning">
+
+**Nimbra sends it from this phone at that time, or as soon as it can run after.** There's no server sending it for you. If Android holds back Nimbra's background work (to save battery, for example), the message goes the next time Nimbra runs, and Nimbra tells you **A scheduled message was sent.** See [Notifications and background checks](/android/notifications#in-the-background).
+
+</Callout>
+
+## Keyboard
+
+With a hardware keyboard in Compose:
+
+| Keys | Does |
+|---|---|
+| <Kbd>Ctrl+Enter</Kbd> | Send |
+| <Kbd>Esc</Kbd> | Close (asks first) |
+| <Kbd>Ctrl+N</Kbd> | New message (from anywhere) |

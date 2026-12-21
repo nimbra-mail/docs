@@ -1,0 +1,136 @@
+---
+title: "Command palette and Move to"
+description: "Run any command, jump to any mailbox, search, and move mail to a folder or label, all from one bar."
+date: "2026-12-21"
+category: "Customise"
+categoryOrder: 7
+order: 4
+navIcon: "command"
+---
+# Command palette and Move to
+
+The command palette is one bar over the main window that does almost anything: act on the open conversation, run an app command, jump to any account, mailbox or label, or start a search. Type a few letters of what you want and press <Kbd>Enter</Kbd>. **Move to** is the same bar turned into a list of places to move mail to.
+
+## Open the command palette
+
+- Press <Kbd>Mod+K</Kbd>.
+- On a Mac, choose **Edit › Command Palette…** in the menu bar.
+
+Press <Kbd>Mod+K</Kbd> again or <Kbd>Esc</Kbd> to close it. Opening it closes search, and the keyboard leaves the sidebar.
+
+The palette doesn't open while you write a message, while a sheet or dialog is open, or before you are signed in to an account.
+
+<Callout type="note">
+
+You can give the command palette another key in **Settings › Shortcuts**. See [Change shortcuts and presets](/custom-shortcuts).
+
+</Callout>
+
+## What it shows
+
+The field reads "Type a command, a mailbox or words to search". Every row shows the key that runs it now, including keys you changed.
+
+**With nothing typed**, the rows come in three groups:
+
+| Group | What is in it |
+|---|---|
+| **This conversation** | Actions for the open or picked conversations. Shown only with a conversation open or picked, and not in Scheduled |
+| **Commands** | App commands, always there |
+| **Go to** | Your other Spaces, then every account, mailbox and label in the sidebar |
+
+**While you type**, the palette keeps the rows whose names contain your letters in order. Letters at the start of words, and letters that follow each other, count more, so `mkd` finds **Mark done**. The groups become **Commands**, **Go to** and **Mail**, and the last row is always **Search mail for "your words"**, which runs a [search](/search) with what you typed.
+
+### This conversation
+
+In this order, when they apply:
+
+| Command | What it does |
+|---|---|
+| **Mark done** | Takes the conversation out of the inbox. See [Done, Trash, Spam and Undo](/done-trash-spam) |
+| **Snooze…** | Opens the snooze times. See [Snooze and reminders](/snooze-and-reminders) |
+| **Move to…** | Turns the palette into [Move to](#move-to) |
+| **Label…** | Opens the labels menu. Not shown where mail is in folders rather than labels. See [Labels and folders](/labels-and-folders) |
+| **Reply**, **Reply all**, **Forward** | Answer the conversation. See [Writing a message](/compose) |
+| **Star** | Stars it, or takes the star off |
+| **Read or unread** | Marks it read or unread |
+| **Move to trash** | Moves it to the trash |
+| **Report spam** | Moves it to spam |
+| **Original formatting or reader** | Switches how the message is shown. See [Reading a conversation](/reading) |
+| **View source**, **Copy source** | Shows or copies the raw email. Only for a real message, not a draft. See [Files, links, source and printing](/emails-as-files) |
+| **Summarize with AI** | A short summary of the conversation. Only while [writing help](/writing-help) is set up |
+| **Translate message**, **Translate message to…** | Translates the newest message. Only while writing help is set up |
+| **Open in its own window** | Opens the conversation in a window of its own |
+| **Print conversation** | Prints it |
+| **Find mail from the sender**, **Find all mail with the sender**, **Find mail with the same subject** | Searches for related mail. Shown when there is a sender or subject to go by |
+| **Hide images in reader mode** or **Show images in reader mode** | Turns the [Settings › Reading](/settings#reading) switch **Show images in reader mode** off or on. Not shown while original formatting is on |
+
+### Commands
+
+Always there, in this order: **New message**, **Undo**, **Search**, **Check for mail**, **Show or hide sidebar**, **Show or hide message list**, **Switch light and dark**, **Keyboard shortcuts**, **Settings**, and **New Space**.
+
+### Go to
+
+- **Spaces:** with [Spaces](/spaces), each other Space as "Go to Space Work", with its <Kbd>Ctrl+1</Kbd> to <Kbd>Ctrl+9</Kbd> key on a Mac (<Kbd>Alt+1</Kbd> to <Kbd>Alt+9</Kbd> on Windows and Linux).
+- **All inboxes**, when you have more than one account.
+- **Each account**, by its address, marked **Account**.
+- **Every mailbox and label** in the sidebar. A nested label shows the labels above it, dimmed. Outside All inboxes, each place shows its account's address beside it.
+
+The sidebar's Search, Spaces and Settings rows are not listed.
+
+## Keys in the palette
+
+| Keys | What they do |
+|---|---|
+| <Kbd>Up</Kbd> / <Kbd>Down</Kbd>, or <Kbd>Tab</Kbd> / <Kbd>Shift+Tab</Kbd> | Move through the rows. The list wraps around |
+| <Kbd>Enter</Kbd> | Run the lit row. The footer says what it does: **Run**, **Open**, **Search** or **Move** |
+| <Kbd>Backspace</Kbd> in an empty field | From Move to, back to the commands |
+| <Kbd>Esc</Kbd> or <Kbd>Mod+K</Kbd> | Close |
+
+The footer shows the keys as reminders: **Navigate**, **Commands** and **Close**.
+
+## Move to
+
+Move to sends the open or picked conversations to a folder or label without leaving the keyboard.
+
+### Open Move to
+
+- Press <Kbd>V</Kbd> with a conversation open or picked.
+- Or open the palette and choose **Move to…**.
+- On a Mac, **Message › Move To…** in the menu bar.
+
+The bar shows a **Move to** badge before the field. The field reads "Folder or label", or "Folder or label for 3 conversations" when several are picked. Move to isn't offered in Scheduled.
+
+### Choose a place
+
+<Steps>
+<Step title="Look at Recent first">
+
+With nothing typed, **Recent** lists the last three places you moved mail to in this account, numbered <Kbd>1</Kbd>, <Kbd>2</Kbd> and <Kbd>3</Kbd>. Press the number to move there at once. A number isn't offered if one of the places has that digit in its name.
+
+</Step>
+<Step title="Or type a few letters">
+
+Below Recent come every other place, under **Everywhere** or **Move to**: the account's labels or folders (not the one the mail is in now), **Inbox** and **Spam**. Type to narrow the list.
+
+</Step>
+<Step title="Press Enter">
+
+The conversations move, and an **Undo** pill appears for a few seconds. Press <Kbd>Z</Kbd> to undo.
+
+</Step>
+</Steps>
+
+### Make a new folder or label
+
+The last row is **New folder…** or **New label…**, depending on the account. Choose it to make one and move the mail into it. It isn't offered for mail in a shared mailbox. See [Labels and folders](/labels-and-folders).
+
+### Limits
+
+- Mail moves only within its own account. In All inboxes, the places offered are those of the conversation's account, and the first row is marked with its address (or the shared mailbox's name).
+- With nowhere to move to, Move to says "Nowhere to move this to yet." When nothing matches what you typed, it says "No matches".
+
+<Callout type="info">
+
+Prefer the mouse? Drag conversations onto a folder or label in the sidebar, or right-click a conversation. See [The message list](/message-list).
+
+</Callout>

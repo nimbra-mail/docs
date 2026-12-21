@@ -1,0 +1,200 @@
+---
+title: "Snooze and reminders"
+description: "Put mail away until a better time, get reminded when nobody replies, and see what waits in Snoozed, Reminders and Scheduled."
+date: "2026-12-21"
+category: "Organise"
+categoryOrder: 4
+order: 4
+navIcon: "alarm-clock"
+---
+# Snooze and reminders
+
+Snooze takes a conversation out of your inbox and brings it back when you can deal with it: this evening, tomorrow morning, next week or any day and time you pick. A reminder does the same, but only if nobody has answered by then, so you can follow up on mail you sent without keeping it in your inbox. Both work on every kind of account.
+
+## Snooze a conversation
+
+Open or pick a conversation, then do any of these:
+
+- Press <Kbd>H</Kbd>.
+- Click the clock (**Snooze**) in the reading pane's toolbar, or the **Snooze** button that appears when you point at a row.
+- Swipe left on a row and click **Snooze** (the default swipe). See [Swipe actions](/swipe-actions).
+- Drag it onto **Snoozed** in the sidebar.
+- Choose **Snooze…** in the [command palette](/command-palette), or on a Mac **Message › Snooze…**.
+
+The **Snooze** menu opens. Pick a time and the conversation leaves the list. A pill says "Snoozed until Fri, Nov 21, 9:00 AM" with **Undo**.
+
+To snooze several at once, pick them first and click **Snooze** in the toolbar that replaces the list header. One Undo brings them all back.
+
+## The quick times
+
+The menu starts with a short list of times. Each one shows when it comes back: "Today, 6:00 PM" for today, the weekday and time within the next week, and the date after that.
+
+| Choice | When it comes back | Offered |
+| --- | --- | --- |
+| **Later today** | Today at 6:00 PM | Before 5:00 PM |
+| **In three hours** | Three hours from now | From 5:00 PM on, in place of Later today |
+| **Tomorrow** | Tomorrow at 9:00 AM | Always |
+| **Tomorrow evening** | Tomorrow at 6:00 PM | Always |
+| **This weekend** | Saturday at 9:00 AM | Monday to Friday |
+| **Next week** | Monday at 9:00 AM | Always |
+
+When two choices would land on the same moment, the menu shows it once. On a Friday, for example, Tomorrow and This weekend are both Saturday at 9:00 AM.
+
+Times are shown in your computer's 12 or 24 hour format.
+
+## Pick a date
+
+Click **Pick a date** (or press <Kbd>Right</Kbd>) for a calendar.
+
+<Steps>
+<Step title="Pick a day">
+
+Click a day. The week starts on Monday, and days that have gone by can't be picked. Use the arrows beside the month to see other months.
+
+</Step>
+<Step title="Pick a time">
+
+The **Time** row under the calendar shows when it comes back on that day. Click it to open a field and a grid of hours from 6 AM to 9 PM. Click an hour, or type any time in the field (see [Typing a time](#typing-a-time)).
+
+</Step>
+<Step title="Snooze">
+
+Click **Snooze** or press <Kbd>Enter</Kbd>. If the day and time you picked have already passed, the button reads **Pick a later time** instead.
+
+</Step>
+</Steps>
+
+**Quick times** at the bottom goes back to the list of times.
+
+### Typing a time
+
+The field takes a time the way you'd write it:
+
+| You type | It reads |
+| --- | --- |
+| `4:45 PM`, `4:45pm`, `4.45 p.m.` | 4:45 PM |
+| `16:45` | 4:45 PM |
+| `430p` | 4:30 PM |
+| `9a`, `9am` | 9:00 AM |
+| `930` | 9:30 AM |
+| `3` | 3:00 PM (a bare 1 to 7 means the afternoon) |
+| `03` | 3:00 AM (a leading zero keeps it in the morning) |
+| `noon`, `midnight` | 12:00 PM, 12:00 AM |
+
+Anything it can't read shows "Not a time". In the field, <Kbd>Up</Kbd> and <Kbd>Down</Kbd> step to the next or previous quarter hour, and <Kbd>Enter</Kbd> snoozes for the time typed.
+
+## Only if nobody replies
+
+Under the times, the **Only if nobody replies** switch turns any choice, quick or picked, into a reminder: the conversation comes back at that time only if nobody has written since. Turn it on before you pick the time.
+
+## Remind me if no reply
+
+Sent something that needs an answer? A reminder keeps it out of your way and brings it back only if the answer never comes.
+
+There are three ways to set one:
+
+| Where | What it does |
+| --- | --- |
+| The conversation's **⋯** menu › **Remind me if no reply** | Offered when your own message is the latest in the conversation. Opens the same menu of times, titled **Remind me if no reply**. Every time you pick there is a reminder. |
+| The **Remind me if no reply in 3 days** button on a row | Sets the reminder at once, for 9:00 AM three days from now. It is one of the row's default hover buttons. |
+| <Kbd>H</Kbd>, then **Only if nobody replies** | Any snooze time, as a reminder. |
+
+With several conversations picked, the toolbar's **⋯** menu offers **Remind me if no reply** when your message is the latest in all of them.
+
+After you set one, the pill says "I'll bring it back on Mon, Nov 24, 9:00 AM if nobody replies".
+
+The hover buttons on rows are set in **Settings › Appearance › Buttons on a conversation, up to four**. See [Appearance](/appearance).
+
+## When it comes back
+
+At the time you chose, the conversation returns to the inbox, marked unread, with a notification:
+
+- **Back from snooze** for a snooze.
+- **No reply yet** for a reminder that nobody answered.
+
+If a reply arrives before then, it brings the conversation back by itself and ends the snooze, as in Gmail. A reminder whose conversation got a reply doesn't come back: the reply already did.
+
+<Callout type="warning">
+
+Snoozes and reminders are kept on this computer, with their account, because Gmail's API and IMAP have no snooze of their own. They come back while Nimbra is running. Anything that came due while Nimbra was closed comes back the next time you open it. Your phone or another computer doesn't know about a snooze you set here.
+
+</Callout>
+
+## Snoozed and Reminders
+
+Two mailboxes in the sidebar list what you've put away, each with the time it comes back:
+
+- **Snoozed**: every snooze. Go there with <Kbd>G</Kbd> then <Kbd>B</Kbd>.
+- **Reminders**: every reminder.
+
+Under All inboxes, they list every account's. A snoozed conversation you open shows a chip with **Until** and the time it comes back.
+
+To bring one back early, press <Kbd>E</Kbd> or click **Move to inbox**.
+
+When they're empty, Snoozed says "Press H on a conversation to put it away until later." and Reminders says "Press H and pick "Remind me if no reply" to be told when nobody answers."
+
+## Scheduled: messages you send later
+
+**Send later** in the composer (<Kbd>Mod+Shift+Enter</Kbd>) uses the same menu: its own quick times (**In an hour**, **This evening**, **Tomorrow morning**, **Monday morning**), **Pick a date** with the same calendar and time field, and a **Schedule** button. See [Sending, Undo send and Send later](/sending).
+
+Messages waiting to go are listed in **Scheduled**, a mailbox under Snoozed that appears only while something is scheduled (every account's under All inboxes). Go there with <Kbd>G</Kbd> then <Kbd>L</Kbd>.
+
+- Each row shows who it goes to ("To: Ana, Ben") and when it sends ("Sends Mon 9:00 AM"), soonest first.
+- Open one for three actions:
+
+| Action | Key | What it does |
+| --- | --- | --- |
+| **Send now** | <Kbd>Mod+Shift+S</Kbd> | Sends it right away. |
+| **Change time** | <Kbd>H</Kbd> | Opens the menu of times, titled **Change time**, with a **Reschedule** button. |
+| **Cancel schedule** | <Kbd>Backspace</Kbd> | It stays unsent in Drafts. <Kbd>Z</Kbd> undoes it. |
+
+A scheduled draft also shows its send time in Drafts. When the last one is sent or cancelled, Scheduled goes away.
+
+<Callout type="info">
+
+Scheduled messages are sent from this computer, so keep Nimbra open. One that comes due while Nimbra is closed is sent when you next open it.
+
+</Callout>
+
+## Snooze with the keyboard
+
+The Snooze menu, and Send later's, work start to finish without the mouse.
+
+| Where | Key | What it does |
+| --- | --- | --- |
+| The list of times | <Kbd>Up</Kbd> <Kbd>Down</Kbd> or <Kbd>Tab</Kbd> <Kbd>Shift+Tab</Kbd> | Move between the times, Pick a date and Only if nobody replies |
+| | <Kbd>Enter</Kbd> or <Kbd>Space</Kbd> | Pick the time, open Pick a date, or flip the switch |
+| | <Kbd>Right</Kbd> | Open Pick a date |
+| | <Kbd>Esc</Kbd> | Close the menu |
+| Pick a date | <Kbd>Tab</Kbd> / <Kbd>Shift+Tab</Kbd> | Move through the month arrows, the days, Time, the time field and the hours (while open), Quick times and Snooze, wrapping around. A ring shows where you are. |
+| | <Kbd>Enter</Kbd> | Snooze for the day and time picked (on the hours, picks the hour) |
+| | <Kbd>Space</Kbd> | Press what the keyboard is on: change the month, open or fold the hours, pick an hour, go back to Quick times |
+| | <Kbd>Esc</Kbd> or <Kbd>Backspace</Kbd> | Back to the list of times |
+| | PgUp / PgDn | The same day a month before or after |
+| The days | <Kbd>Left</Kbd> <Kbd>Right</Kbd> / <Kbd>Up</Kbd> <Kbd>Down</Kbd> | A day / a week before or after |
+| | Home / End | That week's Monday / Sunday |
+| The time field | type `9:30`, `21:00`, `4:45 PM` | The time, as you type it |
+| | <Kbd>Up</Kbd> / <Kbd>Down</Kbd> | The next / previous quarter hour |
+| | <Kbd>Enter</Kbd> | Snooze for it, if it reads as a time |
+| The hours | <Kbd>Left</Kbd> <Kbd>Right</Kbd> / <Kbd>Up</Kbd> <Kbd>Down</Kbd> | The hour before or after / a row up or down |
+| | <Kbd>Enter</Kbd> or <Kbd>Space</Kbd> | Pick it |
+
+The Snooze key can be changed in **Settings › Shortcuts**. The Gmail preset uses <Kbd>B</Kbd>. See [Change shortcuts and presets](/custom-shortcuts).
+
+<Accordion title="Does snoozing change anything on my mail server?">
+
+The conversation leaves the inbox, as with Done, so other apps see it out of the inbox. The time it comes back is kept by Nimbra on this computer, and Nimbra brings it back into the inbox when that time comes.
+
+</Accordion>
+
+<Accordion title="What if my computer is asleep or Nimbra is closed?">
+
+Nothing is lost. The next time Nimbra runs, everything that came due meanwhile comes back at once.
+
+</Accordion>
+
+<Accordion title="Can I snooze on my phone?">
+
+Yes, the mobile apps have their own snooze. See [Snooze and reminders on iOS](/ios/snooze-and-reminders) and [on Android](/android/snooze-and-reminders). A snooze set on one device is kept on that device.
+
+</Accordion>

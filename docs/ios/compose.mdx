@@ -1,0 +1,149 @@
+---
+title: "Writing and sending"
+description: "Write, reply and forward on iPhone and iPad: recipients, From addresses, formatting, attachments, signatures, drafts, Undo send and Send later."
+date: "2026-12-21"
+category: "Mail"
+categoryOrder: 2
+order: 3
+navIcon: "pen-line"
+---
+# Writing and sending
+
+Compose opens as a sheet over your mail. Write, format, attach photos and files, and send now, after a short Undo window, or later at a time you choose.
+
+## Starting a message
+
+- **New message**: the round Compose button beside the tab bar on iPhone, or <Kbd>Cmd+N</Kbd> on an iPad keyboard.
+- **Reply**, **Reply all**, **Forward** or **Forward as attachment** from a conversation (see [Reading mail](/ios/reading)).
+- A row in **Drafts** opens that draft.
+- A `mailto:` link in mail you read, or an unsubscribe by mail.
+
+## The fields
+
+| Field | Notes |
+|---|---|
+| **From** | The address it's sent from. See below. |
+| **To** | Recipients. |
+| **Cc**, **Bcc** | Hidden at first: tap **Cc Bcc** to show them. While both are empty, the arrow hides them again. |
+| **Subject** | |
+
+Tap a field's label to jump into it.
+
+### Recipients
+
+Each address becomes a chip with an **✕** to remove it. A comma, a semicolon, Return, or leaving the field finishes an address.
+
+As you type, **Suggestions** float under the field, best first. They come from people in your mail and, if you turned it on, Apple Contacts. Your own addresses and people already on the message are left out. Matching ignores accents, so "eva" finds "Éva".
+
+### From
+
+Tap **From** for a menu of your accounts (in the Space shown) with each one's extra addresses under it, and **Edit addresses…**.
+
+- A **reply** starts from the address the message was sent to.
+- A **new message** starts from the account you're looking at. In **All inboxes**, and for links from other apps, it starts from **Settings › Composing › Send new messages from**.
+- Gmail starts from your default "Send mail as" address in Gmail.
+
+Changing **From** also changes the signature to that address's. To add addresses, see [Settings reference](/ios/settings#addresses).
+
+## Formatting
+
+A Liquid Glass bar sits above the keyboard:
+
+| Button | What it does |
+|---|---|
+| **Attach** | **Photos** or **Files**. |
+| **Bold**, **Italic**, **Underline** | Formats the selection, or what you type next. |
+| **Bulleted list** | Starts or ends a list. |
+| **Link** | Adds a link to the selection. |
+| **Send later** | Schedules the message (see below). |
+
+A button is lit when its formatting is on where the cursor is.
+
+**Link** asks for an address: "Paste or type a link. An address becomes a mail link." Tap **Add**, or **Remove link** to take one off.
+
+## Attachments
+
+- **Photos**: up to 10 at a time. HEIC photos are sent as JPEG so everyone can open them.
+- **Files**: one or more from the Files app.
+
+A strip shows the files and the total, such as "3 files · 4.2 MB of 25 MB". Attachments can be **25 MB in total**. If what you pick would go over, nothing is added and Nimbra says "Attachments can be 25 MB in total."
+
+**Forward as attachment** attaches the latest message as an `.eml` file, exactly as received. Its size shows only after sending.
+
+## Signatures
+
+The default signature for the account (or for the address in **From**) shows under the message. Tap it for the signature menu:
+
+- Each of your signatures, with a check by the one in use.
+- **Reset to saved signature**, after you edited it in this message (it's marked "Edited").
+- **No signature**.
+- **New signature**: opens the editor; the new signature signs this message.
+
+Editing the signature in a message changes only that message. To manage signatures, see [Settings reference](/ios/settings#signatures).
+
+## Replies and quoted text
+
+Replies include the message you're answering. Tap **Show the quoted message** to see and edit it. To leave it out, turn off **Settings › Composing › Quote in replies**.
+
+With **Done after reply or forward** on (off by default), sending a reply or forward marks the conversation done. If you undo the send, the conversation stays.
+
+## Drafts
+
+- Nimbra saves a draft by itself once you pause typing.
+- Swiping the sheet down saves it to Drafts.
+- Tapping **✕** on a new message with something in it asks **Save this draft?** with **Save draft**, **Delete draft** and **Keep writing**.
+
+If you change the same draft on another device, Nimbra tells you while you write. For example: "This draft was deleted from another device. Keep writing to save it as a new draft." or "This message was already sent from another device. Keep writing to save your changes as a new draft."
+
+## Sending and Undo send
+
+Tap **Send** (the paper plane), or press <Kbd>Cmd+Enter</Kbd> on an iPad keyboard. A toast says "Sending…" with a bar that runs out and **Undo**. Tap **Undo** to bring the message back into Compose. When it's gone, Nimbra says "Message sent.".
+
+Choose how long you have in **Settings › Composing › Undo send**: **Off**, **5 seconds** (default), **10 seconds**, **20 seconds** or **30 seconds**.
+
+### Offline
+
+If you send while offline, Nimbra says "You're offline. It's sent when you're back." The message waits on the iPhone, and the Inbox shows how many are waiting. When you're back: "Back online. The waiting message was sent."
+
+<Callout type="note">
+
+If Nimbra can't tell whether a message already went out, it never sends it again by itself. It puts it in Drafts and says it may already be sent: check Sent before sending it again.
+
+</Callout>
+
+If an account was signed out, its waiting message isn't sent and Nimbra says so. Sign in again in **Settings**, then send it.
+
+## Send later
+
+<Steps>
+<Step title="Tap the clock">
+
+In the formatting bar, tap **Send later**. The sheet shows the message's subject.
+
+</Step>
+<Step title="Pick a time">
+
+Choose a quick time, or **Pick a date and time** for a calendar and a time, then **Send later**.
+
+</Step>
+<Step title="Done">
+
+Nimbra says "Scheduled for" the time you chose. The message waits in Drafts until then.
+
+</Step>
+</Steps>
+
+| Quick time | When |
+|---|---|
+| **In an hour** | An hour from now, on the minute. |
+| **This evening** | 18:00. Offered before 17:00. |
+| **Tomorrow morning** | 8:00 tomorrow. |
+| **Monday morning** | 8:00 next Monday, unless that's tomorrow. |
+
+<Callout type="warning">
+
+Nimbra sends it from this iPhone at that time, or as soon as iOS lets it run after. If your iPhone is off or offline at that time, the message goes out later. When messages go out in the background, Nimbra tells you: "A scheduled message was sent."
+
+</Callout>
+
+On the desktop app, see [Writing a message](/compose) and [Sending, Undo send and Send later](/sending).

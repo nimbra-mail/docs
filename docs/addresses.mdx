@@ -1,0 +1,112 @@
+---
+title: "Addresses and aliases"
+description: "Send from an alias, a shared address or another domain, and set the name your mail goes out with."
+date: "2026-12-21"
+category: "Write"
+categoryOrder: 5
+order: 5
+navIcon: "at-sign"
+---
+# Addresses and aliases
+
+An account can send from more addresses than its own: an alias, a shared address such as hello@, or another domain you own. Nimbra lists them under each account in the composer's **From** menu, picks the right one when you reply, and sends each with its own name and signature.
+
+## The From menu
+
+Click **From** at the top of the composer (tooltip "Send from another address"). The menu lists your accounts with their pictures and each account's addresses under it. **Edit addresses…** at the end opens **Settings › Composing › Addresses**.
+
+### Which address a message starts from
+
+| Message | Starts from |
+| --- | --- |
+| A reply | The address the message was sent to: the one in To, then Cc, then the address it was delivered to. |
+| A reply to mail sent to none of your addresses | The account's own address (on Gmail, the address Gmail starts new mail from). |
+| A new message or a forward | The account's own address, or on Gmail the address Gmail starts new mail from. |
+| A saved draft | The address it was saved with. |
+| An email link with `from=` | That address, if it is one of yours. See [Writing a message](/compose#email-links-from-other-apps). |
+
+On **All inboxes**, a new message is from the account set in **Settings › Composing › Send new messages from**.
+
+### Changing the address
+
+- Another address of the **same account**: the draft stays where it is, and the signature changes to that address's signature (unless you edited the signature in this message).
+- Another **account**: the message moves to that account, and its files move with it ("Moving the attachments…"). **Send** waits until they are there. In a reply, it is still a reply for the recipient; switching back puts it in the conversation again.
+
+Mail from any of your addresses shows as yours (Me, You), and your own addresses are never suggested as recipients.
+
+## Add an address
+
+<Steps>
+<Step title="Set it up with your provider first">
+    Your mail provider must know the address. Nimbra sends through the account's own server, and a server that doesn't know the address may refuse the message or send it from your own address. On Gmail and JMAP providers such as Fastmail, see the tabs below.
+</Step>
+<Step title="Open Settings › Composing › Addresses">
+    Pick the **Account** the address belongs to.
+</Step>
+<Step title="Type the address and your name">
+    Type the address, and the name mail from it goes out with in **Your name**.
+</Step>
+<Step title="Click Add">
+    The address shows in the list and in the composer's **From** menu.
+</Step>
+</Steps>
+
+Nimbra refuses an address that isn't one ("That is not an email address."), the account's own address ("That is the account's own address."), or one already in the list ("That address is already there."). **Remove address** takes one out.
+
+### How each kind of account works
+
+<Tabs>
+<TabContent title="Gmail">
+
+A Gmail account signed in with Google lists the addresses confirmed in Gmail's **Send mail as** by itself, and checks again every few minutes. They "come from Send mail as in Gmail and stay in step with it. Gmail sends from an address only once it has been confirmed there."
+
+- **Add an address** or **Open Gmail settings** takes you to Gmail to add one. "Gmail checks that it is yours first. Nimbra picks it up when it is ready."
+- The address Gmail starts new mail from is marked "New messages start from it, as in Gmail."
+- If an address has a reply-to address in Gmail, Settings shows "Replies go to …", and mail from it carries that reply-to.
+- Each address shows how Gmail sends it: **From Gmail** when Gmail sends it from its own servers, or **Via** followed by the outgoing server Gmail hands it to.
+- The name your mail goes out with is the one set in Gmail.
+
+<Callout type="warning">
+  An address on another domain that Gmail sends from its own servers carries a note: "Gmail sends it from its own servers, so some recipients may treat it as spam. In Gmail, send it through its own SMTP server, or add Gmail to its domain's SPF and DKIM."
+</Callout>
+
+</TabContent>
+<TabContent title="Fastmail and other JMAP">
+
+The list shows the addresses (identities) your provider has, marked "From Fastmail" (or your provider's name), plus any you add.
+
+"Add an address as an identity in your provider's settings first. Nimbra picks it up when it is ready, and sends from a typed one only when an identity covers it."
+
+</TabContent>
+<TabContent title="Microsoft and IMAP">
+
+Add any address you send from. "Set the address up with your mail provider first. Nimbra sends from it through this account's server, and a server that does not know it may refuse the message or send it from your own address."
+
+</TabContent>
+</Tabs>
+
+## Your name
+
+On Microsoft, IMAP and JMAP accounts, **Your name** is the name mail from that address goes out with, as in `John Smith <john@smith.com>`. Leave it empty to send the address alone. Gmail accounts use the name set in Gmail.
+
+## Signatures for each address
+
+Each address can start with its own signature, the account's default, or none. Set it under **Settings › Composing › Signatures by address**, which appears once an account has other addresses. See [Signatures](/signatures#signatures-by-address).
+
+## Send new messages from
+
+With two or more accounts turned on, **Settings › Composing › Send new messages from** chooses the account for new messages written on **All inboxes** and for email links from other apps. "On a single account, its own address is used." Replies always go out from the account the mail came to, unless you change **From**.
+
+## Questions
+
+<Accordion title="My alias doesn't show in the From menu">
+
+On Gmail, check that the address is confirmed under **Send mail as** in Gmail's settings. Nimbra checks again every few minutes. On Fastmail and other JMAP providers, add it as an identity first. On other accounts, add it in **Settings › Composing › Addresses**.
+
+</Accordion>
+
+<Accordion title="Recipients see my main address instead of the alias">
+
+Your provider's server doesn't know the alias, and replaced it. Set the alias up with your provider (as an alias or "send as" address), then send again.
+
+</Accordion>

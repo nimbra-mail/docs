@@ -1,0 +1,348 @@
+---
+title: "Troubleshooting"
+description: "Fixes for common problems, what Nimbra's messages mean, and how to get help."
+date: "2026-12-21"
+category: "Help"
+categoryOrder: 9
+order: 4
+navIcon: "life-buoy"
+---
+
+# Troubleshooting
+
+Most problems in Nimbra come from a sign-in a server stopped taking, a secret store that is waiting for you, or a mail service that asked Nimbra to slow down. Nimbra says which one, and often fixes it by itself. This page lists the messages you may see, what they mean, and what to do. If your problem isn't here, make a [diagnostics report](#diagnostics) and [ask for help](#getting-help).
+
+<Callout type="info">
+On Windows and Linux, the messages say "PC" or "computer" where a Mac says "Mac", and name Windows Credential Manager or the keyring where a Mac names the Keychain.
+</Callout>
+
+## Adding an account
+
+<Accordion title="Gmail: “Use an app password from your Google Account, not your Google password.”">
+
+Gmail added in Nimbra signs in with an app password, a 16-letter password Google makes for one app. Your normal Google password doesn't work. Click **Make an app password**, make one, and paste it in. App passwords need 2-Step Verification on your Google Account.
+
+If Google doesn't offer app passwords, your account may be a work or school account whose admin blocks them, or use Advanced Protection or security keys only. Such an account can't be added until Google finishes reviewing Nimbra. See [Add your accounts](/add-accounts).
+
+</Accordion>
+
+<Accordion title="iCloud: “iCloud takes only an app-specific password here”">
+
+iCloud doesn't take your Apple Account password in mail apps. Click **Make an app-specific password** (it opens account.apple.com), make one under Sign-In and Security, and paste it in.
+
+If your iCloud address is on your own domain, Nimbra asks for your iCloud address (ending in @icloud.com, @me.com or @mac.com) as the **User name**. Type it, with the app-specific password.
+
+</Accordion>
+
+<Accordion title="Yahoo or AOL: the password is refused">
+
+Yahoo and AOL take only an app password in mail apps. Nimbra asks for one and offers **Step by step** instructions. Make an app password in your Yahoo or AOL account security settings and paste it in.
+
+</Accordion>
+
+<Accordion title="“The incoming (IMAP) server did not take that password.”">
+
+The server refused the password. Check that:
+
+- you typed the password correctly,
+- IMAP is turned on for the account (some providers have a switch for it),
+- with two-step sign-in, you used an app password, not your normal password.
+
+If the server gave a reason, Nimbra shows it after "It said:". The same message for the outgoing (SMTP) server means the server refused the login for sending. If your provider uses a separate login for sending, turn on **Use a different login for the outgoing server (SMTP)** and type it.
+
+</Accordion>
+
+<Accordion title="“Nimbra could not find this account's servers. Check them above.”">
+
+Nimbra looked up your address's servers and found nothing, so it guessed. Find the incoming (IMAP) and outgoing (SMTP) server names, ports and security in your provider's help pages and type them in. Usual ports are 993 (SSL/TLS) or 143 (STARTTLS) for IMAP, and 465 (SSL/TLS) or 587 (STARTTLS) for SMTP.
+
+</Accordion>
+
+<Accordion title="“The incoming (IMAP) server could not be reached. Check its name and port.”">
+
+Nimbra couldn't connect to the server. Check the server name and port, and that your connection works. "The server could not be reached. Check the connection and try again." means Nimbra couldn't reach anything: check your internet connection.
+
+</Accordion>
+
+<Accordion title="“The incoming (IMAP) server's certificate is for another name”">
+
+The server's certificate names another host, which is common with shared hosting. Click **Use** with that name to put it in the server field. Nimbra checks the certificate as usual.
+
+</Accordion>
+
+<Accordion title="Proton Mail Bridge: “has a certificate of its own”">
+
+Proton Mail Bridge runs a mail server on your own computer with its own certificate. If you set up Bridge, compare the SHA-256 fingerprint Nimbra shows with the one in Bridge, then click **Trust this certificate**. Nimbra trusts it for that server only, and only for servers on your own computer.
+
+</Accordion>
+
+<Accordion title="A provider “needs its own sign-in, which Nimbra does not have yet”">
+
+This provider only allows its own sign-in page, which Nimbra doesn't support for it yet. If the provider offers app passwords, make one and use it.
+
+</Accordion>
+
+<Accordion title="Fastmail or another JMAP server">
+
+- "Paste the API token." Fastmail signs in with an API token. Click **Make an API token**, give it access to Mail and to Email submission, and paste it in.
+- "Nimbra could not find a JMAP server for this address." Check the address, or add it under **Another address** with a password over IMAP.
+
+</Accordion>
+
+<Accordion title="“That account is already in Nimbra.”">
+
+The address is already added. If it is turned off, turn it on in **Settings › Accounts**. "That address is already in Nimbra, with Google." means it was added with Google sign-in.
+
+</Accordion>
+
+<Accordion title="Microsoft: “Microsoft's mail server could not be reached.”">
+
+You signed in on Microsoft's page, but Nimbra couldn't reach Microsoft's mail server afterwards. Check your connection and try again.
+
+</Accordion>
+
+## Signing in again
+
+When a sign-in stops working, Nimbra shows a banner or screen with **Sign in again**. Nothing is deleted while it waits.
+
+| Message | What to do |
+|---|---|
+| Microsoft ended this account's sign-in. Nimbra opens Microsoft in your browser to sign in again. | Click **Sign in again** and finish in your browser. |
+| Your Microsoft sign-in expired. Sign in again to continue. | The same. |
+| Your Google sign-in expired. Connect again to continue. | Click **Sign in again** and sign in with the same Google account. |
+| Google stopped taking this account's app password. Sign in again with a new one. | Make a new app password at Google and sign in with it. This happens when you change your Google password or revoke the app password. |
+| The mail server stopped taking this account's password. Sign in again, or use an app password if the account has two-step sign-in. | Sign in with the current password or an app password. |
+| The server stopped taking this account's API token. Sign in again with a new one. | Make a new token (for Fastmail, in its settings) and sign in. |
+| The sign-in for … expired. Switch to it to connect again. | Another account needs you. Switch to it to see its **Sign in again**. |
+
+While Nimbra waits on your browser, it shows **Waiting for Microsoft** or **Waiting for Google**: finish signing in in your browser, then come back. If you picked another Google account in the browser, Nimbra says "Sign in to the other account in your browser." and saves nothing. Sign in with the account you are fixing.
+
+After a refused sign-in, Nimbra tries less often in the background (from every 10 minutes up to every hour) until you sign in again. See [Manage accounts](/manage-accounts).
+
+## Keychain and keyring
+
+<Accordion title="“Waiting for the Keychain” (or Credential Manager, or the keyring)">
+
+Nimbra needs your secret store to read its key and your sign-ins, and the system is asking you for your password or permission, perhaps behind another window. Look for the prompt and allow it. Nimbra carries on as soon as it has an answer.
+
+</Accordion>
+
+<Accordion title="“Nimbra could not read your sign-in”">
+
+You declined the prompt, or the secret store refused. Nothing was deleted and you are still signed in. Try again, and allow access when asked.
+
+</Accordion>
+
+<Accordion title="“Nimbra could not open what it keeps on this Mac. Nothing was deleted.”">
+
+Nimbra couldn't read the key to its encrypted store. Allow Keychain, Credential Manager or keyring access and reopen Nimbra. Your mail is still there.
+
+</Accordion>
+
+<Accordion title="Linux: “the keyring didn't start”">
+
+No keyring that offers the Secret Service is running. Install or start one, such as GNOME Keyring, KWallet or KeePassXC, then try again. If you log in without a password, the desktop asks you to set a keyring password the first time. See [Linux notes](/linux#the-keyring).
+
+</Accordion>
+
+<Accordion title="macOS: “Nimbra can't keep your unsent mail: it can't read its Keychain key.”">
+
+You quit while mail was waiting to go out, and Nimbra can't save it because it can't read its key. Quitting is put off once. Allow Keychain access and let the mail send, or quit again within 20 seconds to quit anyway and lose it.
+
+</Accordion>
+
+## Loading and sync
+
+<Accordion title="“Fetching your inbox” takes a long time">
+
+The first load of a large mailbox can take some minutes. After 15 seconds Nimbra says why:
+
+- "The mail server is taking a while to answer…" Nimbra keeps trying by itself.
+- "The mail service asked Nimbra to slow down for a moment…" It keeps trying by itself.
+
+Nothing is needed from you. If a server stays slow for 20 minutes, Nimbra shows **Something went wrong** with **Try again**.
+
+</Accordion>
+
+<Accordion title="“Sync paused for … : mail service limit reached”">
+
+Your mail service (often Gmail) said Nimbra asked for too much at once. Nimbra waits, then retries by itself: 1, 2, 4, 8 and then 15 minutes when it happens again in a row. The card counts down to the next try. You may also get a **Sync paused** notification the first time. See [Sync and offline](/sync-and-offline).
+
+</Accordion>
+
+<Accordion title="Downloading mail stops: “Daily download limit reached”">
+
+For Gmail added with an app password, Nimbra downloads at most about 2 GB a day so Google never locks the account out of IMAP. It carries on the next day, at the time shown. Other reasons it pauses: "You're offline", "Signed out. Sign in again to continue", "The server asked to slow down" and "The server isn't responding". Each says when it tries again.
+
+</Accordion>
+
+<Accordion title="“The mail server took too long to answer. Reload to try again.”">
+
+A mailbox took over a minute to load. Press <Kbd>Mod+R</Kbd> or click the sidebar's check for mail button to try again.
+
+</Accordion>
+
+<Accordion title="New mail arrives late">
+
+- Check **Settings › General › Check for new mail** (10 s to 5 min, 30 s by default).
+- Gmail signed in with Google is checked at that interval; IMAP accounts (including Gmail with an app password and Microsoft) and Fastmail get new mail in the inbox at once.
+- Accounts you aren't looking at are checked at the interval.
+- Use **File › Check for Mail** (<Kbd>Mod+R</Kbd>) or the tray's **Check for Mail** to check now and reconnect.
+
+</Accordion>
+
+<Accordion title="“Offline” with actions waiting">
+
+Changes you made while offline are kept and sent when the connection is back. Click the **Offline** pill to open **Actions**, where you can see, cancel or retry them. "One change could not be made on the server" means the server refused a change several times; the conversation goes back where it was.
+
+</Accordion>
+
+## Sending
+
+| Message | What it means |
+|---|---|
+| You're offline. The message will be sent when the connection is back. | It is queued and goes out by itself. |
+| You're offline, and the message can't be kept on this Mac. Don't quit until it has been sent. | Keep Nimbra open until you are back online. |
+| The mail server is busy. The message will be sent in a moment. | It retries by itself. |
+| "…" will be sent when you next open its account. | Switch to that account. |
+| "…" may already be sent: check Sent before sending it again. | Nimbra never sends a message twice by itself. Look in Sent first. |
+| … It is in Drafts. / It is kept on this Mac. | Sending failed; the message is safe there. Open it and send again. |
+| … It could not be saved anywhere, so quitting loses it. | Keep Nimbra open and try sending again. |
+| Attachments can be 25 MB in total. | Remove some attachments, or share large files by link. |
+| That account is not connected. Try again in a moment. | Wait for the account to connect, then send. |
+| Sign in to Microsoft again to send this account's mail: its organization has turned off sending over SMTP. | Click **Sign in again**. Nimbra then sends through Microsoft instead. |
+| Scheduled for … Keep Nimbra open to send it. | Send later needs Nimbra running at that time. |
+
+See [Sending, Undo send and Send later](/sending).
+
+## S/MIME
+
+<Accordion title="“Can't decrypt” on an encrypted message">
+
+The message is encrypted for a certificate that isn't on this computer. Import it in **Settings › Accounts**, on the account's page under **S/MIME**. See [S/MIME](/smime).
+
+</Accordion>
+
+<Accordion title="“Signature not verified”">
+
+The signature is valid, but its certificate comes from an authority your computer doesn't trust. If you know the sender's organization, add its root certificate to your system.
+
+</Accordion>
+
+<Accordion title="“Can't encrypt for … : there is no certificate for them yet.”">
+
+Nimbra gets a recipient's certificate when they send you signed mail. Ask them for a signed message, or send without encryption.
+
+</Accordion>
+
+## Notifications
+
+<Accordion title="No notifications on a Mac">
+
+Open **Settings › Notifications**. Under **Notify me about new mail**, a guide shows what macOS allows:
+
+- **Request permission** asks macOS. Choose Allow.
+- If notifications are off for Nimbra, click **Open System Settings** and turn on **Allow Notifications**, then **Check again**.
+- If banners are off, choose **Banners** or **Alerts** for Nimbra in System Settings.
+- Click **Send test** to send a test banner without using your mail. If you didn't see it, check whether Focus is silencing Nimbra in Control Center.
+
+"Open Nimbra.app to set up notifications." means Nimbra isn't running from its app in Applications.
+
+</Accordion>
+
+<Accordion title="No notifications on Windows or Linux">
+
+- On Windows, if Settings says "Turned off for Nimbra in Settings › System › Notifications.", turn Nimbra back on there.
+- Check that the account and its Space aren't muted in **Settings › Notifications**.
+- Mail that is already unread when Nimbra first looks, and mail in Spam, Trash, Sent, Drafts, Archive or shared mailboxes, never notifies.
+
+See [Notifications](/notifications).
+
+</Accordion>
+
+<Accordion title="“Could not archive the message.” from a notification">
+
+The notification's button waited two minutes for the account to connect and gave up. Open Nimbra and do it from there.
+
+</Accordion>
+
+## The app
+
+<Accordion title="Closing the window quits Nimbra on Linux">
+
+Your desktop has no tray (plain GNOME), so Nimbra can't keep running in the background. Install the AppIndicator extension. See [Linux notes](/linux#the-tray).
+
+</Accordion>
+
+<Accordion title="Linux: emails show only in reader view">
+
+Nimbra's email view runs in a sandbox that needs `bubblewrap` and `xdg-dbus-proxy`. Without them, Nimbra uses its reader view and a plain editor. Install both and restart Nimbra. See [Linux notes](/linux#the-email-view).
+
+</Accordion>
+
+<Accordion title="“This email link is not valid.” or “Finish or close the message you are writing”">
+
+The first means the `mailto:` link is broken. The second means you are writing a message already: send or close it, then open the link again. See [Desktop integration](/desktop-integration).
+
+</Accordion>
+
+<Accordion title="Open at login doesn't work on a Mac">
+
+It needs macOS 13 or later and Nimbra.app. If macOS refused, check **System Settings › General › Login Items** and allow Nimbra.
+
+</Accordion>
+
+<Accordion title="An update fails">
+
+See [Updates](/updates#when-an-update-fails) for each reason. On Arch, Nimbra never updates itself: use `sudo pacman -Syu`.
+
+</Accordion>
+
+## Diagnostics
+
+A diagnostics report helps when something doesn't work, such as an account that doesn't finish loading. Open it from **Settings › Diagnostics**, the **Diagnostics** link in **Settings › About**, or **Help › Diagnostics…** on a Mac.
+
+The report is made on your computer and goes nowhere until you send or copy it. It holds:
+
+- your Nimbra and system versions,
+- the mailbox on screen and its state,
+- each account by kind only, never its address,
+- how far each account's mail has downloaded,
+- what is waiting to go out,
+- the last 400 lines of Nimbra's log.
+
+Addresses, passwords and sign-ins are hidden, your home folder shows as `~`, and none of your mail is in it.
+
+| Button | What it does |
+|---|---|
+| **Email to support** | Opens a message to Nimbra's support in the main window, with the report attached as `nimbra-diagnostics.txt`. Add what happened, then send it. It is never sent by itself. |
+| **Copy** | Copies the report, to paste in an email or a GitHub issue. |
+| **Show log file** | Shows `nimbra.log` in Finder or File Explorer, or opens its folder on Linux. |
+| **Refresh** | Makes the report again. |
+
+**Email to support** needs an account to send from and no message already open; otherwise use **Copy**.
+
+### The log
+
+Nimbra writes what it does to `nimbra.log`, about 2 MB, and keeps the one before as `nimbra.old.log`. It never holds mail, passwords or tokens.
+
+| System | Log folder |
+|---|---|
+| macOS | `~/Library/Logs/Nimbra` |
+| Windows | `%LOCALAPPDATA%\Nimbra\Cache` |
+| Linux | `~/.cache/nimbra` |
+
+## Getting help
+
+<Columns cols={2}>
+<Card title="Report a problem" icon="bug" href="https://github.com/nimbra-mail/desktop/issues">
+    Open an issue on GitHub. Add your diagnostics report.
+</Card>
+<Card title="Email support" icon="mail" href="mailto:info@nimbra.me">
+    Write to info@nimbra.me, or use Email to support in Diagnostics.
+</Card>
+</Columns>
+
+On a Mac, **Help › Report a Problem…** (<Kbd>Cmd+Option+Shift+I</Kbd>), and on Windows and Linux <Kbd>Ctrl+Alt+Shift+I</Kbd>, open a new GitHub issue with only your Nimbra and system versions filled in. Nothing is sent until you submit it. Describe what happened, what you expected and the steps to make it happen.
+
+For app passwords, step-by-step help for each provider is on [nimbra.me/help/app-passwords](https://nimbra.me/help/app-passwords). News and downloads are on [nimbra.me](https://nimbra.me).

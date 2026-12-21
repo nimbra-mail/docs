@@ -1,0 +1,89 @@
+---
+title: "Privacy and security"
+description: "What Nimbra on iPhone and iPad keeps on your device, what leaves it, and the choices you have."
+date: "2026-12-21"
+category: "Settings"
+categoryOrder: 3
+order: 3
+navIcon: "shield"
+---
+# Privacy and security
+
+Nimbra is private by default. Your mail comes straight from your provider to your iPhone, is stored there encrypted, and isn't sent anywhere else. No ads, no tracking. This page explains what stays on the device, what leaves it, and the settings that control it.
+
+## On your device
+
+| What | How it's kept |
+|---|---|
+| **Mail** | In an encrypted store on the iPhone, locked with a key kept only in your Keychain. It is left out of iCloud and device backups. |
+| **Passwords and sign-ins** | In the Keychain, on this device only, never synced and never written to a file. |
+| **Sender pictures** | Encrypted on the iPhone. |
+| **Snoozes, blocked senders, address suggestions** | On the iPhone, with your mail. |
+
+Mail is fetched straight from Gmail, Microsoft or your mail server. There's no Nimbra server in between.
+
+Settings › **Privacy & Security** sums it up:
+
+- **Encrypted on this iPhone**: "Mail is locked with a key kept only in your Keychain."
+- **Sign-ins in the Keychain**: "Passwords and sign-ins are never written to a file."
+- **Only what it needs**: "Nimbra asks to read, organize and send. Deleting forever asks once."
+- **Mail is shown safely**: "Scripts never run and web links open outside Nimbra. Remote images, which can tell senders you opened their mail, are your choice in Settings › Appearance."
+
+## Mail is shown safely
+
+- Scripts in mail never run.
+- The view that shows a message loads nothing from the web on its own. Remote images come only through Nimbra, and only when you allow them.
+- Tracking pixels are never loaded.
+- Tapping a link shows the real address first, with look-alike domains revealed, and opens it outside Nimbra.
+
+See [Reading mail](/ios/reading#remote-images) for the image settings.
+
+## What leaves your device
+
+| What | Goes to | When |
+|---|---|---|
+| Your mail traffic | Your provider only | Always. Connections are encrypted, with post-quantum protection where the server supports it. |
+| A wake-up signal | Nimbra's push server and Apple | For Gmail and Microsoft with notifications on. Never mail. See [Notifications](/ios/notifications#how-push-works-and-what-the-push-server-sees). |
+| Picture lookups | The sources you switch on | See [Profile pictures](/ios/settings#profile-pictures). Lookups go through an encrypted DNS service. |
+| One usage count | Nimbra | Each time Nimbra opens, unless you turn it off. |
+
+### Gmail permissions
+
+Nimbra asks Google to read, organize and send your mail. Deleting mail for good (**Delete forever**, **Empty Trash**, **Empty Spam**) needs Google's full mail access, so Nimbra asks for it once, the first time you do it, and deletes nothing until you allow it.
+
+## Anonymous usage counts
+
+**Settings › Privacy & Security › Anonymous usage counts** (on by default): "Each time Nimbra opens it sends one count with the app and iOS versions: no ID, no address, nothing about your mail. It tells us how many people use Nimbra."
+
+The count carries whether it's the first today, the app version and the iOS version. It has no lasting identifier and no location. Nothing is sent while you're offline. Turn the switch off to send nothing.
+
+## Apple Contacts
+
+**Settings › Privacy & Security › Apple Contacts** is off until you turn it on; iOS asks for permission then. With it on, Nimbra "Suggests addresses, finds people in search and shows their photos, from the contacts on this iPhone. Nothing is sent anywhere."
+
+- With limited access, Nimbra reads only the contacts you chose. **Choose contacts** adds more.
+- If Nimbra isn't allowed, **Open Settings** takes you to the iPhone's settings to allow it.
+
+Removing your last account turns Apple Contacts off.
+
+## Clearing what's on your iPhone
+
+| Action | Where | What it does |
+|---|---|---|
+| **Clear this account's mail** | An account's page in Settings | Frees the space one account uses. It stays signed in. |
+| **Clear mail kept on this iPhone** | **Settings › Privacy & Security** | Deletes Nimbra's copy of all your mail, with snoozes and reminders, blocked senders, address suggestions, profile pictures and messages waiting to send. Turns Apple Contacts off. |
+| **Remove account** | An account's page in Settings | Signs out and deletes the account's mail from this iPhone. Push for it stops first. |
+
+Your mail on the server is never touched by any of these. It downloads again as needed.
+
+<Callout type="note">
+
+Nimbra has no lock of its own. Your mail is protected by your iPhone's passcode and the encryption above.
+
+</Callout>
+
+## Settings backups
+
+A settings backup (**Settings › Backup › Export…**) has no passwords, sign-ins or mail, but it is not encrypted and does contain your addresses and signatures. Keep it somewhere safe. See [Settings reference](/ios/settings#backup).
+
+On the desktop app, see [Privacy and security](/privacy-and-security).

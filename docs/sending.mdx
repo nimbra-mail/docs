@@ -1,0 +1,191 @@
+---
+title: "Sending, Undo send and Send later"
+description: "Send a message, take it back within seconds, send while offline, and schedule mail for later."
+date: "2026-12-21"
+category: "Write"
+categoryOrder: 5
+order: 4
+navIcon: "send"
+---
+# Sending, Undo send and Send later
+
+Press **Send** and Nimbra holds the message for a few seconds so you can take it back, then hands it to your mail server. If you're offline, it keeps the message safely on your computer and sends it when the connection returns. **Send later** sends a message at the time you pick.
+
+## Send a message
+
+Click **Send** or press <Kbd>Mod+Enter</Kbd>.
+
+Before anything goes out, Nimbra checks, in this order:
+
+1. Files are not still moving to a new **From** account ("The attachments are still moving to the account you picked. Try again in a moment.").
+2. The message is not empty ("Write a subject or a message first.").
+3. Attachments and pictures come to 25 MB or less ("Attachments can be 25 MB in total.").
+4. The recipients' addresses are valid.
+5. The [attachment reminder](/attachments-and-drafts#the-attachment-reminder), if you mention a file and none is attached.
+6. [S/MIME](/smime) is ready, if the message is to be signed or encrypted.
+7. The account is connected ("That account is not connected. Try again in a moment.").
+
+## Undo send
+
+After you press **Send**, a **Sending…** pill appears. A bar fills while you can still take the message back.
+
+- Click **Undo** on the pill, or press <Kbd>Z</Kbd> or <Kbd>Mod+Z</Kbd>. The message comes back into the composer, as you left it.
+- Click **Send now** (the paper plane after **Undo**) to send it at once and skip the rest of the wait.
+
+When the wait is over, the pill says **Sent**.
+
+### How long to wait
+
+Choose the wait in **Settings › Composing › Undo send**:
+
+| Choice | Wait |
+| --- | --- |
+| **Off** | None: the message goes at once and can't be undone. |
+| **5 s** | The default. |
+| **10 s** | Ten seconds. |
+| **20 s** | Twenty seconds. |
+| **30 s** | Thirty seconds. |
+
+<Callout type="note">
+  With **Mark done after replying or forwarding** on, the conversation leaves the inbox only once the reply has really been sent. An undone send leaves it where it is.
+</Callout>
+
+## Sending is safe, even if you quit
+
+From the moment you press Send until the server has the message, Nimbra keeps it encrypted on your computer.
+
+- If you quit during the Undo wait, Nimbra sends the message first.
+- If it couldn't leave, it is sent the next time that account connects: "… will be sent when you next open its account."
+
+## Sending while offline
+
+You can write and send without a connection.
+
+- When you're offline, Nimbra says "You're offline. The message will be sent when the connection is back." The message is kept, encrypted, on your computer.
+- If it can't be kept on your computer, Nimbra warns you: "You're offline, and the message can't be kept on this Mac. Don't quit until it has been sent."
+- The sidebar's **Offline** pill counts what is waiting, such as "Offline · 2 actions waiting".
+- **Actions** (the pill beside **All** and **Unread**) lists messages waiting to be sent as one **Send** row per account, with a count. There is nothing to press: they go by themselves.
+
+When the connection is back, Nimbra sends what was waiting and tells you: "Back online. 2 waiting messages were sent." See [Sync and offline](/sync-and-offline).
+
+### When the server is busy
+
+If the mail server can't take the message right now, Nimbra says "The mail server is busy. The message will be sent in a moment." and tries again every 15 seconds by itself.
+
+### When a message can't be sent
+
+If a message fails, Nimbra tells you what happened and where the message is now:
+
+| First part | Means |
+| --- | --- |
+| "… may already be sent: check Sent before sending it again." | The server may have taken it. Look in Sent before sending again. |
+| "… was not sent." | It did not go out. |
+| "… was not sent: the forwarded message is no longer on the server, so its attachments were removed." | A forward lost its files because the original was moved or deleted. |
+| "Not sent: …" | The server's own explanation follows. |
+
+| Then | Means |
+| --- | --- |
+| "It is in Drafts." | Open it from Drafts to try again. |
+| "It is kept on this Mac." (PC, computer) | It is safe on your computer. |
+| "It could not be saved anywhere, so quitting loses it." | Keep Nimbra open and try again, or copy the text somewhere. |
+
+## Send later
+
+**Send later** sends a message at a time you choose. It uses the same menu as [Snooze](/snooze-and-reminders).
+
+<Steps>
+<Step title="Write the message">
+    Write it as usual, with its recipients and subject.
+</Step>
+<Step title="Open Send later">
+    Click **Send later** beside **Send** (tooltip "Sent from this Mac while Nimbra is running"), or press <Kbd>Mod+Shift+Enter</Kbd>.
+</Step>
+<Step title="Pick a time">
+    Pick one of the quick times, or **Pick a date** for any day and time.
+</Step>
+<Step title="Done">
+    Nimbra saves the draft and schedules it: "Scheduled for … Keep Nimbra open to send it." Click **View** in the notice to open **Scheduled**.
+</Step>
+</Steps>
+
+### Quick times
+
+| Choice | Sends |
+| --- | --- |
+| **In an hour** | One hour from now, on the minute. |
+| **This evening** | Today at 18:00. Offered only before 17:00. |
+| **Tomorrow morning** | Tomorrow at 8:00. |
+| **Monday morning** | Next Monday at 8:00. Not offered on Sundays, when Tomorrow morning is already Monday. |
+| **Pick a date** | A calendar and a **Time** field ("Any time, like 4:45 PM"). Click **Schedule**. A time in the past is refused. |
+
+The menu works fully from the keyboard: arrow keys to move, <Kbd>Enter</Kbd> to choose, <Kbd>Esc</Kbd> to close.
+
+### Scheduled mail is sent by this computer
+
+<Callout type="warning">
+  Send later is done by Nimbra on this computer, not by your mail server. A scheduled message goes out only while Nimbra is running. One that comes due while Nimbra is closed is sent the next time you open it.
+</Callout>
+
+Schedules are kept on this computer, with each account's mail. Your other devices see the message as a draft in Drafts until it is sent.
+
+## The Scheduled mailbox
+
+**Scheduled** sits under **Snoozed** in the sidebar, and only while something is waiting to be sent. Under **All inboxes** it shows every account's scheduled mail. Go there with <Kbd>G</Kbd> then <Kbd>L</Kbd>.
+
+Each row shows when it sends ("Sends Mon 9:00 AM") and who it goes to ("To: Ana, Ben"), soonest first. When nothing is scheduled, it says "Messages you Send later wait here until they go."
+
+Open a scheduled message to act on it:
+
+| Button | Key | Does |
+| --- | --- | --- |
+| **Send now** | <Kbd>Mod+Shift+S</Kbd> | Sends it right away. |
+| **Change time** | <Kbd>H</Kbd> | Opens the same menu to pick a new time. Its button reads **Reschedule**. |
+| **Cancel schedule** | <Kbd>Backspace</Kbd> | Stops the schedule. The message stays in Drafts, unsent. <Kbd>Z</Kbd> undoes. |
+
+You can also edit a scheduled message from **Drafts**: your edits keep its time, and **Send** in the composer sends it now. Deleting the draft ends its schedule. When the last scheduled message is sent or cancelled, **Scheduled** leaves the sidebar.
+
+### Notices
+
+| Notice | Means |
+| --- | --- |
+| "Scheduled message sent: …" | It went out at its time. |
+| "… was not sent. It stays scheduled, and is tried again at its time." | Sending failed; Nimbra keeps the schedule. |
+| "… is no longer in Drafts: check Sent to see if it went out." | The draft was sent or deleted elsewhere. |
+| "… was not scheduled. It is in Drafts." | The schedule couldn't be set. |
+| "Schedule cancelled. It is in Drafts." | You cancelled it. |
+| "Rescheduled for …" | You changed its time. |
+| "This account is not connected right now." | Try again once the account connects. |
+
+## Shortcuts
+
+| Action | Key |
+| --- | --- |
+| Send | <Kbd>Mod+Enter</Kbd> |
+| Send later | <Kbd>Mod+Shift+Enter</Kbd> |
+| Undo send | <Kbd>Z</Kbd> or <Kbd>Mod+Z</Kbd> |
+| Go to Scheduled | <Kbd>G</Kbd> then <Kbd>L</Kbd> |
+| Send a scheduled message now | <Kbd>Mod+Shift+S</Kbd> |
+| Change time | <Kbd>H</Kbd> |
+| Cancel schedule | <Kbd>Backspace</Kbd> |
+
+Send, Send later, Undo, Go to Scheduled and Send a scheduled message now can be changed in **Settings › Shortcuts**. See [Keyboard shortcuts](/keyboard-shortcuts).
+
+## Questions
+
+<Accordion title="Does Send later work if my computer is asleep or Nimbra is closed?">
+
+No. The message is sent by Nimbra on this computer. If it comes due while Nimbra is closed, it is sent when you next open Nimbra. Keep Nimbra running for mail to go out on time. Closing its window doesn't quit it on a Mac, or on Windows and Linux while it stays in the tray (see [Desktop integration](/desktop-integration)).
+
+</Accordion>
+
+<Accordion title="Can I see scheduled mail on my phone?">
+
+Your other devices see a scheduled message as a draft in Drafts. The schedule itself lives on the computer that set it, and only that computer sends it.
+
+</Accordion>
+
+<Accordion title="Can I request a read receipt or set a priority?">
+
+No. Nimbra doesn't send read receipts or mark messages with a priority.
+
+</Accordion>

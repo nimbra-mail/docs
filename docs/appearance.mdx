@@ -1,0 +1,280 @@
+---
+title: "Appearance"
+description: "Make Nimbra look the way you like: theme, colours, sizes, the message list, Inbox Zero and the app icon."
+date: "2026-12-21"
+category: "Customise"
+categoryOrder: 7
+order: 1
+categoryIcon: "paintbrush"
+navIcon: "palette"
+---
+# Appearance
+
+Nimbra looks calm out of the box, and almost everything about its look can be changed: light or dark, seven sets of colours or your own, how big the interface and your emails' text are, how the message list is laid out, what Inbox Zero shows, and on a Mac, the app's icon. Most of it lives in **Settings › Appearance** (<Kbd>Mod+,</Kbd>, then **Appearance**), and every change shows at once.
+
+<img className="light-only" src="/images/desktop-light.png" alt="Nimbra's main window in the light theme" />
+<img className="dark-only" src="/images/desktop-dark.png" alt="Nimbra's main window in the dark theme" />
+
+## Theme
+
+**Theme** has three choices:
+
+| Choice | What it does |
+|---|---|
+| **System** (default) | Follows your system's light or dark appearance, and switches when it does |
+| **Light** | Always light |
+| **Dark** | Always dark |
+
+Quicker ways to switch:
+
+- Press <Kbd>Mod+Shift+L</Kbd> (**Switch light and dark**), or choose it in the [command palette](/command-palette). If the look you switch to matches your system's, Nimbra goes back to **System**.
+- On a Mac, **View › Appearance › System**, **Light** or **Dark** in the menu bar. A check mark shows the one in use.
+
+### Emails in the dark theme
+
+**Darken emails in dark theme** (on by default, under Theme) shows emails dark to match the window. Pictures keep their colours. Turn it off to see every email light, as it was sent.
+
+To see a single email light while the rest stay dark, open that message's ⋯ menu and use **Appearance**. Printed pages are always light. More in [Remote images and dark emails](/remote-images).
+
+## Colours
+
+**Colors** offers seven sets. Each has its own light and dark colours for the background, sidebar, text and accent.
+
+- **Nimbra** (default)
+- **Mono**
+- **One**
+- **Nord**
+- **JetBrains**
+- **Meridian**
+- **Custom**
+
+### Make your own colours
+
+Choose **Custom** to pick every colour yourself. The first time, Custom starts from the colours you had on screen.
+
+<Steps>
+<Step title="Start from a set">
+
+**Start from** copies a set's light and dark colours so you can change them from there. Open **Choose…** and pick one of the six sets.
+
+</Step>
+<Step title="Pick light or dark">
+
+**Editing** switches between **Light** and **Dark**: the light and dark themes each have their own colours.
+
+</Step>
+<Step title="Change a colour">
+
+Click a colour role, then type a hex colour (such as `#7C5CFF`) or pick one of the swatches under the field.
+
+</Step>
+</Steps>
+
+The colour roles:
+
+| Role | What it colours |
+|---|---|
+| **Background** | Behind the message list and the conversation |
+| **Text** | Text |
+| **Sidebar** | The sidebar's background |
+| **Sidebar text** | The sidebar's words and plain icons. If you leave it unset, it takes the Text colour |
+| **Accent** | What is selected, links, and where the gradient of buttons starts |
+| **Gradient end** | Where that gradient ends (buttons, the loading bar) |
+| **Delete & alerts** | Delete and alerts |
+| **Stars & reminders** | Stars and snooze times |
+| **Done** | Done |
+
+**Sidebar icons** chooses **Multicolor** (folders and labels each in their own colour) or **One color** (all in the sidebar text's colour). With One color, the Move to and Labels menus match.
+
+If a colour makes text hard to read on its background, Custom warns: "Some text may be hard to read on its background".
+
+<Callout type="note">
+
+There is no separate accent picker. To change the accent, choose **Custom** and set **Accent** and **Gradient end**. Accounts, Spaces and labels have colours of their own: see [Manage accounts](/manage-accounts), [Spaces](/spaces) and [Labels and folders](/labels-and-folders).
+
+</Callout>
+
+## Sizes
+
+Nimbra has two separate sizes: one for the whole interface, one for the text of your emails.
+
+### Interface size
+
+**Interface size** scales everything in Nimbra's windows: sidebar, list, buttons and Settings.
+
+- Choices: **90%**, **100%** (default), **110%**, **125%**, **150%** and **175%**. Only the sizes the main window fits on your screen are offered, and the window grows to fit a bigger size.
+- Keys: <Kbd>Mod+Alt+=</Kbd> to zoom in, <Kbd>Mod+Alt+-</Kbd> to zoom out, <Kbd>Mod+Alt+0</Kbd> for 100%.
+- On a Mac: **View › Zoom In**, **Zoom Out** and **Actual Size**.
+
+### Mail text size
+
+**Mail text size** changes only the text of your emails and of the message you are writing. The rest of the window stays as it is.
+
+| Size | Points |
+|---|---|
+| Small | 13.5 |
+| **Default** | 15 |
+| Medium | 16 |
+| Large | 17 |
+| Extra large | 19 |
+| Huge | 21 |
+| Largest | 24 |
+
+Ways to change it:
+
+- The slider in Settings › Appearance (<Kbd>Left</Kbd> and <Kbd>Right</Kbd> move it from the keyboard).
+- The **Aa** button over each message, with the same slider and **Back to Default**.
+- <Kbd>Mod+=</Kbd> bigger, <Kbd>Mod+-</Kbd> smaller, <Kbd>Mod+0</Kbd> default.
+- On a Mac: **View › Bigger Text**, **Smaller Text** and **Default Text Size**.
+- **Text size** in a message's ⋯ menu.
+
+### Scroll bars
+
+**Show scroll bars** (off by default) puts a bar beside every list and email that scrolls, so you can see where you are and drag to move.
+
+## The message list
+
+These settings shape the list of conversations and the reading pane. More about the list itself in [The message list](/message-list).
+
+| Setting | Choices | Default | What it does |
+|---|---|---|---|
+| **Inbox Type** | Default, Starred first | Default | Starred first gives the inbox's starred conversations a section of their own, above the rest |
+| **Reading Pane** | Right of list, No split | Right of list | No split shows the list or the conversation, one at a time |
+| **Density** | Default, Comfortable, Compact | Default | How tall each row is. With No split, Comfortable and Compact put each row on one line with a sender column |
+| **Between messages** | None, Lines, Stripes | None | Lines draws a line between rows; Stripes shades every other row |
+| **Subject on its own line** | On or off | On | The start of the email goes under the subject. Hidden with No split and Comfortable or Compact |
+| **Preview on two lines** | On or off | Off | The start of the email takes two lines, in the space of one. Only at Default density with Subject on its own line |
+| **Make unread mail stand out** | On or off | Off | Unread mail in bold, read mail quieter |
+| **Account colors** | On or off | Off | In a list of several accounts, such as All inboxes, a thin bar in each account's colour runs down the left of its emails. Shown with two or more accounts |
+| **Newest message first** | On or off | Off | Conversations open with the latest message at the top |
+| **Group messages into conversations** | On or off | On | Replies sit together in one row. Off, each email has its own row |
+
+### Buttons on a conversation
+
+Pointing at a row shows a few buttons on it. **Buttons on a conversation, up to four** chooses which:
+
+- **Mark done** (on by default)
+- **Snooze** (on by default)
+- **Remind me if no reply** (on by default)
+- **Mark as read or unread**
+- **Star**
+- **Move to trash**
+- **Report spam**
+
+Once four are on, the others are greyed until you turn one off.
+
+### Panes and the sidebar
+
+- **Show or hide sidebar:** <Kbd>Mod+B</Kbd>. Hidden, the sidebar slides in over the window when the pointer reaches its left edge, and leaves with the pointer.
+- **Show or hide message list:** <Kbd>Mod+Shift+B</Kbd>.
+- **Widths:** drag the right edge of the sidebar or the list. Nimbra remembers both.
+- **Narrow windows** (such as tiling window managers) first hide the sidebar, then show no split.
+- **Mailboxes in the sidebar:** the **Sidebar** group in Settings › Appearance has a switch for each Split Inbox tab and mailbox, the same as hiding one with a right-click. With one account, its Inbox always stays. **Show a row for hidden mailboxes** (on by default) ends a section with a row such as "4 hidden", to show them for now.
+
+More in [The sidebar](/sidebar).
+
+### Profile pictures
+
+**Profile Pictures** lists where sender pictures come from, in the order Nimbra tries them. Drag a source to change the order, and turn each on or off.
+
+| Source | Default | What it is |
+|---|---|---|
+| **Apple Contacts** (Mac) | On | The photo on a person's card in your contacts. Read on your Mac and never sent anywhere. Listed while Apple Contacts is turned on in Privacy & Security |
+| **Business Logos** | On | A company's own logo, only on mail proven to come from it |
+| **Gravatar** | Off | The picture people set on Gravatar. Gravatar gets a hash of their address and your IP address |
+| **Website Icons** | Off | The icon of the sender's company website. That website sees your IP address |
+| **Google Icons** | Off | The icon as Google keeps it, for websites that turn apps away. Google sees the sender's domain and your IP address |
+
+Without a picture, Nimbra shows the sender's initials. Click the initials in a message to pick their colour. See [Privacy and security](/privacy-and-security) for **Encrypted DNS**, which protects picture lookups.
+
+## Inbox Zero
+
+When you have cleared a mailbox, Nimbra shows Inbox Zero. **Settings › Appearance › Inbox Zero** picks its look:
+
+- **Sun and moon** (default): the sun by day (6:00 to 18:00) and the moon at night, rising each time it appears. At night there are stars, and now and then a falling star. Under the horizon is a line for the day, or a reminder to undo while something can be undone.
+- **Classic**: a big "Inbox zero." headline.
+
+See [Inbox Zero](/inbox-zero).
+
+## App icon <Badge color="purple" size="sm">macOS</Badge>
+
+On a Mac, **App Icon** picks Nimbra's icon in the Dock. It stays there while Nimbra is closed, and Finder shows it too.
+
+| Icon | |
+|---|---|
+| **Automatic** (default) | Follows your Mac's icon style: light, dark, clear or tinted |
+| **Nimbra Light** | The Nimbra icon, always light |
+| **Nimbra Dark** | The Nimbra icon, always dark |
+| **Daybreak** | |
+| **Borealis** | |
+| **Ember** | |
+| **Tide** | |
+| **Graphite** | |
+| **Paper** | |
+| **Full Moon** | |
+| **Synthwave** | |
+| **Sakura** | |
+| **Spectrum** | |
+| **Luxe** | |
+| **Blue Moon** | |
+| **Lunar Tide** | |
+| **Starlight** | |
+
+Choosing **Automatic** again puts the app's own icon back. Windows and Linux show the installed program's icon, so the choice isn't offered there.
+
+## The window on each system
+
+<Tabs>
+<TabContent title="macOS">
+
+The sidebar is translucent glass. Behind it, Nimbra shows your desktop picture, blurred, so other windows never show through it.
+
+</TabContent>
+<TabContent title="Windows">
+
+The window and the sidebar are solid, in the colours of your theme and colour set.
+
+</TabContent>
+<TabContent title="Linux">
+
+The window and the sidebar are solid. On Wayland, Nimbra asks the desktop to draw its title bar: KDE Plasma, Hyprland and sway do. GNOME doesn't, so Nimbra draws its own frame there (see below). On X11, the desktop draws the frame.
+
+</TabContent>
+</Tabs>
+
+### Linux: the window frame on GNOME
+
+On GNOME with Wayland, Nimbra's own frame works like a normal window:
+
+- **Move** the window by dragging the top bar.
+- **Double-click** the top bar to maximize or restore it.
+- **Right-click** the top bar for GNOME's window menu.
+- **Resize** from the thin band along each edge.
+- **Buttons** at the right end of the top bar: **Minimize**, **Maximize** (or **Restore**) and close, in the order set in GNOME's button layout. If none is set, only close shows.
+
+Settings and Nimbra's other windows get the same frame. See [Linux notes](/linux).
+
+## Motion
+
+Cards you drag (accounts, picture sources, Spaces, conversations) follow the pointer and settle into place, switches slide, and the shortcuts window's tabs glide. All of it follows your system's **Reduce motion** setting: turn that on and Nimbra keeps still.
+
+## Questions
+
+<Accordion title="Can I change the font?">
+
+No. Nimbra uses its own type. You can change the size of emails' text with **Mail text size**, and the size of everything with **Interface size**.
+
+</Accordion>
+
+<Accordion title="Why does one email still look light in the dark theme?">
+
+Either **Darken emails in dark theme** is off, or that message was set to light in its ⋯ menu under **Appearance**.
+
+</Accordion>
+
+<Accordion title="Some Interface size choices are missing">
+
+Nimbra offers only the sizes at which the main window still fits on your screen. On a smaller screen, or with a big display scale, the largest sizes don't show.
+
+</Accordion>
+

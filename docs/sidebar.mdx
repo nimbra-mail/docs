@@ -1,0 +1,228 @@
+---
+title: "The sidebar"
+description: "Find your mailboxes, labels and folders in the sidebar, and arrange, hide and resize it the way you like."
+date: "2026-12-21"
+category: "Reading"
+categoryOrder: 3
+order: 1
+categoryIcon: "mail"
+navIcon: "panel-left"
+---
+
+# The sidebar
+
+The sidebar on the left of the main window is how you get around your mail. It lists your inboxes, the mailboxes every account has (Starred, Sent, Done and the rest), and your own labels or folders, each with its unread count. You can fold sections, hide the mailboxes you never open, drag rows into the order you want, and hide the whole sidebar when you want more room.
+
+## What's in the sidebar
+
+From top to bottom, the sidebar holds:
+
+- **A top bar** with **Show or hide sidebar**, **Back**, **Forward** and **Check for mail**.
+- **The search field**, **Search mail**. See [Search](/search).
+- **Sections** of mailboxes, described below. Section titles are drawn in capitals.
+- **Cards above Settings** while something is going on: an update that is ready, or mail being downloaded to your computer.
+- **The Settings row** at the bottom, which also shows how many accounts you have (or **Add account** before you add one).
+- **The Space switcher**, when you use [Spaces](/spaces).
+
+### Sections
+
+| Section | What it holds | Which accounts |
+| --- | --- | --- |
+| **SPLIT INBOX** | **Inbox**, **Primary**, **Updates**, **Promotions** and **Social**, each with its unread count | Gmail accounts signed in with Google |
+| **ACCOUNTS** | **All inboxes**, then a row for each account that opens its inbox | Shown when you have two or more accounts |
+| **MAILBOX** | **Starred**, **Important**, **Snoozed**, **Scheduled**, **Reminders**, **Drafts**, **Sent**, **Done**, **All Mail**, **Spam**, **Trash** | Every account |
+| **LABELS** | Your labels | Gmail and JMAP accounts (such as Fastmail) |
+| **FOLDERS** | Your folders | IMAP and Microsoft accounts |
+| **TAGS** | Tags kept on your messages beside their folders | IMAP servers that keep tags |
+| **SHARED** | Mailboxes you have Full Access to, such as a team's support address, each with its folders under it | Microsoft 365 accounts |
+
+A few details depend on the account:
+
+- **Important** is a Gmail mailbox, so only Gmail accounts show it.
+- Accounts that aren't signed in with Google have one inbox, with no Split Inbox. Their **Inbox** is the first row of MAILBOX. This includes Gmail added with an app password, which Nimbra reads as an IMAP account.
+- **Scheduled** appears under Snoozed only while a message is waiting to be sent later. See [Sending, Undo send and Send later](/sending).
+- Proton Mail Bridge accounts show their folders and labels as separate sections, without Bridge's `Folders/` and `Labels/` prefixes.
+
+<Callout type="info">
+  "Split Inbox" in Nimbra means Gmail's category tabs (Primary, Updates, Promotions, Social). Grouping accounts into Work and Personal is a different feature, called [Spaces](/spaces).
+</Callout>
+
+### All inboxes
+
+With two or more accounts, **All inboxes** shows every account's inbox in one list, newest first. While it is open, the sidebar merges the mailboxes of all your accounts: **Sent** shows sent mail from every account, and labels with the same name across accounts appear once. There is no Split Inbox and no per-account Inbox in this view. If you use Spaces, All inboxes covers the accounts of the open Space.
+
+Click an account's row under ACCOUNTS to see only that account, with its own Split Inbox, labels and folders.
+
+### Nested labels and folders
+
+Labels and folders inside others appear as a tree. Click the arrow beside a parent to fold its children away or show them again (its tooltip reads **Show labels inside** or **Hide labels inside**, or the folder versions). Folders that live inside the inbox on your server sit under Inbox.
+
+To create, rename, nest or delete labels and folders, see [Labels and folders](/labels-and-folders).
+
+### Unread counts
+
+The numbers beside each mailbox count unread conversations, with a few differences:
+
+| Mailbox | What its number counts |
+| --- | --- |
+| Inbox and the Split Inbox tabs | Unread conversations in the inbox |
+| Your labels and folders | Unread conversations wherever they are, except in Spam and Trash |
+| Spam | Unread conversations in Spam |
+| Drafts | Every draft, read or not |
+
+## Moving around with the keyboard
+
+You can reach the whole sidebar without the mouse:
+
+| Key | What it does |
+| --- | --- |
+| <Kbd>Left</Kbd> | Move the keyboard from the list to the sidebar |
+| <Kbd>Up</Kbd> / <Kbd>Down</Kbd>, or <Kbd>K</Kbd> / <Kbd>J</Kbd> | Walk up and down the sidebar's rows |
+| <Kbd>Right</Kbd> or <Kbd>Enter</Kbd> | Open the row the keys are on |
+| <Kbd>Esc</Kbd> | Go back to the list |
+| <Kbd>G</Kbd> then <Kbd>I</Kbd> | Go to Inbox |
+| <Kbd>G</Kbd> then <Kbd>S</Kbd> | Go to Starred |
+| <Kbd>G</Kbd> then <Kbd>B</Kbd> | Go to Snoozed |
+| <Kbd>G</Kbd> then <Kbd>L</Kbd> | Go to Scheduled (while something is scheduled) |
+| <Kbd>G</Kbd> then <Kbd>T</Kbd> | Go to Sent |
+| <Kbd>G</Kbd> then <Kbd>D</Kbd> | Go to Drafts |
+| <Kbd>G</Kbd> then <Kbd>A</Kbd> | Go to All Mail |
+| <Kbd>Mod+1</Kbd> to <Kbd>Mod+9</Kbd> | All inboxes, then each account in order. With one account, <Kbd>Mod+1</Kbd> is the Inbox. |
+| <Kbd>Mod+[</Kbd> / <Kbd>Mod+]</Kbd> | Back and forward through the conversations you opened |
+
+The **Back** and **Forward** arrows in the sidebar's top bar do the same as <Kbd>Mod+[</Kbd> and <Kbd>Mod+]</Kbd>. You can change most of these keys in [Change shortcuts and presets](/custom-shortcuts); <Kbd>Mod+1</Kbd> to <Kbd>Mod+9</Kbd> always stay the same.
+
+## Folding and hiding
+
+### Fold a section
+
+Click a section's title (such as **MAILBOX** or **LABELS**) to fold it. Click it again to unfold. Nimbra remembers which sections are folded.
+
+### Hide a mailbox
+
+Right-click a mailbox and choose **Hide from sidebar**. To bring it back, right-click it and choose **Show in sidebar** while it is shown for now, or use Settings.
+
+A section with hidden mailboxes ends with a row such as **4 hidden**:
+
+- Click it to show the hidden mailboxes for now. Click **Hide them again** to tuck them away.
+- Right-click it to show one of them for good (**Show** followed by the mailbox's name), **Show all**, or open **Sidebar settings…**.
+
+Two rules keep you from getting lost:
+
+- The mailbox you have open is never hidden.
+- With one account, Inbox can't be hidden: "With one account, this is the way to your inbox, so it stays."
+
+### Sidebar settings
+
+**Settings › Appearance › Sidebar** lists every Split Inbox and mailbox row with a switch, so you can show or hide them all in one place.
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| A switch per mailbox | Shows or hides that mailbox, the same as the right-click menu | All shown |
+| **Show a row for hidden mailboxes** | Ends a section with “4 hidden”, to show them for now. Off, you turn them back on in Settings. | On |
+
+## Reordering
+
+### Reorder mailboxes
+
+Drag a mailbox up or down within its section to move it. Nimbra keeps the order for each section. To put a section back in its first order, right-click any mailbox in it and choose **Reset Split Inbox order**, **Reset Labels order** or **Reset Mailbox order**.
+
+### Reorder and nest labels and folders
+
+Dragging a label or folder does more than reorder it:
+
+<Steps>
+<Step title="Pick it up">
+
+  Press a label or folder and start dragging. It follows the pointer as a small card.
+
+</Step>
+<Step title="Choose where it goes">
+
+  - **Drop it on another row's top or bottom edge** to place it above or below that row.
+  - **Hold it over the middle of another label for about half a second** to nest it inside. The label is renamed on your server, and an Undo pill says where it went, such as **Moved to “Work/Clients”**.
+  - **Drop it on the section title** to bring it to the top.
+
+  The sidebar scrolls by itself when you drag near its top or bottom edge.
+
+</Step>
+<Step title="Or change your mind">
+
+  Press <Kbd>Esc</Kbd> while dragging to put it back where it was.
+
+</Step>
+</Steps>
+
+<Callout type="note">
+  The order of your labels is kept on this computer only. Nesting a label renames it on the server, so that part shows everywhere.
+</Callout>
+
+### Drop conversations on the sidebar
+
+You can also drag conversations from the list onto a mailbox, label or folder to move them. See [The message list](/message-list#dragging-conversations-to-the-sidebar).
+
+## Right-click menus
+
+| Right-click on | Menu |
+| --- | --- |
+| A mailbox | **Hide from sidebar** or **Show in sidebar**, and the section's **Reset … order** |
+| Trash or Spam | The same, plus **Empty trash…** or **Empty spam…**, which deletes everything in it for good after you confirm. See [Done, Trash, Spam and Undo](/done-trash-spam). |
+| A label, folder or tag | **Edit…**, **New label inside…** or **New folder inside…**, and **Delete label…**, **Delete folder…** or **Delete tag…**. See [Labels and folders](/labels-and-folders). |
+| The "N hidden" row | **Show** a mailbox, **Show all**, **Sidebar settings…** |
+
+The **+** beside LABELS, FOLDERS or TAGS makes a new one (**New label**, **New folder** or **New tag**).
+
+## Show, hide and resize
+
+| To | Do this |
+| --- | --- |
+| Hide or show the sidebar | Press <Kbd>Mod+B</Kbd>, click **Show or hide sidebar** in the top bar, or choose **View › Show or Hide Sidebar** (macOS) |
+| Peek at a hidden sidebar | Move the pointer to the window's left edge. The sidebar floats in over your mail and leaves with the pointer. |
+| Make it wider or narrower | Drag its right edge. Nimbra remembers the width. |
+
+Inside the message editor, <Kbd>Mod+B</Kbd> is Bold, so it doesn't hide the sidebar while you write.
+
+In a narrow window (for example, a tiled window on Linux), Nimbra first hides the docked sidebar, which still slides in from the left edge, and then switches the list to **No split**. See [The message list](/message-list#reading-pane-position).
+
+<Tabs>
+<TabContent title="macOS">
+
+  The sidebar is glass: it shows a soft, blurred copy of your desktop picture behind it.
+
+</TabContent>
+<TabContent title="Windows">
+
+  The sidebar is a solid color from your theme.
+
+</TabContent>
+<TabContent title="Linux">
+
+  The sidebar is a solid color from your theme.
+
+</TabContent>
+</Tabs>
+
+## Cards at the bottom
+
+Above the Settings row, the sidebar sometimes shows a small card:
+
+- **Nimbra … is ready** or **is available**, with **Restart** or **Update**. See [Updates](/updates).
+- **Nimbra … just updated**, with **Read the changelog**, after an update.
+- **Counting mail**, **Downloading mail** with a percentage, or **Mail downloaded**, while Nimbra saves your mail on this computer so it opens and searches without the server. Click it to open the account's page in Settings. See [Sync and offline](/sync-and-offline).
+
+## Related
+
+<Columns cols={2}>
+<Card title="The message list" icon="list" href="/message-list">
+    Rows, filters, selecting many and dragging.
+</Card>
+<Card title="Labels and folders" icon="tag" href="/labels-and-folders">
+    Create, rename, nest and delete them.
+</Card>
+<Card title="Spaces" icon="layers" href="/spaces">
+    Group accounts and switch between them.
+</Card>
+<Card title="Appearance" icon="palette" href="/appearance">
+    Themes, colors and the look of the list.
+</Card>
+</Columns>

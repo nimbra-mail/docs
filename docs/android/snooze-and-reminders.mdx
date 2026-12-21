@@ -1,0 +1,75 @@
+---
+title: "Snooze and reminders"
+description: "Put a conversation away until later, or have it come back only if nobody replies."
+date: "2026-12-21"
+category: "Mail"
+categoryOrder: 2
+order: 4
+navIcon: "alarm-clock"
+---
+
+# Snooze and reminders
+
+Snooze takes a conversation out of your inbox and brings it back at a time you choose, so you deal with it when it matters. A reminder is a snooze that comes back only if nobody has replied by then: useful when you're waiting for an answer.
+
+## Snooze a conversation
+
+You can snooze from:
+
+- The **Snooze** button in a conversation's bar.
+- A swipe: swipe a row left and tap **Snooze** (the default; see [Swipe actions](/android/inbox#swipe-actions)).
+- **More › Snooze…** while [selecting many conversations](/android/inbox#select-many-conversations).
+- <Kbd>H</Kbd> on a hardware keyboard, with a conversation open on a tablet.
+
+The **Snooze until** sheet opens with the conversation's subject and a list of times. Each shows when the conversation will come back.
+
+| Choice | Comes back |
+|---|---|
+| **Later today** | 6 PM today (shown before 5 PM) |
+| **In three hours** | Three hours from now (shown from 5 PM on, instead of Later today) |
+| **Tomorrow** | 9 AM tomorrow |
+| **Tomorrow evening** | 6 PM tomorrow |
+| **This weekend** | Saturday at 9 AM (not shown at the weekend) |
+| **Next week** | Monday at 9 AM |
+
+When two choices land on the same time (on a Friday, the weekend is tomorrow), only one is shown.
+
+The conversation leaves every list right away, and a toast says **Snoozed until** and the time, with **Undo**. With TalkBack on, the toast stays for 12 seconds instead of 4.
+
+### Pick a date and time
+
+Tap **Pick a date and time** for a calendar (**Day**) and a **Time** field.
+
+- Type the time the way you'd say it: **A time such as 4:30 PM, 16:30 or noon**. Shorthand such as `430p` works too.
+- The calendar starts on today if the time is still ahead, otherwise tomorrow.
+- Nimbra remembers the last time you typed (9:00 AM the first time).
+- If the time isn't one, Nimbra says **That is not a time.** If it has passed, **That time has passed. Pick a later one.**
+
+## Reminders: only if nobody replies
+
+Turn on **Only if nobody replies** at the bottom of the Snooze sheet, then pick a time. The conversation goes away now, and comes back at that time only if nobody has replied. If someone answers first, it doesn't come back as a reminder.
+
+The toast reads **Reminder for** the time **if nobody replies**. Nimbra remembers whether the switch was on, for next time.
+
+## Find snoozed conversations
+
+On **Mailboxes**, open:
+
+- **Snoozed** for everything you snoozed.
+- **Reminders** for conversations that come back only if nobody replies. Its title reads **If nobody replies**.
+
+Both list conversations by when they come back: **TODAY**, **TOMORROW**, **THIS WEEK**, **NEXT WEEK**, **THIS MONTH** and **LATER**. Each row shows its time, such as **Fri 8:00 AM**. With **All inboxes** selected on Mailboxes, they cover every account in the Space.
+
+To bring one back early, open it and tap **Done** or move it to the inbox, or use the row menu's **Move to inbox**.
+
+## When it comes back
+
+At the time you picked, the conversation returns to the top of your inbox and Nimbra sends a notification: **Back from snooze**, or **No reply yet** for a reminder, with the subject.
+
+<Callout type="info">
+
+Nimbra asks Android to wake it at the exact time. Where Android allows exact alarms, the notification comes on time. Where it doesn't, or when the phone is resting in battery-saving mode, it can come a few minutes late. After a restart, Nimbra sets its alarms again at its next background check; a missed one shows when the conversation comes back. See [Notifications and background checks](/android/notifications#snooze-returns).
+
+</Callout>
+
+Snoozes and reminders are kept on the phone. Clearing the mail kept on the phone (in **Settings › Privacy & Security**) clears them too.

@@ -1,0 +1,119 @@
+---
+title: "Backup and new phones"
+description: "Export your Nimbra settings to a file, import them on another phone, and what moving to a new phone involves."
+date: "2026-12-21"
+category: "Settings"
+categoryOrder: 3
+order: 4
+navIcon: "archive"
+---
+
+# Backup and new phones
+
+Nimbra keeps your mail and sign-ins on the phone and leaves them out of Google's backups, so they never sit on someone else's server. To move to a new phone, you take your settings along in one file and sign in to your accounts again. Your mail comes back from your mail server.
+
+## What a backup file holds
+
+**Preferences, accounts, signatures, addresses and label colors, in one file. Passwords, sign-ins and mail stay out. The file is not encrypted.**
+
+| In the file | Not in the file |
+|---|---|
+| Your preferences | Passwords, app passwords and API tokens |
+| Your accounts and how to connect to them | Sign-ins with Google and Microsoft |
+| Each account's name, color, signatures and addresses | Your mail |
+| Label colors | Snoozes, blocked senders, suggestions and pictures kept on the phone |
+| Your [Spaces](/android/spaces) | |
+
+<Callout type="warning">
+
+The file isn't encrypted. It has no passwords or mail, but it does list your addresses and signatures, so keep it somewhere private.
+
+</Callout>
+
+## Export your settings
+
+<Steps>
+<Step title="Open Backup">
+
+  Go to **Settings** and scroll to **BACKUP**.
+
+</Step>
+<Step title="Tap Export…">
+
+  Android's save dialog opens with a file named like **Nimbra Settings.json**.
+
+</Step>
+<Step title="Choose where to save it">
+
+  Pick a folder on the phone or a storage app, and save. Nimbra says **Saved as** the file's name, **Keep it somewhere safe.**
+
+</Step>
+</Steps>
+
+## Import settings
+
+<Steps>
+<Step title="Tap Import…">
+
+  In **Settings › BACKUP**, tap **Import…** and choose the file in Android's file picker.
+
+</Step>
+<Step title="Review what changes">
+
+  Nimbra shows **Replace your settings?** with what the file will do:
+
+  - **ACCOUNTS ON THIS PHONE**: accounts already here, whose signatures, addresses and label colors are replaced by the file's.
+  - **ADDED, SIGNED OUT**: accounts from the file that aren't on the phone yet. Nimbra adds them, and you sign in to each one afterwards.
+  - **NOT ON THIS PHONE**: accounts the file can't add by itself. Add them yourself, then import again to bring back their signatures.
+
+  If the file has Spaces, Nimbra says they replace yours.
+
+</Step>
+<Step title="Tap Replace">
+
+  Your preferences become the ones in the file. Accounts on the phone that aren't in the file keep their own settings.
+
+</Step>
+<Step title="Sign in">
+
+  For each added account, Nimbra says **Sign in to** the account **in Settings › Accounts.** Open its page and sign in again.
+
+</Step>
+</Steps>
+
+Nimbra checks every value in a file before using it, and passes over anything it doesn't know. A file larger than 8 MB isn't a settings backup, and Nimbra won't open it.
+
+### Backups from a Mac or iPhone
+
+You can import a backup made by Nimbra on a Mac or iPhone, and the other way round. Settings that only Android has (theme and colors, Inbox type, Account colors, the Inbox zero look, swipe actions, the Contacts and usage counts switches, notification buttons and each account's notification switch) are kept in the file for Android. Importing a Mac or iPhone backup leaves them as they are on the phone.
+
+## Move to a new phone
+
+<Steps>
+<Step title="On the old phone">
+
+  Export your settings and put the file somewhere the new phone can reach (a cloud drive, or send it to yourself).
+
+</Step>
+<Step title="On the new phone">
+
+  Install Nimbra and add one account, so you reach the Inbox.
+
+</Step>
+<Step title="Import">
+
+  Import the file. Your other accounts are added, signed out.
+
+</Step>
+<Step title="Sign in to each account">
+
+  Sign in to each one from **Settings › Accounts**. Its mail downloads again from your mail server.
+
+</Step>
+</Steps>
+
+<Callout type="info">
+
+Android's own backup and phone-to-phone transfer skip Nimbra on purpose: nothing of Nimbra's goes into your Google backup or moves to a new phone that way. Snoozes, reminders and blocked senders are kept on the old phone only. A message scheduled with Send later is sent by the phone that scheduled it, so keep the old phone on until it has gone, or send it now.
+
+</Callout>

@@ -1,0 +1,224 @@
+---
+title: "The message list"
+description: "Read the list of conversations at a glance, change how it looks, filter it, and act on one or many conversations at once."
+date: "2026-12-21"
+category: "Reading"
+categoryOrder: 3
+order: 2
+navIcon: "list"
+---
+
+# The message list
+
+The message list sits in the middle of the main window and shows the conversations in the mailbox you opened, newest first, grouped by date. From here you can open a conversation, act on it with a key or a button, pick many at once, or drag them to a mailbox in the sidebar. You can also change how the list looks, from how tight its rows are to whether replies are grouped into conversations.
+
+## The list's header
+
+At the top of the list:
+
+- **All** and **Unread** filter the list. **Unread** shows how many conversations are unread. It can't be picked while nothing is unread, and the list goes back to **All** by itself once you read the last unread one.
+- **Compose** starts a new message (tooltip **New message**, keys <Kbd>C</Kbd> or <Kbd>Mod+N</Kbd>). See [Writing a message](/compose).
+- **A pill** appears while Nimbra works through actions on many conversations, or while you are offline (**Offline**, or **Offline · 3 actions waiting**). Click it to open **Actions**, where you can follow, cancel or retry them. See [Sync and offline](/sync-and-offline).
+- **Loading Gmail for the first time…** (or **Loading your mail for the first time…**) with a count shows while a new account's mail first arrives.
+
+### Check for new mail
+
+Nimbra checks for mail on its own (how often is set in **Settings › General › Check for new mail**). To check now:
+
+- Press <Kbd>Mod+R</Kbd>, or click **Check for mail** in the sidebar's top bar.
+- Or pull the list down past its top, as on a phone: **Pull to refresh**, then **Release to refresh**. It says **Checking for mail…** and then **Done**.
+
+A thin line glides along the list's header while Nimbra checks.
+
+## Grouped by date
+
+The list is grouped under headings: **Today**, **Yesterday**, **This week**, **Last week**, then each earlier month of this year, then each earlier year. Empty groups have no heading, and the heading of the group you are in stays at the top while you scroll. When a week starts follows your system's region.
+
+Each row's time is written the shortest way that's still clear: the time for today, **Yesterday**, the weekday, then the date, and the date with the year for older mail.
+
+### Starred first
+
+**Settings › Appearance › Inbox Type** sets how your inbox is ordered:
+
+| Inbox Type | What you see |
+| --- | --- |
+| **Default** | Every conversation by date |
+| **Starred first** | Starred conversations at the top under **STARRED**, then the rest under **EVERYTHING ELSE** |
+
+## What a row shows
+
+Each row shows:
+
+- **Who is in the conversation**: up to two names with their pictures stacked, and how many more (such as "Ana, Ben +2"). You appear as **Me**.
+- **The subject** and **the start of the latest email**.
+- **The time** of the latest email, or for a snoozed conversation when it comes back.
+- **A filled star** when it is starred.
+- **A paperclip** when it has attachments, and **a small calendar** when it carries a calendar invitation. On Gmail accounts these marks can appear a moment after the rows, because Nimbra asks Gmail for them separately.
+- **Label chips** for the labels it has. Click a chip's **×** to remove that label. A label's own chip isn't shown while you are looking at that label.
+- **In search results**, which mailbox each conversation is in: **Inbox**, **Sent**, **Drafts**, **Done**, **Trash**, **Spam** or **Scheduled**.
+- **In Drafts**, a draft that is still being saved is dimmed (**Saving to Drafts**), and one waiting to be sent later shows when it goes (**Scheduled to send**).
+
+With **Account colors** on and several accounts in the list (such as **All inboxes**), a thin bar in each account's color runs down the left of its emails.
+
+## Change how the list looks
+
+These settings are in **Settings › Appearance**.
+
+| Setting | Choices | Default | What it does |
+| --- | --- | --- | --- |
+| **Reading Pane** | **Right of list**, **No split** | Right of list | Where conversations open. See below. |
+| **Density** | **Default**, **Comfortable**, **Compact** | Default | How much room each row takes. Beside the reading pane, Comfortable and Compact tighten the rows. With **No split**, they put each conversation on one line, with a column for the sender. |
+| **Between messages** | **None**, **Lines**, **Stripes** | None | Separates rows with a thin line, or a faint background on every other row. |
+| **Subject on its own line** | On, off | On | In the message list, the start of the email goes under the subject. Not offered with No split at Comfortable or Compact. |
+| **Preview on two lines** | On, off | Off | Under the subject, the start of the email takes two lines, in the space of one. Offered at Default density with Subject on its own line on. |
+| **Make unread mail stand out** | On, off | Off | Unread mail in bold, read mail quieter. |
+| **Account colors** | On, off | Off | A bar in each account's color beside its emails in lists of several accounts. Offered with two or more accounts. |
+| **Group messages into conversations** | On, off | On | See below. |
+| **Show scroll bars** | On, off | Off | A bar beside every list and email that scrolls, to see where you are and drag to move. |
+| **Buttons on a conversation, up to four** | See [Hover buttons](#hover-buttons) | Mark done, Snooze, Remind me if no reply | The buttons a row shows under the pointer. |
+
+For themes, colors, text size and Inbox Zero, see [Appearance](/appearance).
+
+### Conversations on or off
+
+With **Group messages into conversations** on, replies sit together in one row, and opening it shows the whole back-and-forth. Turn it off to see each email on its own row, as with Gmail's Conversation view off. The list changes at once.
+
+### Reading pane position
+
+| Reading Pane | How it works |
+| --- | --- |
+| **Right of list** | The list and the open conversation sit side by side. |
+| **No split** | The list fills the window. Click a row or press <Kbd>Enter</Kbd> to open a conversation in its place, and press <Kbd>Esc</Kbd> or click **Back to list** to return. <Kbd>J</Kbd> and <Kbd>K</Kbd> move through the list without opening or marking anything read. Marking done, deleting or reporting spam takes you back to the list. |
+
+This choice is kept on each computer separately.
+
+### Resize or hide the list
+
+- Drag the list's right edge to make it wider or narrower. Double-click that edge to put it back to its first width.
+- Press <Kbd>Mod+Shift+B</Kbd> (or **View › Show or Hide List** on macOS) to hide the list and read across the window. With No split, it switches between the list and the open conversation.
+
+## Moving through the list
+
+| Key | What it does |
+| --- | --- |
+| <Kbd>J</Kbd> or <Kbd>Down</Kbd> | Next conversation |
+| <Kbd>K</Kbd> or <Kbd>Up</Kbd> | Previous conversation |
+| <Kbd>Home</Kbd> or <Kbd>Mod+Up</Kbd> | First conversation |
+| <Kbd>End</Kbd> or <Kbd>Mod+Down</Kbd> | Last conversation |
+| <Kbd>Enter</Kbd> | Full view: read the open conversation across the window (<Kbd>Esc</Kbd> to come back) |
+| <Kbd>O</Kbd>, or double-click a row | Open the conversation in its own window |
+| <Kbd>Left</Kbd> | Move the keyboard to the sidebar |
+
+Before you open anything, the space beside the list says how many conversations are unread and shows the <Kbd>J</Kbd> / <Kbd>K</Kbd> and <Kbd>Enter</Kbd> hints. For everything you can do with an open conversation, see [Reading a conversation](/reading).
+
+## Hover buttons
+
+Point at a row and up to four buttons appear on it, so you can act without opening the conversation. Choose them in **Settings › Appearance › Buttons on a conversation, up to four**:
+
+| Button | What it does |
+| --- | --- |
+| **Mark done** | Archives the conversation. In Done, Spam, Trash, Snoozed and Reminders it becomes **Move to inbox**. |
+| **Snooze** | Opens the snooze menu. See [Snooze and reminders](/snooze-and-reminders). |
+| **Remind me if no reply** | Sets **Remind me if no reply in 3 days** at once. |
+| **Mark as read or unread** | Flips read and unread. |
+| **Star** | Stars it, or removes the star. |
+| **Move to trash** | Moves it to Trash. |
+| **Report spam** | Moves it to Spam. |
+
+**Mark done**, **Snooze** and **Remind me if no reply** are on to start with. Once four are on, the others can't be turned on until you turn one off.
+
+## Selecting several conversations
+
+Pick conversations to act on many at once:
+
+| To | Do this |
+| --- | --- |
+| Pick a conversation | Point at its picture: it turns into a check box (**Select**). Click it. Or <Kbd>Mod</Kbd>-click the row. |
+| Pick a range | <Kbd>Shift</Kbd>-click another row. |
+| Pick the open conversation | Press <Kbd>X</Kbd>. Press it again to unpick it. |
+| Pick the next one or the one above too | <Kbd>Shift+Down</Kbd> or <Kbd>Shift+J</Kbd>, <Kbd>Shift+Up</Kbd> or <Kbd>Shift+K</Kbd> |
+| Pick everything | <Kbd>Mod+A</Kbd>, or **Select all** in the bar |
+
+**Select all** picks the whole mailbox, loading more of it as needed, up to 2,000 conversations. Past that, Nimbra says **Selected the first 2,000 conversations.**
+
+### The bulk bar
+
+While several are picked, a bar takes the place of the list's header:
+
+- **3 selected** (or **All 120 selected**), **Select all** and **Clear selection**.
+- **Mark done** (or **Move to inbox** where they are done already), **Read or unread**, **Star**, **Label**, **Move to**, **Snooze**, **Spam** and **Trash**.
+
+The reading pane shows how many conversations are selected. Its **More actions** menu adds **Remind me if no reply** (when you sent the last message in every one of them) and **Report spam**.
+
+One **Undo** (<Kbd>Z</Kbd> or <Kbd>Mod+Z</Kbd>) brings the whole batch back. Large batches run in the background, with progress in the header's pill.
+
+<Callout type="note">
+  Labels belong to one account, so you can label several conversations at once only when they all come from the same account.
+</Callout>
+
+## The right-click menu
+
+Right-click a row for its menu. With several picked, the menu acts on all of them. Items show only where they make sense:
+
+| Item | What it does |
+| --- | --- |
+| **Mark as read** / **Mark as unread** | Flips read and unread |
+| **Star** / **Remove star** | Stars or unstars it |
+| **Mark done** | Archives it |
+| **Move to inbox** | In Done, Trash and Spam, brings it back to the inbox |
+| **Move to** › | Moves it to a folder or label. See [Labels and folders](/labels-and-folders). |
+| **Add a label** › | Adds a label (not on accounts whose labels are folders) |
+| **Mail from** (an address) | Searches for mail from the sender |
+| **All mail with** (an address) | Searches for all mail with that person |
+| **Mail with this subject** | Searches for mail with the same subject |
+| **Open in Gmail** | Opens the conversation in Gmail in your browser (Gmail accounts) |
+| **Copy Nimbra link** | Copies a link that opens this email in Nimbra. See [Files, links, source and printing](/emails-as-files#links-to-an-email). |
+| **Report spam** | Moves it to Spam (not in Spam or Trash) |
+| **Move to trash** | Moves it to Trash. In Trash, **Delete permanently** deletes it for good after you confirm. |
+
+**Move to** and **Add a label** open their submenu when you point at them, or with <Kbd>Right</Kbd> or <Kbd>Enter</Kbd>. <Kbd>Left</Kbd> goes back.
+
+The three "Mail from / All mail with / Mail with this subject" searches can also have keys of their own: give them one in [Change shortcuts and presets](/custom-shortcuts) (**Find mail from the sender**, **Find all mail with the sender**, **Find mail with the same subject**).
+
+## Dragging conversations to the sidebar
+
+Drag one conversation, or several picked ones, onto the sidebar. The row turns into a small card that follows the pointer.
+
+| Drop on | What happens |
+| --- | --- |
+| An inbox, **All inboxes** or an account's row | Back to the inbox |
+| **Done** | Marked done |
+| **Trash** | Moved to Trash |
+| **Spam** | Reported as spam |
+| **Starred** | Starred |
+| **Snoozed** | The snooze menu opens, to pick when it comes back |
+| A label or folder | Moved there, as with **Move to** |
+
+You can undo it the same way as a key. Conversations only move within their own account (and their own shared mailbox): dropping them on another account's mailbox says **Those conversations belong to another account.**
+
+<Callout type="info">
+  With **Swipe with the mouse** turned on, pressing and moving a row swipes it instead, so rows can't be dragged. Use **Move to** or the right-click menu then. See [Swipe actions](/swipe-actions).
+</Callout>
+
+## Empty mailboxes
+
+A mailbox with nothing in it says **Nothing in** followed by its name, with a hint where there is one: Snoozed suggests pressing <Kbd>H</Kbd>, Scheduled explains that messages you send later wait there, and Reminders suggests **Remind me if no reply**. An empty inbox shows [Inbox Zero](/inbox-zero).
+
+If one of your accounts couldn't be reached, the list says **Not all here yet** and shows what it could get. Reload with <Kbd>Mod+R</Kbd> to try again.
+
+## Related
+
+<Columns cols={2}>
+<Card title="Swipe actions" icon="move-horizontal" href="/swipe-actions">
+    Two fingers across a row to act on it.
+</Card>
+<Card title="Reading a conversation" icon="mail-open" href="/reading">
+    The toolbar, menus and everything in the reading pane.
+</Card>
+<Card title="Done, Trash, Spam and Undo" icon="check-circle" href="/done-trash-spam">
+    What each action does on each kind of account.
+</Card>
+<Card title="Keyboard shortcuts" icon="keyboard" href="/keyboard-shortcuts">
+    Every key in one place.
+</Card>
+</Columns>

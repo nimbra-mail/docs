@@ -37,7 +37,7 @@ Any of these opens a new, empty message:
 - On the Inbox Zero screen, click **Compose** at the top right.
 - Click an email link (`mailto:`) in another app, when Nimbra is your default mail app. See [Email links from other apps](#email-links-from-other-apps).
 
-A new message floats over your mail as a card. You can move it, resize it, or give it a window of its own (see [Where the composer sits](#where-the-composer-sits)).
+A new message floats over your mail as a card, unless [new messages open in their own window](#always-in-a-window-of-its-own). You can move it, resize it, or give it a window of its own (see [Where the composer sits](#where-the-composer-sits)).
 
 ### Which account it comes from
 
@@ -58,7 +58,7 @@ Open a conversation, then:
 | Reply all | <Kbd>A</Kbd> | **Message › Reply All**, or **Reply all to this message** on a message |
 | Forward | <Kbd>F</Kbd> | **Message › Forward**, or **Forward this message** on a message |
 
-A reply opens under the conversation, across the reading pane. Drag its top edge to make it taller. When you reply to an earlier message in a long conversation, the reply opens right under that message instead of at the bottom.
+A reply opens under the conversation, across the reading pane. Drag its top edge to make it taller. When you reply to an earlier message in a long conversation, the reply opens right under that message instead of at the bottom. Pop it out and dock it back, and it returns there.
 
 Once you press **Send**, your reply shows in the conversation straight away. It goes away again if you undo the send or the send fails, and it gives way to the server's copy once the server has it.
 
@@ -150,7 +150,7 @@ A composer can sit in three places:
 | Place | What it is |
 | --- | --- |
 | Under the conversation | A reply docks across the reading pane, under the messages. |
-| Floating | A card over your mail. New messages always start here. |
+| Floating | A card over your mail. New messages start here. |
 | Its own window | A separate window you can move anywhere. |
 
 The buttons at the top of the composer move it:
@@ -166,9 +166,13 @@ The buttons at the top of the composer move it:
 <Kbd>Mod+Shift+F</Kbd> (**Open in its own window, or back**) does the same from the keyboard, also from a conversation's own window.
 
 - The floating card opens where you last moved and sized it.
-- A reply opens docked or floating, whichever you used last.
+- A reply opens docked or floating, whichever you used last, unless replies open in their own window (below).
 - Opening another conversation turns a docked reply into a floating card, so you keep it.
 - Replies dock in a conversation's own window too.
+
+### Always in a window of its own
+
+Turn on **Settings › Composing › Open new messages and replies in a new window**, and every new message, reply and forward opens in a window of its own instead of over your mail. A reply opens with the keyboard in its text, ready to type. **Back into the window** still brings one into the main window when you want it there.
 - The composer is at least 460 by 320 points. In a short window, the recipients and subject scroll so the message and **Send** stay in reach. In a narrow one, **Send later** and **Send** drop their shortcut labels.
 
 ### Several messages at once

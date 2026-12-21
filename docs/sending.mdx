@@ -57,6 +57,16 @@ From the moment you press Send until the server has the message, Nimbra keeps it
 - If you quit during the Undo wait, Nimbra sends the message first.
 - If it couldn't leave, it is sent the next time that account connects: "… will be sent when you next open its account."
 
+### Copies in Sent on IMAP accounts
+
+On an IMAP account, Nimbra puts a copy of each message you send in Sent. When the server takes the message but can't put its copy in Sent right then, Nimbra keeps the copy, encrypted, on your computer for up to 14 days, and files it later: after a mail check, or when you open Sent. Filing it never sends the message again. The notice after sending adds a line:
+
+| Line | Means |
+| --- | --- |
+| "Nimbra keeps a copy and files it in Sent when the server allows it." | The message went out; its copy is on its way to Sent. |
+| "Nimbra could not check that Sent has a copy." | The message went out, but Nimbra couldn't confirm the copy. Look in Sent. |
+| "This account has no Sent folder, so Nimbra keeps a copy. Choose one in Settings › Accounts, and Nimbra files it there." | The server has no Sent folder. Click **Choose Sent folder** to open the account's [Mailbox behaviors](/manage-accounts#mailbox-behaviors) and pick one: the kept copies are filed there at once. |
+
 ## Sending while offline
 
 You can write and send without a connection.
@@ -128,6 +138,8 @@ The menu works fully from the keyboard: arrow keys to move, <Kbd>Enter</Kbd> to 
 
 Schedules are kept on this computer, with each account's mail. Your other devices see the message as a draft in Drafts until it is sent.
 
+If the server's answer to a scheduled message never arrives, the message may have gone, so Nimbra never tries it again by itself. It stays in Drafts, and Nimbra asks you to check Sent before sending it again.
+
 ## The Scheduled mailbox
 
 **Scheduled** sits under **Snoozed** in the sidebar, and only while something is waiting to be sent. Under **All inboxes** it shows every account's scheduled mail. Go there with <Kbd>G</Kbd> then <Kbd>L</Kbd>.
@@ -151,6 +163,7 @@ You can also edit a scheduled message from **Drafts**: your edits keep its time,
 | "Scheduled message sent: …" | It went out at its time. |
 | "… was not sent. It stays scheduled, and is tried again at its time." | Sending failed; Nimbra keeps the schedule. |
 | "… is no longer in Drafts: check Sent to see if it went out." | The draft was sent or deleted elsewhere. |
+| "A scheduled message may already be sent: check Sent before sending it again. It is in Drafts." | The server never answered, so Nimbra didn't send it again. Look in Sent first. |
 | "… was not scheduled. It is in Drafts." | The schedule couldn't be set. |
 | "Schedule cancelled. It is in Drafts." | You cancelled it. |
 | "Rescheduled for …" | You changed its time. |

@@ -36,11 +36,13 @@ You can read these same four points at the bottom of **Settings › Privacy & Se
 
 ### The encrypted store
 
-Nimbra keeps a copy of your mail so it opens and searches quickly, also offline (see [Sync and offline](/sync-and-offline)). Everything it keeps is encrypted: messages and their text, the search index, counts, changes waiting to go out, snoozes, address suggestions, pictures, other people's S/MIME certificates and anything read from Apple Contacts.
+Nimbra keeps a copy of your mail so it opens and searches quickly, also offline (see [Sync and offline](/sync-and-offline)). Everything it keeps is encrypted: messages and their text, the search index, counts, changes waiting to go out, copies of sent mail waiting to be filed in Sent, snoozes, address suggestions, pictures, other people's S/MIME certificates and anything read from Apple Contacts.
 
 - The first time Nimbra runs, it makes a 256-bit key and puts it in your system's secret store. The key never leaves it.
 - Each account's mail is kept in its own database, encrypted with AES-256.
 - Everything else Nimbra keeps is in files encrypted with ChaCha20-Poly1305.
+
+On an IMAP account, a sent message whose copy the server couldn't put in Sent is kept in that account's store until Nimbra files it there, for up to 14 days, and then deleted. Filing it never sends the message again.
 
 Without the key from this computer's secret store, the files, or a backup of them, can't be read.
 

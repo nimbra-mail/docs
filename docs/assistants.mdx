@@ -44,7 +44,7 @@ Each account has its own level, and each level includes the ones before it.
 | Level | What assistants can do |
 | --- | --- |
 | **Off** | "Assistants can't see this account." |
-| **Read** | "Assistants can search and read its mail and attachments." |
+| **Read** | "Assistants can search and read its mail and attachments." They can also ask which email you have open (see [The email you have open](#the-email-you-have-open)). |
 | **Triage** | "Also archive, trash, star, label and mark mail read or unread." |
 | **Drafts** | "Also write drafts. They are only saved in Drafts." |
 | **Send** | "Also ask to send a draft. Nimbra shows you each message, and only your yes sends it." |
@@ -230,6 +230,7 @@ Mail goes out with your name, like any message you send. The sheet is in Nimbra'
 
 - "Claude searched your mail"
 - "Claude read a conversation"
+- "Claude looked at what you have open"
 - "Claude organised conversations"
 - "Claude wrote a draft"
 - "Claude asked to send a draft"
@@ -243,6 +244,12 @@ A line marked **Refused** was not allowed, and **Failed** did not work. Activity
 **Copy Nimbra link**, in a row's right-click menu and in a message's ⋯ menu, copies a link to that email (`nimbra://message/…`) and says "Link copied". Clicking the link opens the email in Nimbra, in its own window, on any of your devices that has the account. It keeps working when the email moves between folders.
 
 Assistants get the same link for every conversation and message they read. They can put it in a to-do or an issue they write for you, and you can paste one to an assistant to point it at an email. A link only opens an email: it never acts on it.
+
+## The email you have open
+
+Ask an assistant to "summarize this", "reply to this email" or "archive these", and it asks Nimbra what you have open: the conversation in the Nimbra window you used last (a message window of its own, or the reader beside the list), and the conversations you picked in the list, if two or more are. It then reads them as it reads any other.
+
+Nimbra answers only at that moment. It never tells an assistant what you open as you go, and keeps no record of it. Only conversations in accounts at **Read** or above are named, and when nothing is open the assistant asks you which email you mean.
 
 ## Safety
 

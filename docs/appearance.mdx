@@ -102,9 +102,15 @@ Nimbra has two separate sizes: one for the whole interface, one for the text of 
 
 **Interface size** scales everything in Nimbra's windows: sidebar, list, buttons and Settings.
 
-- Choices: **90%**, **100%** (default), **110%**, **125%**, **150%** and **175%**. Only the sizes the main window fits on your screen are offered, and the window grows to fit a bigger size.
+- Choices: **90%**, **100%** (default), **110%**, **125%**, **150%**, **175%** and **200%**, on every screen. Where the window has no room for its panes at that size, the sidebar folds away and the list and the conversation take turns, as in a narrow window.
 - Keys: <Kbd>Mod+Alt+=</Kbd> to zoom in, <Kbd>Mod+Alt+-</Kbd> to zoom out, <Kbd>Mod+Alt+0</Kbd> for 100%.
 - On a Mac: **View › Zoom In**, **Zoom Out** and **Actual Size**.
+
+### Follow the system's text size <Badge color="purple" size="sm">Windows and Linux</Badge>
+
+With **Follow the system's text size** on, the interface also grows with the text size you set for your whole computer: Windows' **Settings › Accessibility › Text size**, or GNOME's **Large Text** and text scaling factor. Interface size works on top of it. It's off by default, so nothing changes until you turn it on.
+
+KDE Plasma has no such setting, and a Mac has none an app can read, so there only Interface size counts and the switch isn't shown on a Mac.
 
 ### Mail text size
 
@@ -127,6 +133,17 @@ Ways to change it:
 - <Kbd>Mod+=</Kbd> bigger, <Kbd>Mod+-</Kbd> smaller, <Kbd>Mod+0</Kbd> default.
 - On a Mac: **View › Bigger Text**, **Smaller Text** and **Default Text Size**.
 - **Text size** in a message's ⋯ menu.
+
+### Contrast
+
+**Contrast** makes text, edges and the place the keyboard is on stronger:
+
+| Choice | What it does |
+|---|---|
+| **System** (default) | Follows your system: **Increase contrast** on a Mac, a Windows contrast theme, or a Linux desktop's high contrast setting |
+| **Increased** | Always draws text and edges more strongly, for systems with no such setting |
+
+In a Windows contrast theme, Nimbra takes the theme's own colours. Emails keep their own formatting, and Windows applies the theme's colours to them itself. More in [Accessibility](/accessibility#seeing-and-reading).
 
 ### Scroll bars
 
@@ -227,7 +244,7 @@ Choosing **Automatic** again puts the app's own icon back. Windows and Linux sho
 <Tabs>
 <TabContent title="macOS">
 
-The sidebar is translucent glass. Behind it, Nimbra shows your desktop picture, blurred, so other windows never show through it.
+The sidebar is translucent glass. Behind it, Nimbra shows your desktop picture, blurred, so other windows never show through it. With **Reduce transparency** or **Increase contrast** on in the Mac's accessibility settings, the sidebar is solid.
 
 </TabContent>
 <TabContent title="Windows">
@@ -256,7 +273,7 @@ Settings and Nimbra's other windows get the same frame. See [Linux notes](/linux
 
 ## Motion
 
-Cards you drag (accounts, picture sources, Spaces, conversations) follow the pointer and settle into place, switches slide, and the shortcuts window's tabs glide. All of it follows your system's **Reduce motion** setting: turn that on and Nimbra keeps still.
+Cards you drag (accounts, picture sources, Spaces, conversations) follow the pointer and settle into place, switches slide, and the shortcuts window's tabs glide. All of it follows your system's setting for less motion: **Reduce motion** on a Mac, **Animation effects** off on Windows, **Animations** off on GNOME. With it, Nimbra keeps still.
 
 ## Questions
 
@@ -272,9 +289,9 @@ Either **Darken emails in dark theme** is off, or that message was set to light 
 
 </Accordion>
 
-<Accordion title="Some Interface size choices are missing">
+<Accordion title="At a large Interface size, the sidebar is gone">
 
-Nimbra offers only the sizes at which the main window still fits on your screen. On a smaller screen, or with a big display scale, the largest sizes don't show.
+When the window has no room for every pane at the size you chose, the sidebar folds away, as in a narrow window. Press <Kbd>Mod+B</Kbd> to bring it in, or make the window wider.
 
 </Accordion>
 

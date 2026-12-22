@@ -82,6 +82,9 @@ You can reach the whole sidebar without the mouse:
 | <Kbd>Up</Kbd> / <Kbd>Down</Kbd>, or <Kbd>K</Kbd> / <Kbd>J</Kbd> | Walk up and down the sidebar's rows |
 | <Kbd>Right</Kbd> or <Kbd>Enter</Kbd> | Open the row the keys are on |
 | <Kbd>Esc</Kbd> | Go back to the list |
+| <Kbd>Alt+Up</Kbd> / <Kbd>Alt+Down</Kbd> | Move the row the keys are on up or down among the mailboxes, or the labels, beside it, as dragging it does |
+| <Kbd>Alt+Right</Kbd> / <Kbd>Alt+Left</Kbd> | Put the label the keys are on inside the one above it, or take it out of the one it's in |
+| <Kbd>Shift+F10</Kbd> or the Menu key (<Kbd>Ctrl+Enter</Kbd> on a Mac) | Open the menu of the row the keys are on, as a right-click does |
 | <Kbd>G</Kbd> then <Kbd>I</Kbd> | Go to Inbox |
 | <Kbd>G</Kbd> then <Kbd>S</Kbd> | Go to Starred |
 | <Kbd>G</Kbd> then <Kbd>B</Kbd> | Go to Snoozed |
@@ -129,6 +132,16 @@ Two rules keep you from getting lost:
 
 Drag a mailbox up or down within its section to move it. Nimbra keeps the order for each section. To put a section back in its first order, right-click any mailbox in it and choose **Reset Split Inbox order**, **Reset Labels order** or **Reset Mailbox order**.
 
+### Reorder and nest from the keyboard
+
+With the keys on a row of the sidebar (<Kbd>Left</Kbd> from the list, then <Kbd>Up</Kbd> and <Kbd>Down</Kbd>):
+
+- <Kbd>Alt+Up</Kbd> and <Kbd>Alt+Down</Kbd> move a mailbox, label or folder a place up or down in its section.
+- <Kbd>Alt+Right</Kbd> puts a label or folder inside the one above it, and <Kbd>Alt+Left</Kbd> takes it out of the one it's in. Like nesting by dragging, this renames it on your server, and <Kbd>Z</Kbd> undoes it.
+- In the Space switcher, <Kbd>Alt+Left</Kbd> and <Kbd>Alt+Right</Kbd> move a Space along.
+
+The same moves are in each row's menu as **Move up** and **Move down**. You can give these actions other keys in [Change shortcuts and presets](/custom-shortcuts).
+
 ### Reorder and nest labels and folders
 
 Dragging a label or folder does more than reorder it:
@@ -167,10 +180,12 @@ You can also drag conversations from the list onto a mailbox, label or folder to
 
 | Right-click on | Menu |
 | --- | --- |
-| A mailbox | **Hide from sidebar** or **Show in sidebar**, and the section's **Reset … order** |
+| A mailbox | **Hide from sidebar** or **Show in sidebar**, **Move up** and **Move down**, and the section's **Reset … order** |
 | Trash or Spam | The same, plus **Empty trash…** or **Empty spam…**, which deletes everything in it for good after you confirm. See [Done, Trash, Spam and Undo](/done-trash-spam). |
-| A label, folder or tag | **Edit…**, **New label inside…** or **New folder inside…**, and **Delete label…**, **Delete folder…** or **Delete tag…**. See [Labels and folders](/labels-and-folders). |
+| A label, folder or tag | **Edit…**, **New label inside…** or **New folder inside…**, **Move up** and **Move down**, and **Delete label…**, **Delete folder…** or **Delete tag…**. See [Labels and folders](/labels-and-folders). |
 | The "N hidden" row | **Show** a mailbox, **Show all**, **Sidebar settings…** |
+
+To open a row's menu without the mouse, put the keys on it and press <Kbd>Shift+F10</Kbd> or the Menu key (<Kbd>Ctrl+Enter</Kbd> on a Mac). <Kbd>Up</Kbd>, <Kbd>Down</Kbd> and <Kbd>Enter</Kbd> work in it, and <Kbd>Esc</Kbd> closes it.
 
 The **+** beside LABELS, FOLDERS or TAGS makes a new one (**New label**, **New folder** or **New tag**).
 

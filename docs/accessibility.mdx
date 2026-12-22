@@ -1,0 +1,148 @@
+---
+title: "Accessibility"
+description: "Use Nimbra with a screen reader or the keyboard alone, and make it easier to see: contrast, sizes, motion and notices that wait."
+date: "2026-12-22"
+category: "Customise"
+categoryOrder: 7
+order: 7
+navIcon: "accessibility"
+---
+# Accessibility
+
+Nimbra works with the screen reader on your computer, can be used from the keyboard alone, and follows your system's settings for contrast, text size, motion and transparency. This page brings it all together, and says honestly what doesn't work yet.
+
+## Screen readers
+
+Nimbra speaks to the screen reader your system has:
+
+| System | Screen readers |
+|---|---|
+| macOS | VoiceOver |
+| Windows | Narrator, NVDA |
+| Linux | Orca |
+
+Start the screen reader as you always do. Nimbra notices it and needs no setting.
+
+### What you hear
+
+- **The sidebar** is a navigation area. Mailboxes, labels and folders are read with their unread counts, and the one you're in is announced as selected. Sections and nested labels say whether they're open or folded.
+- **The message list** reads each conversation as one item: the sender, the subject and the time, then whether it's unread, starred, snoozed, has files or an invitation, and how many messages it holds. Its place in the list is read too, such as "3 of 50".
+- **A conversation** reads each message as a part of its own ("Message from Ana, yesterday"), with its buttons, links, labels, invitations, codes and files.
+- **The composer** names every field and button: From, To, Cc, Bcc, Subject, the **Formatting** toolbar, the message, the files and the buttons at the bottom. While you type an address, the suggestions are read with their place, such as "2 of 5".
+- **Settings, menus, the command palette and sheets** are read with their names, their choices and what's chosen now. Switches say whether they're on, and buttons that can't be used now say so.
+- **Notices** at the bottom of the window, such as "Message sent", are read as they come. A failure is read at once.
+
+Every icon-only button has a name, the same words its tooltip shows, and the key that runs it.
+
+### Emails in their original formatting, and the message you write
+
+Reader view is drawn by Nimbra itself, so every screen reader reads it. An email in its original formatting, and the message you write, are web pages inside Nimbra, and each system reaches them in its own way:
+
+<Tabs>
+<TabContent title="macOS">
+
+VoiceOver reads an email's original formatting and the message you're writing where they are on screen, inside the conversation and the composer.
+
+</TabContent>
+<TabContent title="Windows">
+
+- **Narrator** reads an email's original formatting and the message you write. Windows lists each of them as a pane of its own named "Message", next to Nimbra's other parts rather than inside the conversation or the composer. In scan mode you may meet an email's words twice: once in that pane, and once in Nimbra's own copy of them.
+- **NVDA** reads Nimbra's own copy of an email's text in the conversation. The message you write works as any edit field, in NVDA's focus mode.
+
+</TabContent>
+<TabContent title="Linux">
+
+Orca reads an email's original formatting in the conversation, and follows the cursor in the message you write.
+
+</TabContent>
+</Tabs>
+
+If an email in its original formatting doesn't read well, press <Kbd>Shift+V</Kbd> to switch it to reader view. See [Reading a conversation](/reading#original-formatting-and-reader-view).
+
+## The keyboard
+
+Everything in Nimbra can be done from the keyboard. These are the keys that matter most when you don't use a mouse. Every key is on [Keyboard shortcuts](/keyboard-shortcuts).
+
+| To | Keys |
+|---|---|
+| Move through the list | <Kbd>J</Kbd> / <Kbd>K</Kbd> or <Kbd>Down</Kbd> / <Kbd>Up</Kbd> |
+| Go into the open conversation, through its buttons, links and files | <Kbd>Tab</Kbd> / <Kbd>Shift+Tab</Kbd> |
+| Press what the keys are on | <Kbd>Enter</Kbd> or <Kbd>Space</Kbd> |
+| Go back to the list | <Kbd>Esc</Kbd> |
+| Go to the sidebar, and back | <Kbd>Left</Kbd>, then <Kbd>Esc</Kbd> |
+| Open the menu a right-click opens | <Kbd>Shift+F10</Kbd> or the Menu key (<Kbd>Ctrl+Enter</Kbd> on a Mac) |
+| Move a sidebar row up or down | <Kbd>Alt+Up</Kbd> / <Kbd>Alt+Down</Kbd> |
+| Put a label inside the one above, or take it out | <Kbd>Alt+Right</Kbd> / <Kbd>Alt+Left</Kbd> |
+| Show only unread conversations, or all | <Kbd>Shift+U</Kbd> |
+| Discard the draft you're writing | <Kbd>Mod+Shift+Backspace</Kbd> |
+| Run any action, by typing its name | <Kbd>Mod+K</Kbd> |
+
+- **The command palette reaches everything.** <Kbd>Mod+K</Kbd> lists every action, mailbox and label. While a notice with a button shows (such as **Sign in again**), that button is its first row. See [Command palette and Move to](/command-palette).
+- **In a conversation**, <Kbd>Tab</Kbd> goes through **Expand all**, folded messages, each message's buttons, its links (in the original formatting too), invitations, codes and files, in the order they read. The list's keys keep working. See [Reading a conversation](/reading#using-the-keyboard-in-a-conversation).
+- **In the composer**, <Kbd>Tab</Kbd> goes through From, To, **Cc Bcc**, Subject, the formatting toolbar, the message, the files and the bottom buttons. On the toolbar, the files and the buttons, <Kbd>Left</Kbd> and <Kbd>Right</Kbd> move along. See [Writing a message](/compose#moving-between-fields).
+- **Sheets** such as a new label work from the keys too: <Kbd>Tab</Kbd> through their fields and buttons, <Kbd>Esc</Kbd> to close.
+- **On a Mac**, <Kbd>Ctrl+Enter</Kbd> is the system's own Show Contextual Menu key. <Kbd>Shift+F10</Kbd> works too.
+
+You can give most of these actions other keys in [Change shortcuts and presets](/custom-shortcuts).
+
+### Where the keys are
+
+When you press a key that moves through Nimbra, a violet edge shows where the keys are now: on a row, a button, a link or a field. A click puts it away until you use the keys again, so it never gets in the mouse's way.
+
+## Notices that wait
+
+Notices at the bottom of the window give you time:
+
+- A notice that only says something stays long enough to read. While the pointer is over it, it waits.
+- A notice that reports a failure, or has a button to act on, stays until you put it away: its button, **Dismiss**, or <Kbd>Esc</Kbd>.
+- The Undo pill after you act on a conversation waits under the pointer too, and <Kbd>Z</Kbd> undoes after it has gone.
+
+The Undo send pill counts down to the sending, so it doesn't wait. See [Sending](/sending#undo-send) for how long it gives you.
+
+## Seeing and reading
+
+### Colours and contrast
+
+Every built-in colour set, light and dark, has text and controls that meet the contrast WCAG 2.2 asks for (level AA). If you make your own colours, Custom warns when text may be hard to read.
+
+**Settings › Appearance › Contrast** makes text, edges and the place the keys are on stronger still:
+
+- **System** (default) follows your system: **Increase contrast** on a Mac, a Windows contrast theme, or a Linux desktop's high contrast setting.
+- **Increased** keeps it high always, for systems without such a setting.
+
+In a **Windows contrast theme**, Nimbra takes the theme's own colours. Emails keep their own formatting, and Windows applies the theme's colours to them itself.
+
+### Transparency <Badge color="purple" size="sm">macOS</Badge>
+
+With **Reduce transparency** or **Increase contrast** on in the Mac's accessibility settings, the sidebar is solid instead of glass.
+
+### Motion
+
+With your system's setting for less motion on (**Reduce motion** on a Mac, **Animation effects** off on Windows, **Animations** off on GNOME), Nimbra stops its slides and flying cards and keeps still.
+
+### Sizes
+
+- **Interface size** in **Settings › Appearance** makes everything bigger, from 90% to 200% (<Kbd>Mod+Alt+=</Kbd> and <Kbd>Mod+Alt+-</Kbd>). Every size works on every screen: where the window has no room for its panes, the sidebar folds away and the list and the conversation take turns.
+- **Follow the system's text size** (Windows and Linux) makes the interface grow with the text size you set for your whole computer: Windows' **Settings › Accessibility › Text size**, or GNOME's **Large Text** and text scaling factor. It's off by default. KDE Plasma has no such setting, and a Mac has none an app can read, so it isn't shown on a Mac.
+- **Mail text size** changes only the text of emails, up to 24 points (<Kbd>Mod+=</Kbd> and <Kbd>Mod+-</Kbd>).
+
+More in [Appearance](/appearance#sizes).
+
+### Easier to click
+
+Small buttons, such as the ✕ that takes off a recipient or a label, can be clicked anywhere in a square of at least 24 points around them, bigger than they look.
+
+## Known limits
+
+We're still working on these:
+
+- **Windows:** an email in its original formatting, and the message you write, are panes of their own next to Nimbra's other parts, not inside the conversation or the composer. NVDA reads Nimbra's own copy of an email's text rather than the email itself.
+- **Showing a menu with VoiceOver or Narrator:** their own command to show a menu doesn't open Nimbra's menus yet. Use <Kbd>Shift+F10</Kbd>, or <Kbd>Ctrl+Enter</Kbd> on a Mac.
+- **Orca started after Nimbra:** Orca may not hear an email in its original formatting. Use reader view (<Kbd>Shift+V</Kbd>), or quit and open Nimbra again with Orca running.
+- **Reading order:** some screen readers, such as Orca, read the sidebar after the conversation rather than before it.
+
+## Report a problem
+
+If something can't be reached, isn't read, or is hard to see, tell us. Press <Kbd>Mod+Alt+Shift+I</Kbd> in Nimbra, or open an issue at [github.com/nimbra-mail/desktop/issues](https://github.com/nimbra-mail/desktop/issues). Say which system and screen reader you use, and what you expected to hear.
+
+On iPhone and iPad, see [Accessibility, languages and keyboards](/ios/accessibility). On Android, see [Keyboard, accessibility and languages](/android/accessibility).

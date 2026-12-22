@@ -23,6 +23,7 @@ The server is called `nimbra`, so an assistant shows its tools as, for example, 
 | [`search_threads`](#search_threads) | Read | Gmail-style search in one account or every readable one. |
 | [`read_thread`](#read_thread) | Read | A conversation's messages as plain text. |
 | [`read_link`](#read_link) | Read | The conversation a Nimbra link points to. |
+| [`get_open`](#get_open) | Read | The conversation you have open in Nimbra, and the ones you picked. |
 | [`list_attachments`](#list_attachments) | Read | Names, types and sizes of a conversation's files. |
 | [`get_attachment`](#get_attachment) | Read | A file's content. |
 | [`change_threads`](#change_threads) | Triage | Archive, trash, star or mark conversations read or unread. |
@@ -128,6 +129,15 @@ The conversation of the email a Nimbra link names (`nimbra://message/…`, from 
 <Field value="max_chars" type="integer">
   As in `read_thread`: 1,000 to 100,000, default 20,000.
 </Field>
+
+### get_open
+
+What you have open in Nimbra at the moment the assistant asks, so "summarize this" or "archive these" needs no search or link. No inputs. The answer names, by account, `thread_id` and subject:
+
+- **open**: the conversation open in the Nimbra window you used last, either a message window of its own or the reader beside the list (`open_in` says which: `window` or `reader`).
+- **picked**: the conversations picked in the list, when two or more are, at most 50.
+
+The assistant reads them with `read_thread`. A conversation in an account that doesn't allow reading is left out without being named. When nothing is open, the assistant is told to ask you which email you mean. Nimbra answers only when asked: it never tells an assistant what you open as you go, and keeps no record of it.
 
 ### list_attachments
 

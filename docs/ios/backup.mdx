@@ -1,0 +1,126 @@
+---
+title: "Backup and new iPhones"
+description: "Export your Nimbra settings to a file, import them on another iPhone or iPad, and what moving to a new iPhone involves."
+date: "2026-12-23"
+category: "Settings"
+categoryOrder: 3
+order: 4
+navIcon: "archive"
+---
+
+# Backup and new iPhones
+
+Nimbra keeps your mail and sign-ins on the iPhone and leaves them out of iCloud and computer backups, so they never sit on someone else's server. To move to a new iPhone, you take your settings along in one file and sign in to your accounts again. Your mail comes back from your mail server.
+
+## What a backup file holds
+
+**Preferences, accounts, signatures, addresses and label colors, in one file. Passwords, sign-ins and mail stay out. The file is not encrypted.**
+
+| In the file | Not in the file |
+|---|---|
+| Your preferences | Passwords, app passwords and API tokens |
+| Your accounts and how to connect to them | Sign-ins with Google and Microsoft |
+| Each account's name, color, signatures and addresses | Your mail |
+| Label colors | Snoozes, reminders and blocked senders |
+| Your [Spaces](/ios/spaces) | The **Apple Contacts** switch |
+| This iPhone's own settings (see below) | |
+
+The iPhone's own settings are in the file too: theme and colors, **Inbox type**, **Account colors**, the Inbox zero look, swipe actions, notification sound and buttons, which accounts notify, your snooze time and **Only if nobody replies** choice, and **Anonymous usage counts**.
+
+**Apple Contacts** stays out on purpose: only you can let Nimbra read the contacts on a new iPhone, when iOS asks.
+
+<Callout type="warning">
+
+The file isn't encrypted. It has no passwords or mail, but it does list your addresses and signatures, so keep it somewhere private.
+
+</Callout>
+
+## Export your settings
+
+<Steps>
+<Step title="Open Backup">
+
+Go to **Settings** and scroll to **BACKUP**.
+
+</Step>
+<Step title="Tap Export…">
+
+iOS's save sheet opens with a file named **Nimbra Settings.json**.
+
+</Step>
+<Step title="Choose where to save it">
+
+Pick a folder in Files, such as iCloud Drive or On My iPhone, and save. Nimbra says **Saved as** the file's name, **Keep it somewhere safe.**
+
+</Step>
+</Steps>
+
+## Import settings
+
+<Steps>
+<Step title="Tap Import…">
+
+In **Settings › BACKUP**, tap **Import…** and choose the file in Files.
+
+</Step>
+<Step title="Review what changes">
+
+Nimbra shows **Replace your settings?** with what the file will do:
+
+- **ACCOUNTS ON THIS IPHONE**: accounts already here, whose signatures, addresses and label colors are replaced by the file's.
+- **ADDED, SIGNED OUT**: accounts from the file that aren't on the iPhone yet. Nimbra adds them, and you sign in to each one afterwards.
+- **NOT ON THIS IPHONE**: accounts the file can't add by itself. Add them yourself, then import again to bring back their signatures.
+
+If the file has Spaces, Nimbra says they replace yours.
+
+</Step>
+<Step title="Tap Replace">
+
+Your preferences become the ones in the file. Accounts on the iPhone that aren't in the file keep their own settings.
+
+</Step>
+<Step title="Sign in">
+
+For each added account, Nimbra says **Sign in to** the account **in Settings › Accounts.** Open its page and tap **Sign in again**.
+
+</Step>
+</Steps>
+
+Nimbra checks every value in a file before using it, and passes over anything it doesn't know. A file larger than 8 MB isn't a settings backup: Nimbra says "This file is too large to be a Nimbra settings backup." and doesn't open it.
+
+### Backups from a Mac or Android phone
+
+You can import a backup made by Nimbra on a Mac or an Android phone, and the other way round. Your accounts, signatures, addresses, label colors, Spaces and shared preferences come across. The iPhone's own settings listed above are kept in the file for the iPhone, so importing a backup from a Mac or Android phone leaves them as they are.
+
+## Move to a new iPhone
+
+<Steps>
+<Step title="On the old iPhone">
+
+Export your settings and save the file somewhere the new iPhone can reach, such as iCloud Drive.
+
+</Step>
+<Step title="On the new iPhone">
+
+Install Nimbra and add one account, so you reach the Inbox.
+
+</Step>
+<Step title="Import">
+
+Import the file. Your other accounts are added, signed out.
+
+</Step>
+<Step title="Sign in to each account">
+
+Sign in to each one from **Settings › Accounts**. Its mail downloads again from your mail server.
+
+</Step>
+</Steps>
+
+<Callout type="info">
+
+Restoring an iCloud backup or moving with Quick Start doesn't bring Nimbra's mail or sign-ins: the mail is left out of backups, and the key that unlocks it lives in a Keychain item that never leaves the old iPhone. Snoozes, reminders and blocked senders are kept on the old iPhone only. A message scheduled with **Send later** is sent by the iPhone that scheduled it, so keep the old iPhone on until it has gone, or send it now.
+
+</Callout>
+
+See also [Privacy and security](/ios/privacy-and-security) and, on the desktop app, [Backup](/backup).

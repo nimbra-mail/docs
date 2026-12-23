@@ -164,7 +164,19 @@ Send later is done by your phone, not a server. If Android delayed Nimbra's back
 
 <Accordion title="A message may already be sent: check Sent">
 
-The connection dropped while the message was going out, so Nimbra can't tell whether it arrived. It never sends twice by itself. Look in **Sent**; if it isn't there, send it again.
+The connection dropped while the message was going out, so Nimbra can't tell whether it arrived. It never sends twice by itself, and keeps the message in Drafts or on the phone. The same goes for scheduled messages: **A scheduled message may already be sent: check Sent before sending it again. It is in Drafts.** Look in **Sent**; if it isn't there, send it again.
+
+</Accordion>
+
+<Accordion title="My sent message isn't in Sent">
+
+On an IMAP account, the server sometimes takes the message but can't put its copy in Sent right then. Nimbra then says **Nimbra keeps a copy and files it in Sent when the server allows it.** The copy waits on the phone and is filed after a later mail check, or when you open **Sent**. The message itself is never sent again. If Nimbra says **Nimbra could not check that Sent has a copy.**, look in Sent to be sure.
+
+</Accordion>
+
+<Accordion title="You're offline. Keep Nimbra open until it's sent: it can't be kept on this phone.">
+
+Nimbra couldn't save the waiting message on the phone, so it can only send it while it's running. Keep Nimbra open until you're back online and the message goes out.
 
 </Accordion>
 

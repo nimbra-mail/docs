@@ -42,6 +42,24 @@ When two choices would land on the same moment, the menu shows it once. On a Fri
 
 Times are shown in your computer's 12 or 24 hour format.
 
+## Type a time
+
+Instead of picking, type when, in the field at the top of the menu (**Type a time**). The menu shows what it understood above the quick times, with the exact day and time under it, for example "Tomorrow, 4:00 PM" and "Wed, Dec 23, 4:00 PM". Press <Kbd>Enter</Kbd> to pick it.
+
+| Type | For |
+| --- | --- |
+| `30min`, `10m`, `1h`, `1.5h`, `1h30m` | Minutes or hours from now |
+| `7d`, `2w`, `10mo`, `1y` | Days, weeks, months or years from now, at 9:00 AM. Add a time: `7d 4pm` |
+| `16:30`, `4pm`, `noon` | That time today, or tomorrow if it has passed |
+| `2027-01-15`, `jan 5`, `5 jan`, `12/25`, `15th` | That date at 9:00 AM, or at the time you add: `jan 5 2pm` |
+| `mon`, `fri 4pm`, `next mon` | The next Monday, Friday at 4:00 PM, Monday of next week |
+| `tomorrow` (`t`, `tmrw`), `weekend`, `next week`, `next month`, `next year` | The day, at 9:00 AM unless you add a time |
+| `tonight`, `evening`, `eod`, `eow`, `eom` | Tonight, this evening, the end of the day, week or month |
+
+The words are English. Numbers with a unit (`7d`, `1h`), 24-hour times (`16:30`) and dates such as `2027-01-15` work in every language, and the menu's hint shows only those when Nimbra is in another language. A time that has already passed isn't offered.
+
+The same field is in **Remind me if no reply**, **Send later** and **Change time**.
+
 ## Pick a date
 
 Click **Pick a date** (or press <Kbd>Right</Kbd>) for a calendar.
@@ -162,6 +180,7 @@ The Snooze menu, and Send later's, work start to finish without the mouse.
 
 | Where | Key | What it does |
 | --- | --- | --- |
+| The field at the top | type a time | See [Type a time](#type-a-time). <Kbd>Enter</Kbd> picks what it understood |
 | The list of times | <Kbd>Up</Kbd> <Kbd>Down</Kbd> or <Kbd>Tab</Kbd> <Kbd>Shift+Tab</Kbd> | Move between the times, Pick a date and Only if nobody replies |
 | | <Kbd>Enter</Kbd> or <Kbd>Space</Kbd> | Pick the time, open Pick a date, or flip the switch |
 | | <Kbd>Right</Kbd> | Open Pick a date |

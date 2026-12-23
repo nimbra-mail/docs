@@ -236,6 +236,26 @@ Nimbra gets a recipient's certificate when they send you signed mail. Ask them f
 
 </Accordion>
 
+## OpenPGP
+
+<Accordion title="“Can't decrypt” on a message encrypted with OpenPGP">
+
+The message is encrypted for an OpenPGP key that isn't on this computer. Import your key, or its backup, on the account's page under **OpenPGP**. See [OpenPGP](/openpgp).
+
+</Accordion>
+
+<Accordion title="“Can't encrypt for … : there is no OpenPGP key for them yet.”">
+
+Click **Find key** in the composer. If their domain publishes no key, you can **Search keys.openpgp.org**, or ask them to send you their key and add it with **Add key**. See [Find someone's key](/openpgp#find-someones-key).
+
+</Accordion>
+
+<Accordion title="“The OpenPGP key for … changed”">
+
+Someone's key is no longer the one you verified or wrote to before. Check with them, in person or on a call, that the **Now** fingerprint is theirs before you trust it. See [When a key changes](/openpgp#when-a-key-changes).
+
+</Accordion>
+
 ## Notifications
 
 <Accordion title="No notifications on a Mac">
@@ -320,6 +340,8 @@ Addresses, passwords and sign-ins are hidden, your home folder shows as `~`, and
 | **Copy** | Copies the report, to paste in an email or a GitHub issue. |
 | **Show log file** | Shows `nimbra.log` in Finder or File Explorer, or opens its folder on Linux. |
 | **Refresh** | Makes the report again. |
+| **Wrap lines** | Wraps long log lines instead of scrolling sideways. |
+| **Clear log** | Empties the log on this computer (it asks first). Clear it, then make the problem happen again, so the log holds only what matters. |
 
 **Email to support** needs an account to send from and no message already open; otherwise use **Copy**.
 

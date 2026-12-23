@@ -120,6 +120,10 @@ If an IMAP account's server has no Sent folder, the notice after sending says so
 
 Import a certificate to sign and encrypt this account's mail. See [S/MIME](/smime).
 
+### OpenPGP
+
+Create or import an OpenPGP key to sign and encrypt this account's mail, export its public key and back it up. See [OpenPGP](/openpgp).
+
 ### Storage
 
 - **Keep mail on this computer for** sets how far back this account's mail is kept on your computer. It follows the choice in **Settings › Privacy & Security** unless you pick another here.
@@ -147,12 +151,12 @@ To turn it off, use its switch in **Settings › Accounts**. Nimbra says "Turned
 
 **What is deleted from this computer:**
 
-- the account's sign-in, password or API token, and its S/MIME certificate, from your keychain
+- the account's sign-in, password or API token, its S/MIME certificate and its OpenPGP key, from your keychain
 - all of its mail kept on this computer
 
 **What is not touched:** your mail on the server, and your other accounts.
 
-**Signing out of the account on screen** keeps its signatures, label colours, how long its mail is kept, and its S/MIME choices in your settings, so adding it back later brings them back. **Signing out of another account** from the list removes those too.
+**Signing out of the account on screen** keeps its signatures, label colours, how long its mail is kept, and its S/MIME and OpenPGP choices in your settings, so adding it back later brings them back. **Signing out of another account** from the list removes those too.
 
 If the last account that was on is signed out, Nimbra turns on the first account that is off and shows it. Signing out of your last account also deletes what Nimbra kept from Apple Contacts, and turns Apple Contacts off.
 

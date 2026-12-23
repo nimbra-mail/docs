@@ -1,0 +1,144 @@
+---
+title: "OpenPGP"
+description: "Sign and encrypt mail with an OpenPGP key you create or import, find other people's keys, and check that they are theirs."
+date: "2026-12-23"
+category: "Privacy and security"
+categoryOrder: 8
+order: 3
+navIcon: "key-round"
+---
+
+# OpenPGP
+
+OpenPGP (often just PGP) signs your mail, so recipients can see it is from you and hasn't changed, and encrypts it, so only the people you send it to can read it. Unlike [S/MIME](/smime), it needs no certificate from a company: you make your own key in one click, or bring the one you already use. Nimbra reads and writes PGP/MIME, the kind other mail programs such as Thunderbird, Proton Mail and Mailvelope send, on every kind of account.
+
+Nothing changes for an account without a key.
+
+## Your key
+
+Each account has its own key. Open **Settings › Accounts** and click the pencil (**Edit account**) beside the account. Under **OpenPGP › Key**:
+
+- **Create key** makes a new key for the account's address (Ed25519). It takes a moment.
+- **Import…** takes the key you already have, as an `.asc`, `.gpg` or `.key` file. It must be the secret key, not only the public one. If the key is protected with a passphrase, Nimbra asks for **Passphrase for** the file once.
+
+The row then shows the key's fingerprint, its kind and when it was made (and when it expires, if it does).
+
+<Callout type="info">
+Nimbra keeps your key in your Keychain, Windows Credential Manager or login keyring, never the file or its passphrase.
+</Callout>
+
+### If the import fails
+
+| Message | What it means |
+|---|---|
+| That file isn't an OpenPGP key. | The file is damaged, or holds something else. |
+| That passphrase doesn't unlock the key. | Check the passphrase and try again. |
+| That's a public key. Import the secret key to sign and read encrypted mail. | Export the secret key from the program you made it in, and import that. |
+| This key is for another address than this account's. | Import it on the account whose address it names. |
+| This key has expired, was revoked, or can't be used. | Extend or replace the key in the program you made it in. |
+| The key couldn't be saved in the Keychain (or Credential Manager, or the keyring). | Allow Nimbra access to your secret store when it asks, then try again. See [Troubleshooting](/troubleshooting#keychain-and-keyring). |
+
+### Share and back up your key
+
+- **Public key › Export…** saves the key other people need to encrypt mail to you and check your signature. Send it to them, or put it on your website.
+- **Back up secret key › Back up…** saves your whole key. Type a **Passphrase for the backup** to protect the file (you'll need it to import the key again), or leave it empty to save it without one. Anyone with this file can read mail encrypted for you and sign as you, so keep it somewhere safe.
+
+Your key isn't in a [settings backup](/backup). On a new computer, import your backup file again.
+
+### Remove your key
+
+Click **Remove**. Nimbra asks "Remove the OpenPGP key for" the address first: mail encrypted for it won't open on this computer until you import it again, so back it up first if this is its only copy. Signing out of the account removes its key too.
+
+## Sign and encrypt by default
+
+Under the key, two switches set what new messages from this account do. Both are off until you turn them on.
+
+| Setting | What it does |
+|---|---|
+| **Sign new messages with OpenPGP** | Recipients can see the message is from you and hasn't changed. |
+| **Encrypt new messages with OpenPGP** | Only recipients whose OpenPGP key Nimbra has can read them. |
+
+An account with both an S/MIME certificate and an OpenPGP key also has **New mail uses**: pick **S/MIME** or **OpenPGP** for the messages it signs and encrypts.
+
+## In the composer
+
+When the account you write from has a key, the toggles beside the paperclip are:
+
+- **Sign with your OpenPGP key**: turned on, it reads **Signed with your OpenPGP key**.
+- **Encrypt**: turned on, it reads **Encrypted for its recipients**.
+- **Attach my public key**: adds your public key to the message, so the person can write back encrypted. Turned on, it reads **Your public key is attached**.
+
+Change them for the message you are writing. See [Writing a message](/compose).
+
+### Find someone's key
+
+To encrypt, Nimbra needs a key for every recipient. When one is missing, the composer says "Can't encrypt for" them and offers **Find key** (**Find keys** for several).
+
+<Steps>
+<Step title="Their own domain">
+
+**Find key** asks the recipient's own mail domain for their key (Web Key Directory). Nothing is looked up until you click it. If the domain publishes one, Nimbra says "Found the keys. You can send it encrypted now."
+
+</Step>
+<Step title="keys.openpgp.org, if you ask">
+
+If their domain doesn't publish a key, Nimbra says so and offers **Search keys.openpgp.org**. That server then learns whose key you looked for, which is why Nimbra only asks it when you do.
+
+</Step>
+<Step title="Nothing found">
+
+If keys.openpgp.org has no key either, ask them to send you theirs, or turn off **Encrypt**.
+
+</Step>
+</Steps>
+
+If the account has no key on this computer, sending stops with "This message asks to be signed or encrypted, but this account has no OpenPGP key on this computer. Turn both off, or add a key in Settings."
+
+## Reading signed and encrypted mail
+
+Signed mail shows a seal by the sender. Hover it for the details and the key's fingerprint.
+
+| Badge | Meaning |
+|---|---|
+| **Signed** | The signature is valid and you verified this key. The message hasn't changed since it was signed. |
+| **Signed, key not verified** | The signature is valid. To be sure the key is the sender's, compare its fingerprint with them, then mark it verified in Settings. |
+| **Signer doesn't match** | The signature is valid, but the key is for another address than the sender's. |
+| **Signed and encrypted** | Signed as above, and encrypted for you. |
+| **Signature invalid** | The message changed after it was signed, or the signature is damaged. |
+| **Encrypted** | The message was encrypted for you, and decrypted on this computer. |
+| **Can't decrypt** | The message is encrypted with OpenPGP for a key that isn't on this computer. Add your OpenPGP key in Settings to read it. |
+
+Mail encrypted for you opens like any other. Only the message's own headers name its sender: a From or Subject hidden inside the signed part is never shown in their place.
+
+### A key attached to a message
+
+When a message has an OpenPGP key attached, Nimbra says "This message has an OpenPGP key attached. Add it to write to its owner encrypted." Click **Add key**. Nimbra never adds an attached key by itself.
+
+## People's keys
+
+Once one of your accounts has a key, **Settings › Accounts** has **People's OpenPGP keys**: the list of the keys Nimbra encrypts mail to people with and checks their signatures with, for all your accounts. Each shows its fingerprint and where it came from:
+
+| Where from | How |
+|---|---|
+| **From their mail** | Sent in the header of their signed or encrypted mail (Autocrypt). Nimbra learns these only for accounts that have a key. |
+| **From their domain** | Found with **Find key**. |
+| **From keys.openpgp.org** | Found when you searched keys.openpgp.org. |
+| **Attached to a message** | Added with **Add key**. |
+| **Imported** | Imported with **Import…** beside **Import a public key**, at the top of the list. |
+
+Nimbra keeps these keys encrypted on your computer. Click **Remove** to forget one: mail to that person can't be encrypted until Nimbra has a key for them again.
+
+### Verify a key
+
+A key Nimbra found is **Not verified** until you check it. Click **Verify…**, then compare the fingerprint with the person, in person or on a call. Click **Mark verified** only if every group matches.
+
+### When a key changes
+
+A key you verified or imported is never replaced quietly. If someone's key changes, it shows as **Changed**, and their mail says "The OpenPGP key for" them "changed. Before you trust it, check with them that the new fingerprint is theirs.", with the **Before** and **Now** fingerprints side by side.
+
+## What leaves your computer
+
+- Your secret key never does. Only your public key goes out, in the header of mail you sign or encrypt, and when you attach or export it.
+- **Find key** asks the recipient's own domain, and keys.openpgp.org only when you click **Search keys.openpgp.org**. Nimbra never looks up a key on its own.
+
+See [Privacy and security](/privacy-and-security).

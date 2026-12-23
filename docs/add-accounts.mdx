@@ -141,11 +141,14 @@ Switching Security moves the port to match (993 and 143 for IMAP, 465 and 587 fo
 Sometimes a server's certificate doesn't match the name Nimbra connected to. Nimbra explains what it found and offers one button to fix it:
 
 - **The certificate is for another name.** Common with shared hosting. Nimbra shows the name on the certificate and offers **Use** with that name, which puts it in the server field. The certificate is still checked as usual.
+- **The certificate names another organization.** When the name on the certificate isn't part of your provider's own domain, Nimbra warns that it "belongs to another organization. Someone may be posing as your provider to get your password." **Use** then only fills in the name: nothing is sent until you choose to continue. Do that only if your provider gave you that name.
 - **A server on this computer has a certificate of its own.** This is how programs such as Proton Mail Bridge work. Nimbra shows the certificate's SHA-256 fingerprint and offers **Trust this certificate**, which trusts that one certificate for that one server only. Trust it only if you set up such a program yourself. Nimbra offers this only for servers on your own computer.
 
 ### JMAP (Fastmail, Stalwart and other servers)
 
 JMAP is a newer, faster way to reach a mail server, with new mail pushed to you at once. When you type an address under **Another address**, Nimbra also looks for a JMAP server for it. If it finds one, the form changes to match.
+
+If the JMAP server your domain lists, or the one its JMAP address sends Nimbra on to, belongs to another organization, Nimbra names it and says "Someone may be posing as your provider to get your password." It signs in there only once you agree, so continue only if your provider gave you that server. Your password or API token never follows a JMAP server's redirect anywhere else. Providers whose servers Nimbra already knows, such as iCloud and Yahoo, aren't looked up for JMAP.
 
 **Fastmail** signs in with an **API token**, so your Fastmail password stays with Fastmail:
 

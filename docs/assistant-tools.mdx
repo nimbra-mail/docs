@@ -255,7 +255,7 @@ See [Labels and folders](/labels-and-folders).
 
 An assistant at **Drafts** level writes drafts the way Nimbra's composer does: threaded in the conversation, from the right address, with your signature and the quote added. Drafts are saved in the account's Drafts. Nothing is sent: that takes `send_draft` and your yes.
 
-An assistant can change or delete only drafts it wrote itself. Nimbra remembers up to 500 drafts per assistant.
+An assistant can change or delete only drafts it wrote itself, and only until you schedule one with **Send later**: a scheduled draft goes out as you left it, and assistants can't change, delete or send it unless you cancel the schedule. Nimbra remembers up to 500 drafts per assistant.
 
 ### create_draft
 
@@ -310,7 +310,7 @@ Changes a draft this assistant wrote. Each field given replaces the draft's; tho
 </Field>
 
 <Field value="draft_id" type="string" required>
-  A draft this assistant wrote.
+  A draft this assistant wrote, and not scheduled with Send later.
 </Field>
 
 <Field value="to" type="string[]">
@@ -350,7 +350,7 @@ Deletes a draft this assistant wrote.
 </Field>
 
 <Field value="draft_id" type="string" required>
-  A draft this assistant wrote.
+  A draft this assistant wrote, and not scheduled with Send later.
 </Field>
 
 ### Files for drafts
@@ -382,7 +382,7 @@ Asks you to send a draft this assistant wrote. Nimbra shows you the whole messag
 </Field>
 
 <Field value="draft_id" type="string" required>
-  A draft this assistant wrote.
+  A draft this assistant wrote, and not scheduled with Send later.
 </Field>
 
 ## Search operators

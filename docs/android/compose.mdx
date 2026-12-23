@@ -101,11 +101,20 @@ Set the time in **Settings › Undo send**: **Off**, **5 seconds** (the default)
 
 If a message can't go (no recipient, or too large), it stays in Compose with **Not sent:** and the reason.
 
+On an IMAP account, the server sometimes takes the message but can't put its copy in Sent right then. The toast then adds a note:
+
+- **Nimbra keeps a copy and files it in Sent when the server allows it.** The copy waits on the phone and goes into Sent after a later mail check, or when you open Sent. The message itself is never sent again.
+- **Nimbra could not check that Sent has a copy.** Look in Sent to be sure.
+
+Gmail, Microsoft and JMAP accounts file their own copies, so they never show these notes.
+
 **Done after reply or forward** (off by default) marks a conversation done when you send a reply or forward from it.
 
 ### Offline
 
 If you send while offline, Nimbra says **You're offline. It's sent when you're back.** and keeps the message on the phone. The Inbox shows how many are waiting, such as **1 WAITING**. When you're back online, Nimbra sends them and tells you: **Back online. The waiting message was sent.**
+
+If Nimbra can't save the waiting message on the phone, it says instead: **You're offline. Keep Nimbra open until it's sent: it can't be kept on this phone.** The message goes out once you're back online, as long as Nimbra stays open. If you close Nimbra before then, it isn't sent.
 
 Nimbra never sends a message twice on its own. If it can't tell whether a message went out (the connection dropped while sending), it says the message **may already be sent: check Sent before sending it again.**
 
@@ -138,6 +147,8 @@ Send later writes the message now and sends it at a time you pick.
 **Nimbra sends it from this phone at that time, or as soon as it can run after.** There's no server sending it for you. If Android holds back Nimbra's background work (to save battery, for example), the message goes the next time Nimbra runs, and Nimbra tells you **A scheduled message was sent.** See [Notifications and background checks](/android/notifications#in-the-background).
 
 </Callout>
+
+If the server never answered while a scheduled message was going out, Nimbra can't tell whether it was sent, and it doesn't try again by itself. The message stays in Drafts and Nimbra says **A scheduled message may already be sent: check Sent before sending it again. It is in Drafts.** (or how many, when there are several). Look in Sent, and send it again only if it isn't there.
 
 ## Keyboard
 

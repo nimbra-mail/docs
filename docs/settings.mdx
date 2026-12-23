@@ -117,9 +117,12 @@ The list of your accounts, and a page for each.
 | **Mailbox behaviors** | Which folders are Archive, Trash, Spam, Sent and Drafts. Gmail shows only Archive, which can also add a label. Picking Sent for an IMAP account with none files the copies Nimbra kept | **Server default**, or one of the account's folders | Server default |
 | **Shared mailboxes** | Microsoft 365 mailboxes you have Full Access to, such as support@, shown under Shared in the sidebar. Microsoft accounts only | **Add**, remove | None |
 | **S/MIME** | **Certificate** (**Import…** a .p12 or .pfx), **Sign new messages**, **Encrypt new messages** | On or off | Off |
+| **OpenPGP** | **Key** (**Create key** or **Import…** an .asc, .gpg or .key), **Public key › Export…**, **Back up secret key**, **Sign new messages with OpenPGP**, **Encrypt new messages with OpenPGP**, and **New mail uses** (S/MIME or OpenPGP) when the account has both | On or off | Off |
 | **Storage** | **Keep mail on this Mac for** this account, how much is kept, and **Clear this account's mail** | Same as Privacy & Security | The choice in Privacy & Security |
 
-Details: [Manage accounts](/manage-accounts), [Addresses and aliases](/addresses), [S/MIME](/smime), [Sync and offline](/sync-and-offline).
+Details: [Manage accounts](/manage-accounts), [Addresses and aliases](/addresses), [S/MIME](/smime), [OpenPGP](/openpgp), [Sync and offline](/sync-and-offline).
+
+Once an account has an OpenPGP key, the Accounts page also lists **People's OpenPGP keys**, with **Verify…** and **Remove** for each. See [OpenPGP](/openpgp#peoples-keys).
 
 ## Spaces
 
@@ -204,6 +207,7 @@ Details: [Sending, Undo send and Send later](/sending), [Addresses and aliases](
 | **Show sender pictures** | The sender's picture in the notification | On or off | On |
 | **Badge app icon** | The unread count on Nimbra's icon in the Dock, the taskbar or the dock | On or off | On |
 | **Badge counts** | Which mail the badge counts | **Inbox**, **All folders** | Inbox |
+| **Show unread count in the menu bar** | The unread count beside Nimbra's icon in the menu bar, counted as the badge is, with the Dock badge on or off. Mac only, and only while **Show Nimbra in the menu bar** is on in General | On or off | Off |
 | **Spaces on the badge** | Which Spaces' unread mail adds to the badge. With Spaces | One switch per Space | All on |
 | **Mute new mail notifications** | No notifications from that account | One switch per account | All off |
 | **Mute Spaces** | A muted Space sends no notifications and shows no badge. With Spaces | One switch per Space | All off |
@@ -257,6 +261,7 @@ Details: [Change shortcuts and presets](/custom-shortcuts), [Keyboard shortcuts]
 |---|---|---|---|
 | **Writing help** | Summaries, translations and edits from a model you choose. Nimbra has no server of its own: requests go only where you pick | On or off | Off |
 | **Provider** (under **Where requests go**) | Where requests go | **On this Mac**, **Anthropic API**, **OpenAI API**, **Gemini API**, **Other service**, **Claude Code**, **Codex**, **Antigravity** | |
+| **Write like me** | Shows the model up to 10 emails you sent, so what it writes sounds like you | On or off | Off |
 | **Address** | Where a model on this computer, or another service, listens | | Found by itself for Ollama and LM Studio |
 | **API key** | Your key for the provider, kept in the Keychain (Credential Manager, the keyring). **Save** or **Forget** | | |
 | **Model** | The model to use, with **Refresh** | The provider's models | **Default** |
@@ -290,5 +295,9 @@ A report of how Nimbra is doing, to help with a problem such as an account that 
 | **Copy** | Copies the report, to paste in a message to support or in a report on GitHub |
 | **Show log file** | Shows Nimbra's log file in Finder or File Explorer. On Linux, opens its folder |
 | **Refresh** | Makes the report again |
+| **Wrap lines** | Wraps the log's long lines instead of scrolling sideways | On or off |
+| **Clear log** | Empties Nimbra's log on this computer, after asking "Clear the log?". New lines start from now |
+
+The report shows as cards: the versions and what the mailbox shows first, then the log, then each account folded until you open it, with how far back its mail is kept ("All kept" when all of it is), its "Last error:" and anything "Waiting to go out".
 
 Diagnostics also opens from **Help › Diagnostics…** on a Mac and from **Settings › About**. Details: [Troubleshooting](/troubleshooting).

@@ -1,0 +1,213 @@
+---
+title: "Troubleshooting"
+description: "Fixes for sign-in, sync, notifications, sending and other problems in Nimbra for iPhone and iPad."
+date: "2026-12-23"
+category: "Settings"
+categoryOrder: 3
+order: 6
+navIcon: "life-buoy"
+---
+
+# Troubleshooting
+
+Most problems come down to a password, a connection, or iOS holding back background work. Find what you're seeing below. Messages in **bold** are what Nimbra shows.
+
+## Signing in
+
+<Accordion title="Gmail doesn't take my password">
+
+While Google reviews Nimbra, Gmail is added with an app password, not your Google password. If Nimbra says **Use an app password from your Google Account, not your Google password.**, make one: turn on 2-Step Verification in your Google Account, then tap **Make an app password** in the Gmail form. See [Add your accounts](/ios/add-accounts#gmail).
+
+</Accordion>
+
+<Accordion title="The server did not take that password">
+
+Check the password, then check whether your provider needs an app password. Yahoo, AOL and iCloud take only app passwords in mail apps, and so do most providers once two-step sign-in is on. Nimbra names the provider when it knows, with a **How?** link. See [Services that need an app password](/ios/add-accounts#services-that-need-an-app-password).
+
+</Accordion>
+
+<Accordion title="Nimbra could not find this account's servers">
+
+Nimbra looks up servers from your address, but some providers don't publish them. Type them in yourself: you'll find them on your provider's help pages, usually under "IMAP" or "mail app settings". See [Entering the servers yourself](/ios/add-accounts#entering-the-servers-yourself).
+
+</Accordion>
+
+<Accordion title="Nimbra could not reach the server">
+
+Check that the iPhone is online. If you typed the servers, check their names, ports and security. Some Wi-Fi networks (at work, in hotels) block mail ports; try mobile data.
+
+</Accordion>
+
+<Accordion title="The server's certificate is for another name">
+
+The server's certificate is made out to a different name than the one you typed. If Nimbra offers to use the other name, accept it: Nimbra uses that name and checks the certificate as usual. If it says the certificate is for other names **so Nimbra did not connect**, ask your provider for the right server name. See [Certificates for another name](/ios/add-accounts#certificates-for-another-name).
+
+</Accordion>
+
+<Accordion title="This address signs in with Microsoft">
+
+Outlook.com, Hotmail and Microsoft 365 addresses sign in on Microsoft's page. Go back and choose **Continue with Microsoft**.
+
+</Accordion>
+
+<Accordion title="The sign-in page could not open. Try again.">
+
+Nimbra couldn't show Google's or Microsoft's sign-in page. Check that the iPhone is online, then try again.
+
+</Accordion>
+
+## Accounts and sync
+
+<Accordion title="An account says it was signed out">
+
+**This account was signed out. Sign in again to keep getting mail.** This happens when you change your password, or the provider ends Nimbra's access. Open **Settings**, tap the account and tap **Sign in again**. See [Settings reference](/ios/settings#account-page).
+
+</Accordion>
+
+<Accordion title="New mail doesn't show up while Nimbra is open">
+
+Pull down on the list to check now. If the top of the Inbox says **OFFLINE**, Nimbra can't reach your mail: check the connection. **Settings › Mail › Check for mail** sets how often Nimbra looks while open (30 seconds by default).
+
+</Accordion>
+
+<Accordion title="Your mail service is busy right now. Try again in a minute.">
+
+Your provider is asking apps to slow down. Nimbra waits and tries again by itself for about a minute before it says this. Leave it a minute, then try again.
+
+</Accordion>
+
+<Accordion title="The mailbox is being listed again.">
+
+Your provider asked Nimbra to list a mailbox from the start, which happens after long gaps. Nimbra does it by itself; give it a moment.
+
+</Accordion>
+
+<Accordion title="Nimbra could not read its Keychain. Unlock your iPhone and try again.">
+
+Nimbra's sign-ins and the key to your mail are in the iPhone's Keychain, which opens only after the iPhone has been unlocked once since it was turned on. Unlock the iPhone and try again.
+
+</Accordion>
+
+<Accordion title="Nimbra takes a lot of space on my iPhone">
+
+Each account's page in Settings shows how much it takes under **STORAGE**. **Clear this account's mail** frees it; the mail stays on the server and downloads again as you need it. **Settings › Privacy & Security › Clear mail kept on this iPhone** does it for every account, and also deletes snoozes, reminders and blocked senders.
+
+</Accordion>
+
+## Notifications are late or missing
+
+How fast you hear about new mail depends on the account: Microsoft and Gmail have push, IMAP and JMAP accounts wait for iOS to let Nimbra check. See [Notifications](/ios/notifications#how-new-mail-reaches-your-iphone).
+
+<Accordion title="I get no notifications at all">
+
+Check, in order:
+
+1. **Settings › Mail › Notifications › Notify me about new mail** is on.
+2. The account's switch under **FROM** is on, and its [Space](/ios/spaces) isn't muted.
+3. **Notify about** is set the way you expect: **Inbox** doesn't notify for mail your filters move into folders or labels.
+4. iOS allows Nimbra's notifications: the iPhone's **Settings › Notifications › Nimbra**. A Focus can hold them back too.
+5. The sender isn't [blocked](/ios/blocking).
+
+</Accordion>
+
+<Accordion title="Notifications from an IMAP or JMAP account come late">
+
+These accounts have no push: while Nimbra is closed, iOS decides when it may check, based on how you use your iPhone. Checks come less often in Low Power Mode, or when Background App Refresh is off for Nimbra (the iPhone's **Settings › General › Background App Refresh**). Opening Nimbra always checks at once.
+
+</Accordion>
+
+<Accordion title="Sign in to this account again to get its new mail the moment it arrives.">
+
+The account was signed in before push existed. Open its page in **Settings** and sign in again; from then on, its new mail arrives by push.
+
+</Accordion>
+
+<Accordion title="The notification buttons don't work on the lock screen">
+
+That's on purpose: **Done**, **Mark as read** and **Delete** work only once the iPhone is unlocked, so nobody else can act on your mail.
+
+</Accordion>
+
+## Sending
+
+<Accordion title="A scheduled message went out late">
+
+Send later is done by your iPhone, not a server. If the iPhone was off or offline, or iOS didn't let Nimbra run at that time, the message goes as soon as Nimbra can run. Opening Nimbra sends anything due. See [Writing and sending](/ios/compose#send-later).
+
+</Accordion>
+
+<Accordion title="A message may already be sent: check Sent">
+
+The connection dropped while the message was going out, so Nimbra can't tell whether it arrived. It never sends twice by itself, and keeps the message in Drafts or on the iPhone. The same goes for scheduled messages, which Nimbra says **may already be sent: check Sent before sending them again. They are in Drafts.** Look in **Sent**; if it isn't there, send it again.
+
+</Accordion>
+
+<Accordion title="My sent message isn't in Sent">
+
+On an IMAP account, the server sometimes takes the message but can't put its copy in Sent right then. Nimbra then says **Nimbra keeps a copy and files it in Sent when the server allows it.** The copy waits on the iPhone and is filed after a later mail check, or when you open **Sent**. The message itself is never sent again. If Nimbra says **Nimbra could not check that Sent has a copy.**, look in Sent to be sure.
+
+</Accordion>
+
+<Accordion title="You're offline. Keep Nimbra open until it's sent: it can't be kept on this iPhone.">
+
+Nimbra couldn't save the waiting message on the iPhone, so it can only send it while it's running. Keep Nimbra open until you're back online and the message goes out.
+
+</Accordion>
+
+<Accordion title="Attachments can be 25 MB in total">
+
+A message's attachments can add up to 25 MB. Send large files in several messages, or share a link to them instead.
+
+</Accordion>
+
+<Accordion title="This draft was deleted from another device">
+
+You (or another app) deleted or sent the draft elsewhere while it was open here. Keep writing and Nimbra saves it as a new draft, or close it.
+
+</Accordion>
+
+## Reading
+
+<Accordion title="Images don't show in a message">
+
+Check **Settings › Appearance › Load remote images**. With it off, tap **Load images** in the message. In reader view, images follow **Show images in reader mode**. See [Reading mail](/ios/reading).
+
+</Accordion>
+
+<Accordion title="Deleting for good needs one more permission from Google">
+
+For Gmail accounts signed in with Google, Nimbra asks for full mail access only when you first delete forever or empty Trash or Spam. Nimbra shows **One more permission**: tap **Continue** and allow it on Google's page. Nothing is deleted until you allow it.
+
+</Accordion>
+
+<Accordion title="This message could not be loaded.">
+
+Tap **Try again**. If you're offline, connect first, then try again.
+
+</Accordion>
+
+## Contacts
+
+<Accordion title="Nimbra is not allowed to read your contacts">
+
+You turned on **Apple Contacts** but iOS was told no. Tap **Open Settings** and allow Contacts for Nimbra, or turn **Apple Contacts** off. See [Privacy and security](/ios/privacy-and-security#apple-contacts).
+
+</Accordion>
+
+## New iPhone
+
+<Accordion title="My accounts didn't move to my new iPhone">
+
+Nimbra keeps your mail and sign-ins out of iCloud and computer backups on purpose, so nothing private sits on someone else's server. Export your settings on the old iPhone and import them on the new one, then sign in to each account. See [Backup and new iPhones](/ios/backup).
+
+</Accordion>
+
+<Accordion title="This file is too large to be a Nimbra settings backup.">
+
+A settings backup is never larger than 8 MB, so Nimbra doesn't open a bigger file. Check that you picked the file Nimbra exported, named like **Nimbra Settings.json**.
+
+</Accordion>
+
+## Still stuck?
+
+If something doesn't work as these pages say, report it in the [iOS repository's issues](https://github.com/nimbra-mail/ios/issues), with your iPhone or iPad model, its iOS version, and the version shown in **Settings › About**.

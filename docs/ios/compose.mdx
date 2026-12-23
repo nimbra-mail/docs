@@ -40,7 +40,7 @@ As you type, **Suggestions** float under the field, best first. They come from p
 Tap **From** for a menu of your accounts (in the Space shown) with each one's extra addresses under it, and **Edit addresses…**.
 
 - A **reply** starts from the address the message was sent to.
-- A **new message** starts from the account you're looking at. In **All inboxes**, and for links from other apps, it starts from **Settings › Composing › Send new messages from**.
+- A **new message** starts from the account you're looking at. In **All inboxes**, it starts from **Settings › Composing › Send new messages from**.
 - Gmail starts from your default "Send mail as" address in Gmail.
 
 Changing **From** also changes the signature to that address's. To add addresses, see [Settings reference](/ios/settings#addresses).
@@ -97,13 +97,22 @@ If you change the same draft on another device, Nimbra tells you while you write
 
 ## Sending and Undo send
 
-Tap **Send** (the paper plane), or press <Kbd>Cmd+Enter</Kbd> on an iPad keyboard. A toast says "Sending…" with a bar that runs out and **Undo**. Tap **Undo** to bring the message back into Compose. When it's gone, Nimbra says "Message sent.".
+Tap **Send** (the paper plane), or press <Kbd>Cmd+Enter</Kbd> on an iPad keyboard. A toast says "Sending…" with a bar that runs out and **Undo**. Tap **Undo** to bring the message back into Compose. When it's gone, Nimbra says "Message sent."
+
+On an IMAP account, the server sometimes takes the message but can't put its copy in Sent right then. The toast then adds a note:
+
+- "Nimbra keeps a copy and files it in Sent when the server allows it." The copy waits on this iPhone and goes into Sent after a later mail check, or when you open Sent. The message itself is never sent again.
+- "Nimbra could not check that Sent has a copy." Look in Sent to be sure.
+
+Gmail, Microsoft and JMAP accounts file their own copies, so they never show these notes.
 
 Choose how long you have in **Settings › Composing › Undo send**: **Off**, **5 seconds** (default), **10 seconds**, **20 seconds** or **30 seconds**.
 
 ### Offline
 
 If you send while offline, Nimbra says "You're offline. It's sent when you're back." The message waits on the iPhone, and the Inbox shows how many are waiting. When you're back: "Back online. The waiting message was sent."
+
+If Nimbra can't save the waiting message on the iPhone, it says instead: "You're offline. Keep Nimbra open until it's sent: it can't be kept on this iPhone." The message goes out once you're back online, as long as Nimbra stays open. If you close Nimbra before then, it isn't sent.
 
 <Callout type="note">
 
@@ -145,5 +154,7 @@ Nimbra says "Scheduled for" the time you chose. The message waits in Drafts unti
 Nimbra sends it from this iPhone at that time, or as soon as iOS lets it run after. If your iPhone is off or offline at that time, the message goes out later. When messages go out in the background, Nimbra tells you: "A scheduled message was sent."
 
 </Callout>
+
+If the server never answered while a scheduled message was going out, Nimbra can't tell whether it was sent, and it doesn't try again by itself. The message stays in Drafts and Nimbra says so: "3 scheduled messages may already be sent: check Sent before sending them again. They are in Drafts." For one message, it names its subject. Look in Sent, and send it again only if it isn't there.
 
 On the desktop app, see [Writing a message](/compose) and [Sending, Undo send and Send later](/sending).

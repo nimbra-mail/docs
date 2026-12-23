@@ -134,6 +134,7 @@ Nimbra connects to the places below, and only for the reason given.
 | Your email address, for news | nimbra.me | Only if you choose **Keep me posted** (below) |
 | Text for writing help | The provider you choose | Only with writing help turned on and set up (below) |
 | Mail an assistant reads | That assistant's provider | Only with assistants turned on, for accounts you allow (below) |
+| A recipient's OpenPGP key lookup | Their own mail domain, and keys.openpgp.org only if you ask | Only when you click **Find key**, then **Search keys.openpgp.org**, in the composer. See [OpenPGP](/openpgp#find-someones-key). |
 | A diagnostics report | Whoever you send it to | Only when you send or copy it yourself. See [Troubleshooting](/troubleshooting#diagnostics). |
 
 ### Anonymous usage counts
@@ -201,7 +202,7 @@ There is no single erase button. Choose how much to remove:
 
 Both clear buttons ask for a second click (**Click again to clear**). Your mail stays on the server and downloads again as needed. Clearing one account leaves your other accounts, sender pictures, Apple Contacts and your chosen account picture alone. **Clear all** also clears accounts that are turned off, and turns Apple Contacts off.
 
-**Signing out** deletes the account's sign-in, password or token, its S/MIME certificate, and all its kept mail from this computer. Its mail on the server, and your other accounts, stay as they are. See [Manage accounts](/manage-accounts).
+**Signing out** deletes the account's sign-in, password or token, its S/MIME certificate, its OpenPGP key, and all its kept mail from this computer. Its mail on the server, and your other accounts, stay as they are. See [Manage accounts](/manage-accounts).
 
 ### Uninstalling
 
@@ -235,6 +236,9 @@ Remove the remaining entries named `nimbra` from the Keychain (Keychain Access),
 <Columns cols={2}>
 <Card title="S/MIME" icon="file-key" href="/smime">
     Sign and encrypt mail with your own certificate.
+</Card>
+<Card title="OpenPGP" icon="key-round" href="/openpgp">
+    Sign and encrypt mail with a key you create or import.
 </Card>
 <Card title="Backup and moving computers" icon="archive" href="/backup">
     What a settings backup holds, and what it never does.

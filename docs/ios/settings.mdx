@@ -37,7 +37,7 @@ This page lists every screen in Nimbra's Settings, with what each setting does a
 
 | Setting | What it does | Default |
 |---|---|---|
-| **Send new messages from** | The account new messages start from in **All inboxes** and for links from other apps. Shown with more than one account. | |
+| **Send new messages from** | The account new messages start from in **All inboxes**. On a single account, its own address is used. Shown with more than one account. | |
 | **Undo send** | How long you have to take a message back: **Off**, **5 seconds**, **10 seconds**, **20 seconds**, **30 seconds**. | **5 seconds** |
 | **Quote in replies** | Includes the message you answer. | On |
 | **Done after reply or forward** | Marks a conversation done once your reply or forward to it is sent. | Off |
@@ -92,7 +92,13 @@ Tap a signature, or **New signature**, to open the editor:
 <Tabs>
 <TabContent title="Gmail">
 
-Addresses come from **Send mail as** in Gmail and stay in step with it. **Open Gmail settings** goes to Gmail's settings to add one. Tap an address to see how Gmail sends it, who replies go to, and the signature it starts with. **Use Gmail's signature** brings in the signature you set in Gmail.
+Addresses come from **Send mail as** in Gmail and stay in step with it. **Open Gmail settings** goes to Gmail's settings to add one. **Use Gmail's signature** brings in the signature you set in Gmail.
+
+Tap an address to see its **SENDING** section:
+
+- **Sent by**: **Gmail**, or the address's own server when Gmail sends it through one.
+- **Replies go to**: the reply-to address, when it has one.
+- **New messages › Start from it**: shown on your default "Send mail as" address, which new messages start from.
 
 If Gmail sends an address from its own servers, Nimbra warns "May be treated as spam" and explains how to fix it in Gmail.
 
@@ -126,7 +132,7 @@ Each address can start with its own signature: **Account default**, **No signatu
 | **Inbox type** | **Default**, or **Starred first** (starred conversations on top). | **Default** |
 | **Newest message first** | Shows the newest message at the top of a conversation. | Off |
 | **Subject on its own line** | Gives the subject its own line in lists. | On |
-| **Account colors** | A color bar on rows in **All inboxes**. Shown with more than one account. | Off |
+| **Account colors** | A thin bar in each account's color on rows in **All inboxes**, and in mailboxes that list every account together (such as Sent with **All inboxes** chosen). Shown with more than one account. | Off |
 | **Profile Pictures** | Where sender pictures come from. See below. | |
 
 ### Reading
@@ -160,7 +166,7 @@ Your own accounts show the picture you chose, else your Gmail or Outlook photo, 
 
 ## Backup
 
-Move your settings to a new iPhone, or between the desktop app and your iPhone.
+Move your settings to a new iPhone, or between the desktop app and your iPhone. For the whole story, see [Backup and new iPhones](/ios/backup).
 
 - **Export…** saves one file: "Preferences, accounts, signatures, addresses and label colors, in one file. Passwords, sign-ins and mail stay out. The file is not encrypted." Keep it somewhere safe.
 - **Import…** opens a file and shows what it will do: **ACCOUNTS ON THIS IPHONE**, **ADDED, SIGNED OUT**, and **NOT ON THIS IPHONE**, and whether its Spaces replace yours. Tap **Replace** to apply it. Accounts that aren't on this iPhone are added signed out: sign in to each in **Settings › Accounts**.

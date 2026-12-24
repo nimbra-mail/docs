@@ -36,7 +36,7 @@ You can read these same four points at the bottom of **Settings › Privacy & Se
 
 ### The encrypted store
 
-Nimbra keeps a copy of your mail so it opens and searches quickly, also offline (see [Sync and offline](/sync-and-offline)). Everything it keeps is encrypted: messages and their text, the search index, counts, changes waiting to go out, copies of sent mail waiting to be filed in Sent, snoozes, address suggestions, pictures, other people's S/MIME certificates and anything read from Apple Contacts.
+Nimbra keeps a copy of your mail so it opens and searches quickly, also offline (see [Sync and offline](/sync-and-offline)). Everything it keeps is encrypted: messages and their text, the search index, counts, changes waiting to go out, copies of sent mail waiting to be filed in Sent, snoozes, your private notes, address suggestions, pictures, other people's S/MIME certificates and anything read from Apple Contacts.
 
 - The first time Nimbra runs, it makes a 256-bit key and puts it in your system's secret store. The key never leaves it.
 - Each account's mail is kept in its own database, encrypted with AES-256.
@@ -45,6 +45,13 @@ Nimbra keeps a copy of your mail so it opens and searches quickly, also offline 
 On an IMAP account, a sent message whose copy the server couldn't put in Sent is kept in that account's store until Nimbra files it there, for up to 14 days, and then deleted. Filing it never sends the message again.
 
 Without the key from this computer's secret store, the files, or a backup of them, can't be read.
+
+### Private notes
+
+A [private note](/notes) you write on a conversation stays on this computer, encrypted. It is never sent to your mail server and isn't synced to your other computers. It leaves the encrypted store in two cases:
+
+- A [settings backup](/backup) you export includes your notes, and that file is not encrypted.
+- An [assistant](/assistants) can read the notes of an account you let it read, and what it reads goes to that assistant's provider.
 
 ### Where the key and your sign-ins are kept
 
@@ -202,7 +209,7 @@ There is no single erase button. Choose how much to remove:
 
 Both clear buttons ask for a second click (**Click again to clear**). Your mail stays on the server and downloads again as needed. Clearing one account leaves your other accounts, sender pictures, Apple Contacts and your chosen account picture alone. **Clear all** also clears accounts that are turned off, and turns Apple Contacts off.
 
-**Signing out** deletes the account's sign-in, password or token, its S/MIME certificate, its OpenPGP key, and all its kept mail from this computer. Its mail on the server, and your other accounts, stay as they are. See [Manage accounts](/manage-accounts).
+**Signing out** deletes the account's sign-in, password or token, its S/MIME certificate, its OpenPGP key, your private notes on its conversations, and all its kept mail from this computer. Its mail on the server, and your other accounts, stay as they are. See [Manage accounts](/manage-accounts).
 
 ### Uninstalling
 

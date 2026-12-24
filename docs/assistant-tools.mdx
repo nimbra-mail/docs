@@ -9,7 +9,7 @@ navIcon: "wrench"
 ---
 # Assistant tools reference
 
-This page lists the 15 tools Nimbra's MCP server offers to [assistants](/assistants), what each one does, the level an account needs for it, and its parameters. You don't call these tools yourself: your assistant does, when you ask it about your mail. Knowing them helps you choose levels and understand what an assistant can and can't do.
+This page lists the 18 tools Nimbra's MCP server offers to [assistants](/assistants), what each one does, the level an account needs for it, and its parameters. You don't call these tools yourself: your assistant does, when you ask it about your mail. Knowing them helps you choose levels and understand what an assistant can and can't do.
 
 The server is called `nimbra`, so an assistant shows its tools as, for example, `mcp__nimbra__search_threads`.
 
@@ -26,9 +26,11 @@ The server is called `nimbra`, so an assistant shows its tools as, for example, 
 | [`get_open`](#get_open) | Read | The conversation you have open in Nimbra, and the ones you picked. |
 | [`list_attachments`](#list_attachments) | Read | Names, types and sizes of a conversation's files. |
 | [`get_attachment`](#get_attachment) | Read | A file's content. |
+| [`search_notes`](#search_notes) | Read | Your private notes on conversations, by words or all of them. |
 | [`change_threads`](#change_threads) | Triage | Archive, trash, star or mark conversations read or unread. |
 | [`change_messages`](#change_messages) | Triage | Trash, star or mark single messages read or unread. |
 | [`label_threads`](#label_threads) | Triage | Add or remove one of the account's labels. |
+| [`set_note`](#set_note) | Triage | Writes your private note on a conversation, or removes it. |
 | [`create_draft`](#create_draft) | Drafts | A new message, reply, reply all or forward, saved in Drafts. |
 | [`update_draft`](#update_draft) | Drafts | Changes a draft the assistant wrote. |
 | [`delete_draft`](#delete_draft) | Drafts | Deletes a draft the assistant wrote. |
@@ -96,7 +98,7 @@ An account that couldn't be searched is listed with the reason, and the others s
 
 ### read_thread
 
-A conversation's messages, oldest first, as plain text, with their senders, recipients, dates, attachments and links.
+A conversation's messages, oldest first, as plain text, with their senders, recipients, dates, attachments and links. Your [private note](/notes) on the conversation, if it has one, comes with it as `user_note`.
 
 <Field value="account" type="string" required>
   The account's email address.
@@ -178,9 +180,21 @@ A file's content.
   The file, from `list_attachments`.
 </Field>
 
+### search_notes
+
+Finds your [private notes](/notes) on conversations, newest first, at most 100. Each comes with its account, `thread_id`, the conversation's subject, the note's text and when it was written. `read_thread` reads the conversation itself.
+
+<Field value="query" type="string">
+  Words to find in the notes and their conversations' subjects. Every note when left out.
+</Field>
+
+<Field value="account" type="string">
+  One account's email address. Every allowed account when left out.
+</Field>
+
 ## Triage
 
-Every triage change can be undone with its opposite (archive and unarchive, trash and untrash, and so on). Nothing is ever deleted for good.
+Every triage change to your mail can be undone with its opposite (archive and unarchive, trash and untrash, and so on). No mail is ever deleted for good.
 
 ### change_threads
 
@@ -250,6 +264,22 @@ What a label means depends on the account:
 | Servers that keep each message in one folder (such as Zoho, or Proton Mail Bridge's folders) | A move: the conversation leaves the inbox and its other folders. | It moves back to the inbox. |
 
 See [Labels and folders](/labels-and-folders).
+
+### set_note
+
+Writes your [private note](/notes) on a conversation, or removes it. It replaces any note already there, and the earlier text isn't kept. The note stays in Nimbra on this computer.
+
+<Field value="account" type="string" required>
+  The account's email address.
+</Field>
+
+<Field value="thread_id" type="string" required>
+  The conversation.
+</Field>
+
+<Field value="text" type="string" required>
+  The note, at most 2,000 characters. Blank removes it.
+</Field>
 
 ## Drafts
 
@@ -416,7 +446,7 @@ To keep your own mail fast (Gmail's quota is shared between Nimbra and the assis
 | --- | --- | --- |
 | Listing and searching | `list_mailboxes`, `list_threads`, `search_threads` | 60 |
 | Reading | `read_thread`, `read_link`, `list_attachments`, `get_attachment` | 30 |
-| Changing | `change_threads`, `change_messages`, `label_threads` | 30 |
+| Changing | `change_threads`, `change_messages`, `label_threads`, `set_note` | 30 |
 | Writing drafts | `create_draft`, `update_draft` | 20 |
 | Sending | `send_draft` | 10 |
 

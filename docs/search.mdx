@@ -4,7 +4,7 @@ description: "Find any email fast, with people, places, search words and dates, 
 date: "2026-12-21"
 category: "Organise"
 categoryOrder: 4
-order: 6
+order: 7
 navIcon: "search"
 ---
 # Search
@@ -38,6 +38,8 @@ The panel fills in sections while you type:
 | **CONVERSATIONS** | Matching conversations, newest first, with the words you typed highlighted. Mail on this computer shows at once; the server's results join as they arrive. Up to 12 show here. |
 | **FOLDERS AND LABELS** | Mailboxes, folders and labels whose name matches. Pick one to open it. |
 | **See all N results for "…"** | The last row, when there are more results than the panel shows. It reads "about N" when a server can only estimate. |
+
+A conversation found by its [private note](/notes) shows the note in place of the start of the email.
 
 The full list opens in the message list under the heading **Results for "…"**, with a count. Each result shows which mailbox it's in when that isn't obvious (Inbox, Sent, Drafts, Done, Trash, Spam or Scheduled), and you can act on results as on any list: open, mark done, label, move, and so on.
 
@@ -86,7 +88,7 @@ Search words narrow a search. Type them before or after your plain words, in any
 
 | Search word | Finds | Example |
 | --- | --- | --- |
-| *plain words* | Mail with those words anywhere | `invoice march` |
+| *plain words* | Mail with those words anywhere, and conversations whose [private note](/notes) has them | `invoice march` |
 | `"exact phrase"` | Mail with those words together, in that order | `"quarterly report"` |
 | `from:` | Mail from someone (name or address) | `from:ana@example.com` |
 | `to:` | Mail sent to someone | `to:ben` |
@@ -99,6 +101,7 @@ Search words narrow a search. Type them before or after your plain words, in any
 | `is:read` | Read mail | `is:read` |
 | `is:starred` | Starred mail (also `is:flagged` and `is:pinned`) | `is:starred` |
 | `has:attachment` | Mail with attachments (also `has:attachments`) | `has:attachment from:ana` |
+| `has:note` | Only conversations with a [private note](/notes). Add plain words to look in the notes. Other search words have no effect beside it | `has:note invoice` |
 | `filename:` | Mail with an attachment whose name matches | `filename:pdf` |
 | `after:` or `since:` | Mail on or after a date | `after:2026-03-01` |
 | `before:` | Mail before a date (not on it) | `before:2026` |

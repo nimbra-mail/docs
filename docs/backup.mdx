@@ -19,6 +19,7 @@ Your mail lives on your mail provider's servers, so it never needs a backup from
 - your preferences from every Settings page,
 - your accounts: how each connects (Gmail, its servers, or its JMAP server), its name, the addresses you typed for it, its signatures (with their pictures), and its label colours and label order,
 - your Spaces,
+- your [private notes](/notes), without the subjects of the emails they are on,
 - your keyboard shortcuts and swipe actions,
 - the tray or menu bar choice, where attachments are saved, the sidebar, the list's look, scroll bars and the app icon,
 - your writing help choices.
@@ -39,7 +40,7 @@ Your mail lives on your mail provider's servers, so it never needs a backup from
 | Window sizes and recent searches | These belong to one computer. |
 
 <Callout type="warning">
-The backup file is not encrypted. It has no passwords or mail, but it does name your accounts, your servers and your signatures. Keep it somewhere safe and delete copies you no longer need.
+The backup file is not encrypted. It has no passwords or mail, but it does name your accounts, your servers and your signatures, and anyone who opens it can read your private notes. Keep it somewhere safe and delete copies you no longer need.
 </Callout>
 
 ## Make a backup
@@ -78,6 +79,8 @@ Nimbra asks **Replace your settings?** and says what changes:
 - For accounts on this computer, so do their signatures, addresses and label colours.
 - Accounts in the file that aren't on this computer are added, signed out.
 - If the file has Spaces, they replace yours.
+
+Your private notes are kept, and the file's notes are added to them. If a conversation has a note in both, the newer one stays.
 
 Click **Replace**.
 
@@ -129,6 +132,7 @@ Copying Nimbra's data folder to another computer doesn't move your mail: it is e
 
 - A file over 8 MB, or one made by a newer version of Nimbra, is refused.
 - At most 100 accounts, and 100 typed addresses per account, are read from a file.
+- Private notes are matched by the account's address, and the account must be connected the same way on both computers. Notes from a Gmail account added with Google sign-in don't match the same account added with an app password.
 - Every value is checked as Settings would check it, and anything unknown is passed over.
 
 If a backup can't be made or read, Nimbra says "The backup could not be made", "It could not be opened" or "It could not be read", with the reason.

@@ -1,0 +1,119 @@
+---
+title: "Private notes"
+description: "Keep a note to yourself on any conversation: write it, find it again, and know where it is kept."
+date: "2026-12-24"
+category: "Organise"
+categoryOrder: 4
+order: 5
+navIcon: "sticky-note"
+---
+# Private notes
+
+A private note is a reminder to yourself on a conversation: why you kept it, what you're waiting for, what to say when you call. Only you see it. It stays on your computer, encrypted, and is never sent to your mail server or to the people in the conversation.
+
+Each conversation can have one note, of up to 2,000 characters. Anything past that is cut when you save.
+
+<Callout type="info">
+Private notes are in the desktop app, on macOS, Windows and Linux. The iPhone and Android apps don't have them.
+</Callout>
+
+## Write a note
+
+Open a conversation, then do any of these:
+
+- Press <Kbd>N</Kbd>.
+- Choose **Add note** in the conversation's **More actions** menu (⋯).
+- Right-click the conversation in the list and choose **Add note**. This works for one conversation at a time.
+
+A field opens at the top of the conversation. Type your note, then click **Save note** or press <Kbd>Mod+Enter</Kbd>.
+
+It works the same when the conversation is open in its own window. An email opened from an `.eml` file can't have a note, because it isn't in any of your accounts.
+
+| Key | What it does |
+| --- | --- |
+| <Kbd>Enter</Kbd> | Starts a new line |
+| <Kbd>Mod+Enter</Kbd> | Saves the note |
+| <Kbd>Esc</Kbd> | Cancels, without saving |
+| <Kbd>Tab</Kbd> / <Kbd>Shift+Tab</Kbd> | Moves between the field, **Save note**, **Cancel** and **Delete note** |
+
+You can give notes another key in **Settings › Shortcuts**, where the action is called **Add or edit a note**. See [Change shortcuts and presets](/custom-shortcuts).
+
+### If you leave before saving
+
+What you typed stays with its conversation when you open another one, and is there when you come back. If you close a conversation's own window, it moves to the main window.
+
+<Callout type="warning">
+**Cancel**, <Kbd>Esc</Kbd> and quitting Nimbra lose what you haven't saved.
+</Callout>
+
+## Change or delete a note
+
+Click the note, press <Kbd>N</Kbd>, or choose **Edit note** in either menu.
+
+To delete it, open it and click the trash button (**Delete note**), or clear the text and save. Nimbra says "Note deleted" with **Undo** for a few seconds.
+
+## Where notes show
+
+- **At the top of the conversation**, under the subject. Links in a note can be clicked: web addresses open in your browser, and email addresses start a new message.
+- **In the list**, on one line under the conversation's row. Click it to edit the note.
+
+**Settings › Appearance › Notes** has two settings:
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Show notes in list view** | Shows each note under its email in the list. Off, notes show only in the open conversation. | On |
+| **Note color** | The color of notes, in the list and in open emails | Yellow |
+
+## Find a note
+
+[Search](/search) looks in your notes too:
+
+| Search | Finds |
+| --- | --- |
+| Plain words, such as `invoice` | Mail with those words, and conversations whose note has them |
+| `has:note` | Only conversations with a note |
+| `has:note invoice` | Only conversations with a note that has the word, in the note or the subject |
+
+Only plain words can be added to `has:note`. Other search words, such as `from:`, have no effect beside it. A search that uses them without `has:note` doesn't look in your notes.
+
+## Where notes are kept
+
+Notes are kept in Nimbra's encrypted store on this computer. They aren't synced, so a note you write on one computer doesn't show on another.
+
+<Callout type="warning">
+Signing out of an account, or removing it, deletes its notes from this computer for good. To keep them, make a [settings backup](/backup) first.
+</Callout>
+
+### Take notes to another computer
+
+A settings backup (**Settings › General › Backup**) includes your notes. Importing it adds them to the ones already there. If a conversation has a note in both places, the newer one stays.
+
+- **The backup file is not encrypted**, so anyone who has it can read your notes. The subjects of the emails are left out.
+- **Notes go by the account's address**, and the account must be connected the same way on both computers. For example, notes from a Gmail account added with Google sign-in don't match the same account added with an app password.
+
+See [Backup and moving computers](/backup).
+
+## Notes and assistants
+
+If you let an [assistant](/assistants) use Nimbra, it can search and read the notes of every account set to **Read** or higher. Writing or removing a note needs **Triage** or higher. What an assistant reads goes to that assistant's provider, notes included. See [Assistant tools reference](/assistant-tools#search_notes).
+
+## Keyboard and screen readers
+
+Everything about notes works from the keyboard. With a note on the open conversation, <Kbd>Tab</Kbd> reaches it and its links. Screen readers name each button, and read a note in the list with its conversation. See [Accessibility](/accessibility).
+
+## Related
+
+<Columns cols={2}>
+<Card title="Snooze and reminders" icon="alarm-clock" href="/snooze-and-reminders">
+    Put mail away until later, or until nobody has replied.
+</Card>
+<Card title="Search" icon="search" href="/search">
+    Every search word, on every kind of account.
+</Card>
+<Card title="Reading a conversation" icon="mail-open" href="/reading">
+    The toolbar, the menus and everything else in the reading pane.
+</Card>
+<Card title="Backup and moving computers" icon="archive" href="/backup">
+    What a settings backup holds, and what it never does.
+</Card>
+</Columns>

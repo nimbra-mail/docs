@@ -186,7 +186,7 @@ A mailbox took over a minute to load. Press <Kbd>Mod+R</Kbd> or click the sideba
 
 - Check **Settings › General › Check for new mail** (10 s to 5 min, 30 s by default).
 - Gmail signed in with Google is checked at that interval; IMAP accounts (including Gmail with an app password and Microsoft) and Fastmail get new mail in the inbox at once.
-- Accounts you aren't looking at are checked at the interval.
+- Up to five accounts get mail at once at the same time, the one on screen among them. With more accounts, the rest are checked at the interval.
 - Use **File › Check for Mail** (<Kbd>Mod+R</Kbd>) or the tray's **Check for Mail** to check now and reconnect.
 
 </Accordion>
@@ -204,7 +204,7 @@ Changes you made while offline are kept and sent when the connection is back. Cl
 | You're offline. The message will be sent when the connection is back. | It is queued and goes out by itself. |
 | You're offline, and the message can't be kept on this Mac. Don't quit until it has been sent. | Keep Nimbra open until you are back online. |
 | The mail server is busy. The message will be sent in a moment. | It retries by itself. |
-| "…" will be sent when you next open its account. | Switch to that account. |
+| The message won't be sent. It goes to Drafts when the connection is back. | You cancelled a waiting message in **Actions**. Open it in Drafts to send it later. |
 | "…" may already be sent: check Sent before sending it again. | Nimbra never sends a message twice by itself. Look in Sent first. |
 | This account has no Sent folder, so Nimbra keeps a copy. Choose one in Settings › Accounts, and Nimbra files it there. | The message went out. Click **Choose Sent folder** and pick a folder for Sent; the kept copies are filed there at once. |
 | … It is in Drafts. / It is kept on this Mac. | Sending failed; the message is safe there. Open it and send again. |

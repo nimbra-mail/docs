@@ -63,7 +63,8 @@ If you type your normal Google password by mistake, Nimbra says "Use an app pass
 | | App password (Gmail · IMAP) | Google sign-in (Gmail) |
 |---|---|---|
 | Who can use it | Everyone with 2-Step Verification | Accounts that used Google sign-in in Nimbra before |
-| Split Inbox (Primary, Updates, Promotions, Social) and Important | No | Yes |
+| [Inbox categories](/sidebar#inbox-categories) | Sorted on this computer | Gmail's own, and can sort in Gmail too |
+| The **Important** mailbox | No | Yes |
 | Labels, search with Gmail's syntax | Yes | Yes |
 | New mail | Arrives at once (IMAP IDLE) | Checked at your interval |
 | Sign-in kept in your keychain | The app password | A Google sign-in token |
@@ -116,7 +117,9 @@ If a provider can only be used with its own sign-in page (which Nimbra doesn't h
 
 ### Typing the servers yourself
 
-When Nimbra can't find the servers, or the ones it found refuse, it shows "Nimbra could not find this account's servers. Check them above." with the server fields open:
+If you know your server settings, click **Set up manually** ("Know your server settings?") under **Another address**. The server fields open at once, with **Protocol** to switch between **IMAP** and **JMAP**.
+
+They also open when Nimbra can't find the servers, or the ones it found refuse: "Nimbra could not find this account's servers. Check them above." For IMAP, they are:
 
 | Field | What to type | Default |
 |---|---|---|
@@ -133,6 +136,8 @@ Switching Security moves the port to match (993 and 143 for IMAP, 465 and 587 fo
 <Callout type="warning">
   Nimbra always encrypts the connection and always checks the server's certificate. There is no option for an unencrypted connection.
 </Callout>
+
+For JMAP, type the **JMAP server** (its name, or the address of its session) and your **User name**. The server must use HTTPS. If a JMAP sign-in fails, the same fields open with what Nimbra found filled in.
 
 **A different login for sending.** If your outgoing server uses another user name or password, check **Use a different login for the outgoing server (SMTP)** and fill in both. Nimbra keeps that password separately in your keychain.
 
@@ -238,7 +243,7 @@ Type your address and password under **Another address**. If your domain's mail 
 | Zoho, GMX, mail.com, Yandex, own domain | **Another address** | Password or app password | At once |
 | Proton Mail | **Another address** | Proton Mail Bridge's password | At once |
 
-"At once" means the server tells Nimbra about new mail as it arrives, for the account on screen; your other accounts are checked at your check interval. See [Sync and offline](/sync-and-offline).
+"At once" means the server tells Nimbra about new mail as it arrives, for up to five accounts at a time, the one on screen among them. The rest are checked at your check interval. See [Sync and offline](/sync-and-offline).
 
 ## What isn't supported
 
@@ -270,7 +275,7 @@ The server name or port is wrong, or the server is down. Check the name and port
 
 <Accordion title="“Nimbra could not find a JMAP server for this address.”">
 
-The address's domain doesn't publish a JMAP server. Check the address, or add it with a password over IMAP.
+The address's domain doesn't publish a JMAP server. If you know the server, type its address in **JMAP server**. Otherwise check the email address, or switch to IMAP.
 
 </Accordion>
 

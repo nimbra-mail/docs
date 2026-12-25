@@ -111,6 +111,9 @@ The list of your accounts, and a page for each.
 | **Color** | Tints what is selected in the sidebar while this account is shown | Swatches, or none | None |
 | **Avatar color** | Behind your initials wherever there is no photo, on your mail too | Swatches | |
 | **Mute new mail notifications** | No notifications for this account, and it is left off the badge | On or off | Off |
+| **Inbox categories** | Sorts the inbox into views of their own in the sidebar. See [Inbox categories](/sidebar#inbox-categories) | **Off**, **Categories**, **Important & Other** | Off |
+| **Sort on Gmail too** | Moves automated mail out of Primary in Gmail itself, and lets you pick where a sender's mail goes. Gmail signed in with Google only, while Inbox categories are on | On or off | Off |
+| **Notify only for important mail** | Only People and Notifications, or only Important, send a notification. Shown while Inbox categories are on | On or off | Off |
 | **Space** | Its mail shows only while this Space is open. Shown with two or more Spaces | Your Spaces | |
 | **Sign-in** | How the account signs in, with **Sign in again**, **New token** or **Change servers** | | |
 | **Protocol** | For IMAP accounts with a password: **Check for JMAP**, then **Switch to JMAP** if the server offers it | | IMAP |
@@ -165,7 +168,7 @@ Details: [Spaces](/spaces).
 | **Inbox Zero** | What an empty mailbox shows | **Sun and moon**, **Classic** | Sun and moon |
 | **Buttons on a conversation, up to four** | The buttons on a row under the pointer | **Mark done**, **Snooze**, **Remind me if no reply**, **Mark as read or unread**, **Star**, **Move to trash**, **Report spam** | Mark done, Snooze, Remind me if no reply |
 | **Profile Pictures** | Where sender pictures come from, in order | **Apple Contacts** (Mac), **Business Logos**, **Gravatar**, **Website Icons**, **Google Icons** | Apple Contacts and Business Logos on |
-| **Sidebar** | A switch for each Split Inbox tab and mailbox in the sidebar | On or off | All shown |
+| **Sidebar** | A switch for each inbox category and mailbox in the sidebar | On or off | All shown |
 | **Show a row for hidden mailboxes** | Ends a sidebar section with a row such as "4 hidden" | On or off | On |
 
 Details: [Appearance](/appearance), [Accessibility](/accessibility), [The message list](/message-list), [The sidebar](/sidebar), [Inbox Zero](/inbox-zero).
@@ -177,9 +180,11 @@ Details: [Appearance](/appearance), [Accessibility](/accessibility), [The messag
 | **Mark as read** | When an opened conversation counts as read | **When opened**, **After 2 seconds**, **Manually** | When opened |
 | **Space opens the next unread** | At the end of a message, <Kbd>Space</Kbd> moves on to the next unread conversation | On or off | Off |
 | **Show original formatting** | Shows emails as they were designed rather than in the reader. <Kbd>Shift+V</Kbd> switches one message | On or off | On |
-| **Load remote images** | Loads pictures from the web in emails. Images can tell senders you opened their mail | On or off | On |
+| **Load remote images** | Loads pictures from the web in emails. Images can tell senders you opened their mail. In Spam and Trash, and with S/MIME encrypted mail, they wait for **Load images** either way | On or off | On |
 | **Show images in reader mode** | Turn off for plain reading. An email with images can still show them | On or off | On |
-| **Always load images from** | Senders and domains whose remote images load even with Load remote images off, when the email proves it comes from them. Add one with **Always** under **Load images** in one of their emails | **Remove** | No one yet |
+| **Always load images from** | Senders and domains whose remote images load even with Load remote images off, when the email proves it comes from them. Never in Spam or Trash. Add one with **Always** under **Load images** in one of their emails | **Remove** | No one yet |
+| **Show attachments** | Where a message's attached files show. Above, more than two rows fold behind a button | **Below message**, **Above message** | Below message |
+| **Combine duplicate emails** | When the same email reaches several of your accounts, All inboxes shows it as one row and you're alerted once. What you do to it applies to every copy. Shown with two or more accounts | On or off | Off |
 
 Details: [Reading a conversation](/reading), [Remote images and dark emails](/remote-images).
 
@@ -193,7 +198,7 @@ Details: [Reading a conversation](/reading), [Remote images and dark emails](/re
 | **Mark done after replying or forwarding** | Once it has been sent, the conversation leaves the inbox, as with Done | On or off | Off |
 | **Attachment reminder** | Before sending, asks when your message mentions an attachment but has none | On or off | On |
 | **Open new messages and replies in a new window** | Every new message, reply and forward opens in its own window instead of over your mail | On or off | Off |
-| **Addresses** | Other addresses each account sends from, **Your name** and **Always Bcc** for each | **Add**, **Remove address** | |
+| **Addresses** | Other addresses each account sends from, which one new messages start from, **Your name** for each, and the account's **Always Bcc** | **Add**, **Make default**, **Remove address** | The account's own address |
 | **Signatures** | Each account's signatures: **New signature**, **Make default**, **Use in every account**, **Delete signature**, a **Picture**, and **Text**, **HTML** and **Preview** | | A new account gets **Sent with Nimbra** |
 | **Signatures by address** | The signature each of an account's other addresses starts with. Shown when an account has other addresses | **Account default**, a signature, or **No signature** | Account default |
 

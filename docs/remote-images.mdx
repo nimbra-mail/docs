@@ -18,7 +18,7 @@ Many emails load their pictures from the sender's servers when you open them. Th
 
 | Load remote images | What happens |
 | --- | --- |
-| **On** (default) | Emails load their pictures as soon as you open them. |
+| **On** (default) | Emails load their pictures as soon as you open them, except where images [always wait](#where-images-always-wait). |
 | **Off** | Remote pictures stay hidden. A strip over the email says **Remote images are hidden to protect your privacy.** |
 
 With it off, click **Load images** in the strip to load the pictures of that conversation, this time only.
@@ -26,6 +26,13 @@ With it off, click **Load images** in the strip to load the pictures of that con
 <Callout type="note">
   The reader view waits for **Load images** as well when remote images are off. Emails you open from a file (`.eml`) never load remote images until you click **Load images**, whatever this setting says. See [Files, links, source and printing](/emails-as-files).
 </Callout>
+
+### Where images always wait
+
+In some places, pictures wait for **Load images** even with **Load remote images** on:
+
+- **Spam and Trash.** Loading a picture there would tell a spammer that someone reads your address. This holds for senders you trust too, and there are no **Always from** buttons. Printing leaves the pictures out unless you loaded them first. A conversation where you deleted only some of the messages still loads as usual.
+- **Conversations with S/MIME encrypted mail.** S/MIME can't show that an encrypted message was changed on its way to you, and a picture added to it could give its text away. The exception is a sender you trust, when the email passes its sender's check (below). [OpenPGP](/openpgp) mail loads as usual.
 
 ## Always load images from a sender
 
@@ -58,6 +65,8 @@ Anyone can put a well-known address in an email's From line. So trusting a sende
 | Passes its sender's check | **Always from** buttons, and pictures load automatically once you trust the sender |
 | Can't be checked | **Always from** buttons, with **Nimbra couldn't verify this sender.** under them. Trusting it goes by the address alone. |
 | Fails its sender's check | **This email didn't pass its sender's check, so its images won't load automatically.** No **Always from** buttons. You can still click **Load images** for this email. |
+
+In a conversation with S/MIME encrypted mail, an email that can't be checked has no **Always from** buttons, and its pictures wait.
 
 ### Manage trusted senders
 

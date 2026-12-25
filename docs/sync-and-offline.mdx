@@ -48,7 +48,7 @@ Most accounts don't wait for the timer: the server tells Nimbra about new mail a
 | JMAP (Fastmail, Stalwart) | Pushed at once. |
 | Gmail with Google sign-in | Checked at your interval. |
 
-This instant delivery applies to the account on screen. Your other accounts are checked on the timer: a few seconds after Nimbra opens, then at your interval.
+Up to five accounts get mail this way at the same time, the one on screen among them. Any others, and Gmail signed in with Google, are checked on the timer: a few seconds after Nimbra opens, then at your interval.
 
 On servers that support it, Nimbra fetches only what changed since the last look and skips folders that didn't change, which keeps checks light on large mailboxes.
 
@@ -132,7 +132,7 @@ While you're offline, the list's header shows **Offline**, or **Offline · 3 act
 Click the pill to open **Actions**. It also shows bulk actions in progress, such as archiving many conversations at once.
 
 - Each action shows its progress (how many of its conversations are done, out of how many), and what it waits for: "Starts after" another action, or "Waiting to go online".
-- **Cancel** stops one action, **Cancel all** stops them all, and **Retry** tries a failed one again.
+- **Cancel** stops one action, **Cancel all** stops them all, and **Retry** tries a failed one again. Messages waiting to be sent can be cancelled too: they go to Drafts when the connection is back.
 - Open an action to see its conversations, each moved, done, waiting or cancelled. **Cancel this conversation** (×) leaves one out, and **Put back** returns it.
 - "Cancel stops what's left." Undo reverses all of it.
 - Finished actions stay listed for a while (the last three, up to ten minutes).
@@ -154,7 +154,7 @@ A change the server keeps refusing is set aside after four tries (about a minute
 
 - **Offline:** "You're offline. The message will be sent when the connection is back." Nimbra keeps it encrypted on your computer and sends it when it can, then says it sent the message that was waiting.
 - **Server busy:** "The mail server is busy. The message will be sent in a moment."
-- **Account not open:** the message is sent the next time you open its account.
+- **Another account's message:** it goes out by itself too, whichever account is on screen.
 - **Not sure it went out:** Nimbra never sends a message twice by itself. If a send was interrupted at the wrong moment, it says the message "may already be sent: check Sent before sending it again."
 - **It failed:** Nimbra tells you where the message is: in Drafts, or kept on your computer.
 
@@ -174,9 +174,9 @@ The first time in a session, Nimbra also sends a silent **Sync paused** notifica
 
 ## Common questions
 
-<Accordion title="Why doesn't new mail in my other accounts arrive at once?">
+<Accordion title="Why doesn't new mail in some of my accounts arrive at once?">
 
-Only the account on screen keeps a live connection that hears about new mail instantly. Your other accounts are checked at **Settings › General › Check for new mail**. Choose a shorter interval, or switch to All inboxes to see every account's inbox together.
+Nimbra listens to up to five accounts at once, the one on screen among them, where the server can say that mail has come in. Accounts past the fifth, and Gmail signed in with Google, are checked at **Settings › General › Check for new mail**. Choose a shorter interval to hear about their mail sooner.
 
 </Accordion>
 

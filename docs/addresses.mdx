@@ -20,12 +20,18 @@ Click **From** at the top of the composer (tooltip "Send from another address").
 | Message | Starts from |
 | --- | --- |
 | A reply | The address the message was sent to: the one in To, then Cc, then the address it was delivered to. |
-| A reply to mail sent to none of your addresses | The account's own address (on Gmail, the address Gmail starts new mail from). |
-| A new message or a forward | The account's own address, or on Gmail the address Gmail starts new mail from. |
+| A reply to mail sent to none of your addresses | The account's [default address](#the-default-address). |
+| A new message or a forward | The account's [default address](#the-default-address). |
 | A saved draft | The address it was saved with. |
 | An email link with `from=` | That address, if it is one of yours. See [Writing a message](/compose#email-links-from-other-apps). |
 
 On **All inboxes**, a new message is from the account set in **Settings › Composing › Send new messages from**.
+
+### The default address
+
+New messages start from the account's own address until you choose another. In **Settings › Composing › Addresses**, click **Make default** beside the address you want. It then shows **Default**: "New messages start from it, in this account and on All inboxes."
+
+This works on every kind of account. A Gmail account signed in with Google starts from the default set in Gmail until you pick one in Nimbra.
 
 ### Changing the address
 
@@ -61,7 +67,7 @@ Nimbra refuses an address that isn't one ("That is not an email address."), the 
 A Gmail account signed in with Google lists the addresses confirmed in Gmail's **Send mail as** by itself, and checks again every few minutes. They "come from Send mail as in Gmail and stay in step with it. Gmail sends from an address only once it has been confirmed there."
 
 - **Add an address** or **Open Gmail settings** takes you to Gmail to add one. "Gmail checks that it is yours first. Nimbra picks it up when it is ready."
-- The address Gmail starts new mail from is marked "New messages start from it, as in Gmail."
+- Until you pick a [default address](#the-default-address) in Nimbra, the one Gmail starts new mail from is marked "New messages start from it, as in Gmail."
 - If an address has a reply-to address in Gmail, Settings shows "Replies go to …", and mail from it carries that reply-to.
 - Each address shows how Gmail sends it: **From Gmail** when Gmail sends it from its own servers, or **Via** followed by the outgoing server Gmail hands it to.
 - The name your mail goes out with is the one set in Gmail.

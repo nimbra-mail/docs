@@ -28,30 +28,53 @@ From top to bottom, the sidebar holds:
 
 | Section | What it holds | Which accounts |
 | --- | --- | --- |
-| **SPLIT INBOX** | **Inbox**, **Primary**, **Updates**, **Promotions** and **Social**, each with its unread count | Gmail accounts signed in with Google |
+| **INBOX CATEGORIES** | **Inbox**, **People**, **Notifications** and **Newsletters**, or **Inbox**, **Important** and **Other**, each with its unread count | Accounts with [inbox categories](#inbox-categories) turned on |
 | **ACCOUNTS** | **All inboxes**, then a row for each account that opens its inbox | Shown when you have two or more accounts |
 | **MAILBOX** | **Starred**, **Important**, **Snoozed**, **Scheduled**, **Reminders**, **Drafts**, **Sent**, **Done**, **All Mail**, **Spam**, **Trash** | Every account |
-| **LABELS** | Your labels | Gmail and JMAP accounts (such as Fastmail) |
+| **LABELS** | Your labels | Gmail (however it signs in) and JMAP accounts (such as Fastmail) |
 | **FOLDERS** | Your folders | IMAP and Microsoft accounts |
 | **TAGS** | Tags kept on your messages beside their folders | IMAP servers that keep tags |
 | **SHARED** | Mailboxes you have Full Access to, such as a team's support address, each with its folders under it | Microsoft 365 accounts |
 
 A few details depend on the account:
 
-- **Important** is a Gmail mailbox, so only Gmail accounts show it.
-- Accounts that aren't signed in with Google have one inbox, with no Split Inbox. Their **Inbox** is the first row of MAILBOX. This includes Gmail added with an app password, which Nimbra reads as an IMAP account.
+- **Important** under MAILBOX is Gmail's own, so only Gmail accounts signed in with Google show it.
+- An account without inbox categories has its **Inbox** as the first row of MAILBOX.
 - **Scheduled** appears under Snoozed only while a message is waiting to be sent later. See [Sending, Undo send and Send later](/sending).
 - Proton Mail Bridge accounts show their folders and labels as separate sections, without Bridge's `Folders/` and `Labels/` prefixes.
 
+### Inbox categories
+
+Inbox categories sort an account's inbox into a few views, so newsletters and automated mail don't bury the mail people write to you. They work on every kind of account and are off until you turn them on.
+
+Open the account's page in **Settings › Accounts** (its pencil) and choose **Inbox categories**:
+
+| Choice | What the sidebar shows |
+| --- | --- |
+| **Off** (default) | One Inbox |
+| **Categories** | **Inbox**, **People**, **Notifications** and **Newsletters** |
+| **Important & Other** | **Inbox**, **Important** and **Other** |
+
+**Inbox** still holds everything. The other rows each show their part of it.
+
+- **On Gmail signed in with Google**, Gmail's own categories show under these names: Primary is **People**, Updates, Forums and Social are **Notifications**, and Promotions is **Newsletters**.
+- **On other accounts**, Nimbra sorts the mail on this computer. Nothing moves on your mail server.
+
+**Move a sender.** If someone's mail lands in the wrong place, open a message's ⋯ menu, choose **Always show in…** and pick a category. **Automatic** goes back to Nimbra's own choice. On Gmail signed in with Google, this needs **Sort on Gmail too**. It isn't offered for your own addresses.
+
+**Sort on Gmail too** (Gmail signed in with Google) "moves automated mail out of Primary in Gmail itself, and lets you pick where a sender's mail goes." It is off by default, and kept on this computer only: a [settings backup](/backup) doesn't carry it.
+
+**Notify only for important mail** limits new mail notifications to People and Notifications, or to Important. It is off by default. See [Notifications](/notifications).
+
 <Callout type="info">
-  "Split Inbox" in Nimbra means Gmail's category tabs (Primary, Updates, Promotions, Social). Grouping accounts into Work and Personal is a different feature, called [Spaces](/spaces).
+  Grouping accounts into Work and Personal is a different feature, called [Spaces](/spaces).
 </Callout>
 
 ### All inboxes
 
-With two or more accounts, **All inboxes** shows every account's inbox in one list, newest first. While it is open, the sidebar merges the mailboxes of all your accounts: **Sent** shows sent mail from every account, and labels with the same name across accounts appear once. There is no Split Inbox and no per-account Inbox in this view. If you use Spaces, All inboxes covers the accounts of the open Space.
+With two or more accounts, **All inboxes** shows every account's inbox in one list, newest first. While it is open, the sidebar merges the mailboxes of all your accounts: **Sent** shows sent mail from every account, and labels with the same name across accounts appear once. There are no inbox categories and no per-account Inbox in this view. If you use Spaces, All inboxes covers the accounts of the open Space.
 
-Click an account's row under ACCOUNTS to see only that account, with its own Split Inbox, labels and folders.
+Click an account's row under ACCOUNTS to see only that account, with its own inbox categories, labels and folders.
 
 ### Nested labels and folders
 
@@ -67,7 +90,7 @@ The numbers beside each mailbox count unread conversations, with a few differenc
 
 | Mailbox | What its number counts |
 | --- | --- |
-| Inbox and the Split Inbox tabs | Unread conversations in the inbox |
+| Inbox and the inbox categories | Unread conversations in the inbox, or in that category |
 | Your labels and folders | Unread conversations wherever they are, except in Spam and Trash |
 | Spam | Unread conversations in Spam |
 | Drafts | Every draft, read or not |
@@ -119,7 +142,7 @@ Two rules keep you from getting lost:
 
 ### Sidebar settings
 
-**Settings › Appearance › Sidebar** lists every Split Inbox and mailbox row with a switch, so you can show or hide them all in one place.
+**Settings › Appearance › Sidebar** lists every inbox category and mailbox with a switch, so you can show or hide them all in one place.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
@@ -130,7 +153,7 @@ Two rules keep you from getting lost:
 
 ### Reorder mailboxes
 
-Drag a mailbox up or down within its section to move it. Nimbra keeps the order for each section. To put a section back in its first order, right-click any mailbox in it and choose **Reset Split Inbox order**, **Reset Labels order** or **Reset Mailbox order**.
+Drag a mailbox up or down within its section to move it. Nimbra keeps the order for each section. To put a section back in its first order, right-click any mailbox in it and choose **Reset inbox categories order**, **Reset Labels order** or **Reset Mailbox order**.
 
 ### Reorder and nest from the keyboard
 
@@ -209,12 +232,12 @@ In a narrow window (for example, a tiled window on Linux), Nimbra first hides th
 </TabContent>
 <TabContent title="Windows">
 
-  The sidebar is a solid color from your theme.
+  The sidebar is see-through: it shows a blurred copy of your desktop picture behind it. With Windows' **Transparency effects** off, or a contrast theme on, it is a solid color from your theme.
 
 </TabContent>
 <TabContent title="Linux">
 
-  The sidebar is a solid color from your theme.
+  On Wayland desktops that blur behind windows (KDE Plasma, GNOME 51, Hyprland, niri and COSMIC), the sidebar is see-through, with your desktop's own blur behind it. Elsewhere, on X11, and with that blur turned off, it is a solid color from your theme.
 
 </TabContent>
 </Tabs>

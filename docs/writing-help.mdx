@@ -79,7 +79,7 @@ Nimbra never reads these programs' sign-ins.
 - **Antigravity:** "Runs through your own Antigravity, on your Google account or key and under Google's terms. Nimbra never reads your sign-in, and stops it if it tries to use a tool. Needs version 1.5.1 or newer."
 
 <Callout type="note">
-  While your Antigravity has hooks or MCP servers set up (in `~/.gemini/config/hooks.json` or `mcp_config.json`), Nimbra doesn't run it: they could run before Nimbra can stop them. Remove them, or choose another provider.
+  Nimbra runs Antigravity without your hooks, MCP servers and plugins, so you can keep them. Where that isn't possible (an older version, or a sign-in Nimbra can't use that way), Nimbra doesn't run it while any are set up in `~/.gemini/config`: they could run before Nimbra can stop them. Update Antigravity, remove them, or choose another provider.
 </Callout>
 
 ## Models
@@ -203,7 +203,7 @@ These programs can do much more than write text, so Nimbra runs them locked down
 
 - **Claude Code** runs with every tool off and none of your settings, hooks, MCP servers or slash commands.
 - **Codex** runs read-only in an empty folder without your configuration. If it tries to run anything, Nimbra stops it at once ("It tried to use a tool, so Nimbra stopped it.").
-- **Antigravity** runs in an empty folder in its mode that asks before acting. Nimbra says no to everything it asks, ends the answer at the first tool it reports, and removes the session it kept. Nimbra doesn't run it at all while it has hooks or MCP servers set up.
+- **Antigravity** runs in an empty folder, without your hooks, MCP servers and plugins, in its mode that asks before acting. Nimbra says no to everything it asks, ends the answer at the first tool it reports, and removes the session it kept. Where Nimbra can't leave your hooks and MCP servers out, it doesn't run Antigravity while any are set up.
 - Each program is stopped if it takes longer than 3 minutes, and when you press **Stop** or close the message.
 
 ### Connections

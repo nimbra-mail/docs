@@ -16,7 +16,7 @@ The message list sits in the middle of the main window and shows the conversatio
 
 At the top of the list:
 
-- **All** and **Unread** filter the list (<Kbd>Shift+U</Kbd> switches between them). **Unread** shows how many conversations are unread. It can't be picked while nothing is unread, and the list goes back to **All** by itself once you read the last unread one.
+- **All** and **Unread** filter the list (<Kbd>Shift+U</Kbd> switches between them). **Unread** shows how many conversations are unread. It can't be picked while nothing is unread. Reading the last unread one keeps you in **Unread**, with it still listed, until you move on.
 - **Compose** starts a new message (tooltip **New message**, keys <Kbd>C</Kbd> or <Kbd>Mod+N</Kbd>). See [Writing a message](/compose).
 - **A pill** appears while Nimbra works through actions on many conversations, or while you are offline (**Offline**, or **Offline · 3 actions waiting**). Click it to open **Actions**, where you can follow, cancel or retry them. See [Sync and offline](/sync-and-offline).
 - **Loading Gmail for the first time…** (or **Loading your mail for the first time…**) with a count shows while a new account's mail first arrives.
@@ -51,14 +51,24 @@ Each row shows:
 
 - **Who is in the conversation**: up to two names with their pictures stacked, and how many more (such as "Ana, Ben +2"). You appear as **Me**.
 - **The subject** and **the start of the latest email**.
-- **The time** of the latest email, or for a snoozed conversation when it comes back.
+- **The time**: in the Inbox, of the last email you received, so replying doesn't move a conversation up. In Sent, Drafts and All Mail, of the latest email, yours included. For a snoozed conversation, when it comes back.
 - **A filled star** when it is starred.
 - **A paperclip** when it has attachments, and **a small calendar** when it carries a calendar invitation. On Gmail accounts these marks can appear a moment after the rows, because Nimbra asks Gmail for them separately.
 - **Label chips** for the labels it has. Click a chip's **×** to remove that label. A label's own chip isn't shown while you are looking at that label.
 - **Your note**, on one line under the row, when the conversation has one. Click it to edit it. See [Private notes](/notes).
 - **In search results**, which mailbox each conversation is in: **Inbox**, **Sent**, **Drafts**, **Done**, **Trash**, **Spam** or **Scheduled**.
-- **Draft**, when the latest message of a conversation is a reply only saved in Drafts, so it doesn't look sent. In the Inbox and in Sent alike.
+- **Draft**, when a conversation has a reply that is only saved in Drafts, so it doesn't look sent. It stays when an answer comes in, until you send or delete the draft.
 - **In Drafts**, a draft that is still being saved is dimmed (**Saving to Drafts**), and one waiting to be sent later shows when it goes (**Scheduled to send**).
+
+### The same email in several accounts
+
+When an email reaches several of your accounts, All inboxes lists it once for each. To see it as one row, turn on **Settings › Reading › Combine duplicate emails**. It is off by default, and shown with two or more accounts turned on.
+
+- The row shows how many more copies there are, such as **+1**. Point at it to see which accounts have them.
+- You are notified once.
+- What you do to it applies to every copy, and one **Undo** brings them all back.
+
+### Account colors
 
 With **Account colors** on and several accounts in the list (such as **All inboxes**), a thin bar in each account's color runs down the left of its emails.
 

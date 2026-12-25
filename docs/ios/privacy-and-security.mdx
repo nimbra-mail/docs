@@ -1,7 +1,7 @@
 ---
 title: "Privacy and security"
 description: "What Nimbra on iPhone and iPad keeps on your device, what leaves it, and the choices you have."
-date: "2026-12-21"
+date: "2026-12-25"
 category: "Settings"
 categoryOrder: 3
 order: 3
@@ -17,6 +17,7 @@ Nimbra is private by default. Your mail comes straight from your provider to you
 |---|---|
 | **Mail** | In an encrypted store on the iPhone, locked with a key kept only in your Keychain. It is left out of iCloud and device backups. |
 | **Passwords and sign-ins** | In the Keychain, on this device only, never synced and never written to a file. |
+| **OpenPGP keys and S/MIME certificates** | Your secret keys, in the Keychain on this iPhone. They are never in a settings backup. |
 | **Sender pictures** | Encrypted on the iPhone. |
 | **Snoozes, blocked senders, address suggestions** | On the iPhone, with your mail. |
 
@@ -32,8 +33,9 @@ Settings › **Privacy & Security** sums it up:
 ## Mail is shown safely
 
 - Scripts in mail never run.
-- The view that shows a message loads nothing from the web on its own. Remote images come only through Nimbra, and only when you allow them.
+- The view that shows a message loads nothing from the web on its own. Remote images come only through Nimbra, and only when your settings or you allow them. In Spam and Trash they always wait for **Load images**.
 - Tracking pixels are never loaded.
+- A file from encrypted mail is deleted as soon as you close its preview.
 - Tapping a link shows the real address first, with look-alike domains revealed, and opens it outside Nimbra.
 
 See [Reading mail](/ios/reading#remote-images) for the image settings.
@@ -43,13 +45,19 @@ See [Reading mail](/ios/reading#remote-images) for the image settings.
 | What | Goes to | When |
 |---|---|---|
 | Your mail traffic | Your provider only | Always. Connections are encrypted, with post-quantum protection where the server supports it. |
-| A wake-up signal | Nimbra's push server and Apple | For Gmail and Microsoft with notifications on. Never mail. See [Notifications](/ios/notifications#how-push-works-and-what-the-push-server-sees). |
+| A wake-up signal | Nimbra's push server and Apple | For Microsoft, and Gmail signed in with Google, with notifications on. Never mail. See [Notifications](/ios/notifications#how-push-works-and-what-the-push-server-sees). |
+| Remote images | The server that has the image, which sees your IP address and that the mail was opened | When they load. See [Remote images](/ios/reading#remote-images). |
+| Looking for someone's OpenPGP key | Their mail domain, or keys.openpgp.org, which learns whose key you looked for | Only when you tap **Find key** or **Search keys.openpgp.org**. |
 | Picture lookups | The sources you switch on | See [Profile pictures](/ios/settings#profile-pictures). Lookups go through an encrypted DNS service. |
 | One usage count | Nimbra | Each time Nimbra opens, unless you turn it off. |
 
 ### Gmail permissions
 
-Nimbra asks Google to read, organize and send your mail. Deleting mail for good (**Delete forever**, **Empty Trash**, **Empty Spam**) needs Google's full mail access, so Nimbra asks for it once, the first time you do it, and deletes nothing until you allow it.
+For accounts signed in with Google, Nimbra asks Google to read, organize and send your mail. Deleting mail for good (**Delete forever**, **Empty Trash**, **Empty Spam**) needs Google's full mail access, so Nimbra asks for it once, the first time you do it, and deletes nothing until you allow it.
+
+## Signed and encrypted mail
+
+Nimbra signs and encrypts mail with OpenPGP and S/MIME, and opens mail encrypted for you on the iPhone itself. Once you've read a conversation encrypted for you, its notifications never show its subject or words. See [Signing and encryption](/ios/signing-and-encryption).
 
 ## Anonymous usage counts
 
@@ -84,6 +92,6 @@ Nimbra has no lock of its own. Your mail is protected by your iPhone's passcode 
 
 ## Settings backups
 
-A settings backup (**Settings › Backup › Export…**) has no passwords, sign-ins or mail, but it is not encrypted and does contain your addresses and signatures. Keep it somewhere safe. See [Backup and new iPhones](/ios/backup).
+A settings backup (**Settings › Backup › Export…**) has no passwords, sign-ins, secret keys or mail, but it is not encrypted and does contain your addresses and signatures. Keep it somewhere safe. See [Backup and new iPhones](/ios/backup).
 
 On the desktop app, see [Privacy and security](/privacy-and-security).

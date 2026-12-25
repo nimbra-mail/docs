@@ -1,7 +1,7 @@
 ---
 title: "Inbox, swipes and selecting"
-description: "All inboxes, Split Inbox, thread rows, pull to refresh, swipe actions, the row menu and acting on many conversations at once."
-date: "2026-12-21"
+description: "All inboxes, inbox categories, thread rows, pull to refresh, swipe actions, the row menu and acting on many conversations at once."
+date: "2026-12-25"
 category: "Mail"
 categoryOrder: 2
 categoryIcon: "mail"
@@ -28,7 +28,7 @@ Choosing **Unread** under **Show** lists only unread conversations. With none, t
 
 With more than one account, the Inbox shows **All inboxes** at first: every account's inbox in one list. Tap your account picture and choose an account to see only its inbox, or **All inboxes** to merge them again. The checked item is what you see.
 
-Nimbra remembers your choice: when you open it again, you're back on the same account, Split Inbox category or All inboxes. With [Spaces](/android/spaces), All inboxes covers the accounts of the Space you're in.
+Nimbra remembers your choice: when you open it again, you're back on the same account, inbox category or All inboxes. With [Spaces](/android/spaces), All inboxes covers the accounts of the Space you're in.
 
 ## How the list is grouped
 
@@ -43,23 +43,45 @@ Nimbra remembers your choice: when you open it again, you're back on the same ac
 
 More conversations load as you scroll. After every check for mail, Nimbra also downloads the ten newest conversations ahead of time, so they open at once, even offline.
 
-## Split Inbox (Gmail)
+## Inbox categories
 
-For Gmail accounts that use inbox categories, chips above the list split the inbox the way Gmail sorts it: **Inbox** (the whole inbox), **Primary**, **Updates**, **Promotions** and **Social**.
+An inbox can be divided into categories. Chips above the list show **Inbox** (the whole inbox) and each category, with its unread count. You choose how for each account, on its page in **Settings**, under **Inbox categories**:
 
-Each chip shows its unread count. On All inboxes the chips appear when any account is Gmail with categories. Other providers have a single inbox.
+| Choice | Categories |
+|---|---|
+| **Off** | None: the inbox is one list. |
+| **Categories** | **People**, **Notifications** and **Newsletters** |
+| **Important & Other** | **Important** and **Other** |
+
+- **Gmail signed in with Google** shows Gmail's own categories until you choose: **Primary**, **Updates** and **Promotions**. Mail Gmail files under Social and Forums is in **Updates**.
+- **Every other account**, Gmail with an app password included, has one inbox until you choose. Nimbra then sorts its mail on your phone.
+- On All inboxes, the chips gather each category from every account that has it.
+
+### Always show in…
+
+To keep a sender in one category, touch and hold their conversation, or open it and tap **More**, then choose **Always show in…**. Pick a category, or **Automatic** to let Nimbra decide again. On a Gmail account signed in with Google, this needs **Sort on Gmail too**.
+
+### Sort on Gmail too
+
+For Gmail signed in with Google, Nimbra changes nothing in Gmail unless you turn on **Sort on Gmail too** (off by default). Nimbra asks first: **Nimbra will move automated mail out of Primary in Gmail itself, so it moves on every device you use. Turning this off later doesn't move it back.**
+
+### Notify only for important mail
+
+With categories on, **Notify only for important mail** (off by default) keeps the rest quiet: only People and Notifications notify, or only Important. The lists still show everything.
 
 ## A conversation's row
 
 Each row shows:
 
-- The sender's picture (when Nimbra finds one) or their initials. See [Profile pictures](/android/appearance#profile-pictures).
-- The sender, and how many messages the conversation has.
+- The picture of who wrote (when Nimbra finds one) or their initials. When two people write, both show. See [Profile pictures](/android/appearance#profile-pictures).
+- Who wrote in the conversation, how many more people there are, and how many messages it has.
 - Its first label as a pill, with a dot in the label's color.
 - The time of the latest message.
 - The subject on its own line, with two lines of the message below. Turn off **Subject on its own line** in **Settings › Appearance** to put the subject and preview side by side.
 
-Rows in Sent and Drafts show your own picture, and drafts say **Draft**. In Snoozed and Reminders, a row shows when it comes back, such as **Fri 8:00 AM**. With **Account colors** on, rows in All inboxes, and in mailboxes that list every account together, have a thin bar in their account's color on the left edge.
+Rows in Sent and Drafts name who the mail goes to. A conversation with a draft waiting shows a **Draft** chip, in every list. In Snoozed and Reminders, a row shows when it comes back, such as **Fri 8:00 AM**. With **Account colors** on, rows in All inboxes, and in mailboxes that list every account together, have a thin bar in their account's color on the left edge.
+
+With **Group messages into conversations** off, each row is one email instead of a conversation. See [Appearance](/android/appearance#layout).
 
 Tap a row to open the conversation. See [Reading mail](/android/reading).
 
@@ -100,14 +122,16 @@ Touch and hold a row for its menu. The same menu works in the Inbox and every ma
 | **Mark as read** or **Mark as unread** | |
 | **Star** or **Remove star** | |
 | **Mark done** or **Move to inbox** | Move to inbox appears in Done, Spam and Trash |
-| **Label…** | Adds or removes labels (Gmail and JMAP accounts) |
+| **Label…** | Adds or removes labels (JMAP accounts, and Gmail signed in with Google) |
 | **Move to…** | Moves the conversation to a mailbox, folder or label |
+| **Always show in…** | Picks the category for this sender's mail. Shown when Nimbra sorts the account's inbox. See [Inbox categories](#inbox-categories). |
 | **Move to trash** or **Delete forever** | Delete forever appears in Trash and asks first |
 | **Report spam** | Not shown in Spam or Trash |
 | **Mail from** the sender | Searches for mail from that address |
 | **All mail with** the sender | Searches for all mail with that address |
 | **Mail with this subject** | Searches for the same subject |
-| **Open in Gmail** | Gmail accounts: opens the conversation in Gmail in your browser |
+| **Copy Nimbra link** | Copies a link to this email. See [Links to an email](/android/reading#links-to-an-email). |
+| **Open in Gmail** | Gmail accounts signed in with Google: opens the conversation in Gmail in your browser |
 
 ## Select many conversations
 

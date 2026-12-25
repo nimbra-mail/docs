@@ -1,7 +1,7 @@
 ---
 title: "Troubleshooting"
 description: "Fixes for sign-in, sync, notifications, sending and other problems in Nimbra for Android."
-date: "2026-12-21"
+date: "2026-12-25"
 category: "Settings"
 categoryOrder: 3
 order: 8
@@ -116,7 +116,7 @@ Each account's page in Settings shows how much it takes under **STORAGE**. **Cle
 
 ## Notifications are late or missing
 
-Nimbra for Android has no push yet. While it's closed, Android lets it check for mail at most every 15 minutes, and often less. See [Notifications and background checks](/android/notifications).
+Only Microsoft accounts, and Gmail signed in with Google, can have [push](/android/notifications#push), and only in a build that has it set up. Everything else waits for a background check: while Nimbra is closed, Android allows one at most every 15 minutes, and often less. See [Notifications and background checks](/android/notifications).
 
 <Accordion title="I get no notifications at all">
 
@@ -124,7 +124,7 @@ Check, in order:
 
 1. **Settings › Notifications › Notify me about new mail** is on.
 2. The account's switch under **FROM** is on, and its [Space](/android/spaces#change-a-space) isn't muted.
-3. **Notify about** is set the way you expect: **Inbox** doesn't notify for mail your filters move into folders or labels.
+3. **Notify about** is set the way you expect: **Inbox** doesn't notify for mail your filters move into folders or labels. An account set to **Notify only for important mail** stays quiet about the rest.
 4. Android allows Nimbra's notifications: Android **Settings › Apps › Nimbra › Notifications**, including the **New mail** channel.
 5. The sender isn't [blocked](/android/blocking).
 
@@ -192,11 +192,29 @@ You (or another app) deleted or sent the draft elsewhere while it was open here.
 
 </Accordion>
 
+<Accordion title="Can't encrypt for someone, or a scheduled message was not sent">
+
+Nimbra has no key or certificate for a recipient, or your account has none on this phone. It never sends the message with less protection by itself. See [When a message can't be protected](/android/signing-and-encryption#when-a-message-cant-be-protected).
+
+</Accordion>
+
+<Accordion title="Microsoft didn't let you open a shared mailbox">
+
+Check that you have Full Access to it and that IMAP is on for it; your admin can check both. A new permission can take up to an hour to work. See [Shared mailboxes](/android/mailboxes#shared-mailboxes).
+
+</Accordion>
+
 ## Reading
 
 <Accordion title="Images don't show in a message">
 
-Check **Settings › Appearance › Load remote images**. With it off, tap **Load images** in the message. In reader view, images follow **Show images in reader mode**. See [Reading mail](/android/reading#remote-images).
+Tap **Load images** in the message. Images wait for it when **Settings › Appearance › Load remote images** is off, and even with it on in Spam and Trash, in reader view, and in conversations encrypted with S/MIME. If a strip says **Images are hidden in reader mode.**, tap **Show images**. See [Reading mail](/android/reading#remote-images).
+
+</Accordion>
+
+<Accordion title="Can't decrypt">
+
+The message is encrypted for a key or certificate that isn't on this phone. Import it on the account's **Security** page in Settings. See [Signing and encryption](/android/signing-and-encryption).
 
 </Accordion>
 

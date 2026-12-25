@@ -1,7 +1,7 @@
 ---
 title: "Backup and new iPhones"
 description: "Export your Nimbra settings to a file, import them on another iPhone or iPad, and what moving to a new iPhone involves."
-date: "2026-12-23"
+date: "2026-12-25"
 category: "Settings"
 categoryOrder: 3
 order: 4
@@ -20,14 +20,17 @@ Nimbra keeps your mail and sign-ins on the iPhone and leaves them out of iCloud 
 |---|---|
 | Your preferences | Passwords, app passwords and API tokens |
 | Your accounts and how to connect to them | Sign-ins with Google and Microsoft |
-| Each account's name, color, signatures and addresses | Your mail |
-| Label colors | Snoozes, reminders and blocked senders |
-| Your [Spaces](/ios/spaces) | The **Apple Contacts** switch |
-| This iPhone's own settings (see below) | |
+| Each account's name, color, addresses, signatures and their pictures | Your mail |
+| Each account's inbox categories, folders (**Mailbox behaviors**), shared mailboxes and **Mute notifications** | OpenPGP keys and S/MIME certificates |
+| Label colors | **Always Bcc** addresses, and which accounts are turned off |
+| Your [Spaces](/ios/spaces) | Snoozes, reminders and blocked senders |
+| This iPhone's own settings (see below) | The **Apple Contacts** switch |
 
-The iPhone's own settings are in the file too: theme and colors, **Inbox type**, **Account colors**, the Inbox zero look, swipe actions, notification sound and buttons, which accounts notify, your snooze time and **Only if nobody replies** choice, and **Anonymous usage counts**.
+The iPhone's own settings are in the file too: theme and colors, **Inbox type**, **Account colors**, the Inbox zero look, swipe actions, notification sound and buttons, your snooze time and **Only if nobody replies** choice, and **Anonymous usage counts**.
 
 **Apple Contacts** stays out on purpose: only you can let Nimbra read the contacts on a new iPhone, when iOS asks.
+
+Your keys and certificates stay out too. Before you move, save your OpenPGP key with **Back up secret key**, and keep the `.p12` or `.pfx` file of your certificate, to import them on the new iPhone. See [Signing and encryption](/ios/signing-and-encryption).
 
 <Callout type="warning">
 
@@ -90,14 +93,14 @@ Nimbra checks every value in a file before using it, and passes over anything it
 
 ### Backups from a Mac or Android phone
 
-You can import a backup made by Nimbra on a Mac or an Android phone, and the other way round. Your accounts, signatures, addresses, label colors, Spaces and shared preferences come across. The iPhone's own settings listed above are kept in the file for the iPhone, so importing a backup from a Mac or Android phone leaves them as they are.
+You can import a backup made by Nimbra on a Mac or an Android phone, and the other way round. Your accounts, signatures, addresses, label colors, Spaces, shared preferences and which accounts are muted come across. The iPhone's own settings listed above are kept in the file for the iPhone, so importing a backup from a Mac or Android phone leaves them as they are.
 
 ## Move to a new iPhone
 
 <Steps>
 <Step title="On the old iPhone">
 
-Export your settings and save the file somewhere the new iPhone can reach, such as iCloud Drive.
+Export your settings and save the file somewhere the new iPhone can reach, such as iCloud Drive. Back up your OpenPGP keys too, if you have any.
 
 </Step>
 <Step title="On the new iPhone">

@@ -1,0 +1,138 @@
+---
+title: "Signing and encryption"
+description: "Sign and encrypt mail with OpenPGP or S/MIME on Android, read mail encrypted for you, and check whose key it is."
+date: "2026-12-25"
+category: "Mail"
+categoryOrder: 2
+order: 9
+navIcon: "key-round"
+---
+
+# Signing and encryption
+
+Signing your mail lets people see that it comes from you and hasn't changed on the way. Encrypting it means only the people you write to can read it. Nimbra does both with OpenPGP and S/MIME, on every kind of account. An account without a key or certificate works as before.
+
+| | OpenPGP | S/MIME |
+|---|---|---|
+| What you need | A key, which Nimbra can make for you | A certificate, from your company or a certificate authority |
+| To encrypt for someone | Their public key | Their certificate, which comes with signed mail they send you |
+
+## Set up an account
+
+Each account has its own key or certificate. Open **Settings**, tap the account, then **Security**.
+
+### OpenPGP
+
+- **Make a key** makes a new key for the account's address. Nimbra asks first; tap **Make key**.
+- **Import a key** takes the key you already have, as an `.asc`, `.gpg` or `.key` file, or from the clipboard. It must be the secret key. If a passphrase protects it, Nimbra asks for it once.
+
+Then the page has:
+
+| Item | What it does |
+|---|---|
+| **Fingerprint** | Identifies your key. Read it to people who want to check that the key is yours. |
+| **Export public key** | Gives you the key other people need to encrypt mail to you and check your signature. |
+| **Back up secret key** | Saves your whole key in a file. A passphrase protects the file, and you need it to import the key again. |
+| **Remove key** | Removes the key from this phone. |
+
+<Callout type="warning">
+
+Back up your key after you make it. It isn't in a [settings backup](/android/backup), and removing the key or its account deletes it from this phone. Without it, mail encrypted for you can't be opened. Anyone who gets the backup file can read that mail and sign as you, so protect it with a passphrase and keep it somewhere safe.
+
+</Callout>
+
+### S/MIME
+
+**Import a certificate** takes a `.p12` or `.pfx` file with your certificate and its private key, and the password the file was exported with. The page then shows its **Subject**, who issued it and how long it's valid, with **Remove certificate**. Keep the file, to import the certificate again on another device.
+
+Keys and certificates are kept in the Android Keystore on this phone. Nimbra never keeps the file you import, or its password or passphrase.
+
+### If an import fails
+
+| Message | What to do |
+|---|---|
+| That file isn't an OpenPGP key. | The file is damaged, or holds something else. |
+| That passphrase doesn't unlock the key. | Check the passphrase and try again. |
+| That's a public key. Import the secret key to sign and read encrypted mail. | Export the secret key from the app you made it in, and import that. |
+| This key is for another address than this account's. | Import it on the account whose address it names. |
+| This key has expired, was revoked, or can't be used. | Extend or replace the key in the app you made it in. |
+| That file couldn't be read. | The file is damaged, or isn't a `.p12` or `.pfx` file. |
+| That password doesn't open the file. | Check the password the file was exported with. |
+| The file has a certificate but no private key. Export it again with its key. | Export it again, including the private key. |
+| This certificate isn't for signing or encrypting mail. | The certificate is for something else, such as a website. |
+| This certificate is for another address than this account's. | Import it on the account whose address it names. |
+| This certificate has expired. | Get a new one from its issuer. |
+
+### What new messages do
+
+Under **NEW MESSAGES** on the same page:
+
+| Setting | What it does |
+|---|---|
+| **Sign** | Signs new messages from this account. |
+| **Encrypt** | Encrypts them. Everyone you write to needs a key or certificate that Nimbra has. |
+| **Attach my public key** | OpenPGP: adds your public key, so people can write back encrypted. Off by default. |
+
+With both a key and a certificate, **NEW MAIL USES** picks **OpenPGP** or **S/MIME**.
+
+## Send signed or encrypted mail
+
+When the account in **From** has a key or certificate, a seal sits at the end of **From** in Compose. Tap it to choose for this message:
+
+- **Sign**, **Encrypt**, **Sign and encrypt** or **Off**.
+- **Attach my public key**, with OpenPGP.
+
+Your choice stays with the message through Drafts, Undo and Send later. A draft that asks for encryption is saved encrypted too.
+
+### When a message can't be protected
+
+Nimbra never sends a message with less protection than it asks for by itself. The message stays in Compose, and Nimbra says why:
+
+- **A recipient has no key.** Nimbra says it can't encrypt for them: "there is no OpenPGP key for them yet." Tap **Find key** (**Find keys** for several): Nimbra asks the person's own mail domain. If it has none, **Search keys.openpgp.org** asks that server, which then learns whose key you looked for. Nimbra never looks on its own.
+- **A recipient has no certificate.** Ask them to send you a signed message, which brings it.
+- **Your account has no key or certificate on this phone.** Import it on the account's **Security** page, or turn both off for this message.
+
+To send it anyway, tap **Send unencrypted** or **Send unsigned**. That counts for this one time only.
+
+A [scheduled message](/android/compose#send-later) that can't be protected when its time comes isn't sent. It stays in Drafts, and Nimbra tells you.
+
+## Seals on mail you read
+
+A signed or encrypted message shows a seal under its sender. Tap it for the details.
+
+| Seal | Meaning |
+|---|---|
+| **Signed** | The signature is valid, and you verified the key (OpenPGP) or its certificate is trusted (S/MIME). The message hasn't changed since it was signed. |
+| **Signed and encrypted** | Signed as above, and encrypted for you. |
+| **Encrypted** | The message was encrypted for you, and decrypted on this phone. |
+| **Signed, key not verified** | OpenPGP: the signature is valid, but you haven't checked that the key is the sender's. Use **Compare fingerprint**. |
+| **Signature not verified** | S/MIME: the signature is valid, but its certificate comes from an authority this phone doesn't trust. |
+| **Signer doesn't match** | The signature is valid, but it's for another address than the sender's. |
+| **Signature invalid** | The message changed after it was signed, or the signature is damaged. |
+| **Can't decrypt** | The message is encrypted for a key or certificate that isn't on this phone. Import it on the account's **Security** page. |
+
+When a message has someone's OpenPGP key attached, **Add key** keeps it, so you can write to its owner encrypted. Nimbra never adds an attached key by itself.
+
+Once you've read a conversation encrypted for you, its notifications say only **Encrypted message**, never its subject or words. A file you open from it goes straight to the app you pick, and isn't written to the phone's storage by Nimbra.
+
+## Keys of people you write to
+
+**Settings › Keys** lists other people's OpenPGP keys, for all your accounts. Nimbra encrypts mail to people with them, and checks their signatures. Keys come from signed or encrypted mail people send you, from **Find key**, from **Add key** on a message, or from **Import a public key**.
+
+Tap a key to see its fingerprint, where it came from, and its trust:
+
+| Trust | Meaning |
+|---|---|
+| **Not verified** | You haven't checked it yet. |
+| **Verified** | You compared the fingerprint and marked it. |
+| **Changed** | A different key arrived for someone. Nimbra doesn't encrypt with it until you accept it. |
+
+To verify a key, ask the person to read their fingerprint to you, in person or on a call. Tap **Mark as verified** only if every group matches.
+
+When a key changes, check with the person first, then choose **Accept new key** or **Keep old key**. **Remove key** forgets a key; mail to that person can't be encrypted until Nimbra has one again.
+
+## Good to know
+
+- Keys and certificates don't come with a [settings backup](/android/backup). Import them again on each device.
+- In a conversation with S/MIME-encrypted mail, images from the web wait for **Load images**. See [Remote images](/android/reading#remote-images).
+- On the desktop app, see [OpenPGP](/openpgp) and [S/MIME](/smime).

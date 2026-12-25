@@ -1,7 +1,7 @@
 ---
 title: "Mailboxes, labels and folders"
-description: "The Mailboxes tab: accounts, Split Inbox, every mailbox, labels and folders, Move to, and emptying Trash and Spam."
-date: "2026-12-21"
+description: "The Mailboxes tab: accounts, inbox categories, every mailbox, labels and folders, Move to, and emptying Trash and Spam."
+date: "2026-12-25"
 category: "Mail"
 categoryOrder: 2
 order: 5
@@ -24,9 +24,10 @@ Then, from top to bottom:
 | Section | What it lists |
 |---|---|
 | **ACCOUNTS** | **All inboxes** with its unread total, then each account with its picture, name or nickname, address, color and unread count. With Spaces, the title adds the Space's name. |
-| **SPLIT INBOX** | Gmail: **Primary**, **Updates**, **Promotions** and **Social** with their counts. |
+| **SPLIT INBOX** or **INBOX CATEGORIES** | The account's [inbox categories](/ios/inbox#inbox-categories) with their counts: Gmail's own (**Primary**, **Updates**, **Promotions**), or the ones you chose. Accounts without categories don't have it. |
 | **MAILBOX** | The account's mailboxes. |
 | **LABELS** or **FOLDERS** | The account's labels (Gmail, JMAP) or folders (IMAP, Microsoft). |
+| **SHARED** | Microsoft 365: each [shared mailbox](#shared-mailboxes) with its folders. |
 | Space switcher | At the bottom. See [Spaces](/ios/spaces). |
 
 Pull down to check mail.
@@ -49,6 +50,24 @@ Each account lists the mailboxes it has, from:
 
 With **All inboxes** chosen, the section is **MAILBOX · EVERY ACCOUNT** and its mailboxes merge every account: **Starred**, **Important** (when you have Gmail), **Snoozed**, **Reminders**, **Drafts**, **Sent**, **Spam** and **Trash**. Their subtitle is "All accounts".
 
+### Shared mailboxes
+
+A Microsoft 365 account can open mailboxes shared with it, such as support@, with its own sign-in. Add them in **Settings**, on the account's page, under **Shared mailboxes**: "Mailboxes you have Full Access to in Microsoft 365, such as support@." An account can open up to 10.
+
+Each one gets its own **SHARED** section with its folders and their unread counts. Shared mail stays out of **All inboxes** and the badge, and never notifies.
+
+If Microsoft refuses, check that you have Full Access to the mailbox and that IMAP is on for it; your admin can check both. A new permission can take up to an hour to work.
+
+### Which folders an account uses
+
+If your server has its own names for Archive, Trash, Spam, Sent or Drafts, choose the folder for each in **Settings**, on the account's page, under **Mailbox behaviors**. **Server default** follows the server. On Gmail signed in with Google, only **Archive** can be changed: archiving can also add a label.
+
+<Callout type="warning">
+
+A folder you choose as **Trash** or **Spam** is emptied like one. Nimbra asks first: "Emptying it deletes everything in this folder for good."
+
+</Callout>
+
 ## Inside a mailbox
 
 A mailbox works like the Inbox: the same rows, swipes and long-press menu (see [Inbox, swipes and selecting](/ios/inbox)). The top bar has the name and subtitle, **Search**, and **More** with **Select**, **Mark all as read**, and for a label or folder **Edit…** and **Delete label…** or **Delete folder…**.
@@ -62,8 +81,8 @@ Nimbra uses the words your account uses:
 
 | Account | Word | Notes |
 |---|---|---|
-| Gmail, JMAP (Fastmail and others) | Labels | A conversation can have several labels. |
-| Microsoft, IMAP | Folders | A conversation is in one folder. Use **Move to** to file it. |
+| Gmail signed in with Google, JMAP (Fastmail and others) | Labels | A conversation can have several labels. |
+| Microsoft, IMAP, Gmail with an app password | Folders | A conversation is in one folder. Use **Move to** to file it. |
 
 Labels and folders show as a tree. Tap the arrow beside one to fold the ones inside it. **New label** or **New folder** sits at the end of the list.
 
@@ -85,7 +104,7 @@ Touch and hold a label or folder in Mailboxes (or the iPad sidebar):
 
 Changes are made on the server too: "Made in Gmail too.", "Renamed and moved in Gmail too.", or "Made on your mail server too." Labels inside one you move go along with it.
 
-Colors: Gmail keeps label colors, so they show in Gmail too. Other accounts keep colors on this iPhone. A label without its own color takes its parent's. The colors are Blue, Gray, Green, Mint, Orange, Pink, Purple, Red, Teal and Yellow.
+Colors: Gmail signed in with Google keeps label colors, so they show in Gmail too. Other accounts keep colors on this iPhone. A label without its own color takes its parent's. The colors are Blue, Gray, Green, Mint, Orange, Pink, Purple, Red, Teal and Yellow.
 
 ### Deleting a label or folder
 
@@ -110,7 +129,7 @@ At the top of Trash and Spam, **Empty Trash** or **Empty Spam** deletes everythi
 
 <Callout type="info">
 
-**Gmail asks once.** Deleting for good needs Google's full mail access, which Nimbra doesn't ask for until you need it. The first time, Nimbra shows **One more permission** and **Continue**. Nothing is deleted until you allow it.
+**Gmail asks once.** For accounts signed in with Google, deleting for good needs Google's full mail access, which Nimbra doesn't ask for until you need it. The first time, Nimbra shows **One more permission** and **Continue**. Nothing is deleted until you allow it.
 
 </Callout>
 

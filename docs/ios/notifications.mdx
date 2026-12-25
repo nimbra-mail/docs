@@ -1,7 +1,7 @@
 ---
 title: "Notifications"
 description: "Turn on notifications, choose sounds, badges and buttons, and learn how push delivers new mail without anyone else seeing it."
-date: "2026-12-21"
+date: "2026-12-25"
 category: "Settings"
 categoryOrder: 3
 categoryIcon: "settings"
@@ -38,9 +38,11 @@ Each sound plays as you pick it. The same sound is used when snoozed mail comes 
 
 ### FROM: per account
 
-Under **FROM**, each account has its own switch. An account that's switched off is still checked, so turning it back on doesn't bring a flood of old mail. These switches are kept on this device.
+Under **FROM**, each account has its own switch. An account that's switched off is still checked, so turning it back on doesn't bring a flood of old mail. The same switch is on the account's page in **Settings**, as **Mute notifications**. It is part of a [settings backup](/ios/backup), so it comes along to your other devices, the desktop app included.
 
-With [Spaces](/ios/spaces), muting a Space silences all its accounts: no notifications and nothing on the badge.
+An account with inbox categories can also **Notify only for important mail**. See [Inbox categories](/ios/inbox#inbox-categories).
+
+With [Spaces](/ios/spaces), muting a Space silences all its accounts: no notifications and nothing on the badge. **Hide from badge** in a Space's menu leaves it out of the badge alone.
 
 ### NOTIFICATION BUTTONS
 
@@ -60,6 +62,7 @@ Choose which buttons a notification offers when you press it:
 - **The sender's picture**, with Nimbra's icon small on it, using the same pictures as the app.
 - **A summary** after the first few: "N more new messages".
 - Notifications are **grouped by account** in Notification Center.
+- Once you've read a conversation encrypted for you, its notifications say only "Encrypted message".
 - If you hide previews in iOS, a notification says only "New message".
 - When snoozed mail comes back: **Back from snooze**. When a reminder comes back: **No reply yet**.
 
@@ -78,8 +81,10 @@ How fast you hear about new mail depends on the account.
 | Account | How Nimbra learns of new mail |
 |---|---|
 | Microsoft | **Push.** A notification arrives in moments. Your iPhone fills in the sender, subject and first words itself. |
-| Gmail | **Push wakes Nimbra** to check the inbox, then it shows the notification. |
-| IMAP, JMAP | **Background checks.** iOS decides when Nimbra may check. |
+| Gmail, signed in with Google | **Push wakes Nimbra** to check the inbox, then it shows the notification. |
+| IMAP, JMAP, Gmail with an app password | **Background checks.** iOS decides when Nimbra may check. |
+
+A Microsoft account set to **Notify only for important mail** uses background checks too.
 
 While Nimbra is open, it checks as often as **Settings › Mail › Check for mail** says (every 30 seconds by default). When it's closed, iOS decides when to check, based on how you use your iPhone.
 
@@ -153,7 +158,7 @@ Check **Settings › Mail › Notifications** in Nimbra (**Notify me about new m
 
 <Accordion title="Notifications for my IMAP account come late">
 
-IMAP and JMAP accounts have no push. When Nimbra is closed, iOS decides when it may check, and that can take a while. Open Nimbra to check at once.
+IMAP and JMAP accounts have no push, and neither does Gmail added with an app password. When Nimbra is closed, iOS decides when it may check, and that can take a while. Open Nimbra to check at once.
 
 </Accordion>
 

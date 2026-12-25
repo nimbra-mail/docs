@@ -1,7 +1,7 @@
 ---
 title: "Mailboxes, labels and folders"
 description: "The Mailboxes tab, every mailbox, labels and folders, Move to, and emptying Trash and Spam on Android."
-date: "2026-12-21"
+date: "2026-12-25"
 category: "Mail"
 categoryOrder: 2
 order: 5
@@ -32,9 +32,10 @@ With **All inboxes** chosen, **MAILBOX · EVERY ACCOUNT** lists merged mailboxes
 
 With an account chosen, you see:
 
-- **SPLIT INBOX** (Gmail with inbox categories): **Primary**, **Updates**, **Promotions** and **Social**.
+- **SPLIT INBOX** or **INBOX CATEGORIES**: the account's [inbox categories](/android/inbox#inbox-categories), either Gmail's own (**Primary**, **Updates**, **Promotions**) or the ones you chose. Accounts without categories don't have it.
 - **MAILBOX**: the Inbox and the account's standard mailboxes, such as **Starred**, **Important**, **Snoozed**, **Reminders**, **Drafts**, **Sent**, **Done**, **All Mail**, **Spam** and **Trash**, as the provider has them.
-- **LABELS** (Gmail and JMAP accounts) or **FOLDERS** (IMAP and Microsoft accounts): your own.
+- **LABELS** (JMAP accounts, and Gmail signed in with Google) or **FOLDERS** (IMAP and Microsoft accounts, and Gmail with an app password): your own.
+- **SHARED** (Microsoft 365): each [shared mailbox](#shared-mailboxes) with its folders.
 
 **Done** is where conversations go when you mark them done; in Gmail it's the same as archiving. **All Mail** holds everything.
 
@@ -47,6 +48,24 @@ With an account chosen, you see:
 
 Pull down on Mailboxes to check for mail. With two or more Spaces, swipe sideways to switch Space.
 
+### Shared mailboxes
+
+A Microsoft 365 account can open mailboxes shared with it, such as support@, with its own sign-in. Add them on the account's page in **Settings**, under **Shared mailboxes**: **Mailboxes you have Full Access to in Microsoft 365, such as support@.** An account can open up to 10.
+
+Each one shows under **SHARED** with its folders and their unread counts. Shared mail stays out of **All inboxes** and the badge, and never notifies.
+
+If Microsoft refuses, check that you have Full Access to the mailbox and that IMAP is on for it; your admin can check both. A new permission can take up to an hour to work.
+
+### Which folders an account uses
+
+If your server has its own names for Archive, Trash, Spam, Sent or Drafts, choose the folder for each on the account's page in **Settings**, under **Mailbox behaviors**. **Server default** follows the server. On Gmail signed in with Google, only **Archive** can be changed: archiving can also add a label.
+
+<Callout type="warning">
+
+A folder you choose as **Trash** or **Spam** is emptied like one. Nimbra asks first: **Emptying it deletes everything in this folder for good.**
+
+</Callout>
+
 ## A mailbox's list
 
 Tap a mailbox to open its list. The title has the mailbox's name, and above it the date, **All accounts**, the account, or for Reminders **If nobody replies**. **More** has **Select** and **Mark all as read**, and in a label's or folder's list also **Edit…** and **Delete label…** (or **Delete folder…**).
@@ -58,9 +77,9 @@ Tap a mailbox to open its list. The title has the mailbox's name, and above it t
 
 ## Labels and folders
 
-Gmail and JMAP accounts use **labels**: a conversation can have several at once. IMAP and Microsoft accounts use **folders**: a conversation is in one place, so Nimbra offers **Move to** instead of **Label**.
+JMAP accounts, and Gmail signed in with Google, use **labels**: a conversation can have several at once. IMAP and Microsoft accounts, and Gmail with an app password, use **folders**: a conversation is in one place, so Nimbra offers **Move to** instead of **Label**.
 
-| | Gmail and JMAP | IMAP and Microsoft |
+| | Gmail signed in with Google, JMAP | IMAP, Microsoft, Gmail with an app password |
 |---|---|---|
 | Called | Labels | Folders |
 | On a conversation | **Label** adds or removes several | **Move to** puts it in one folder |
@@ -82,7 +101,7 @@ The **New label** and **Edit label** sheet has:
 
 The sheet tells you what saving does, such as **Renamed and moved in Gmail too.** or **Made on your mail server too.** Labels and folders inside the one you move go along with it, folds and all. Tap **Create** or **Save**, or **Cancel**.
 
-For Gmail, the color is saved in Gmail, so it shows there too. For other accounts, the color is kept on the phone.
+For Gmail signed in with Google, the color is saved in Gmail, so it shows there too. For other accounts, the color is kept on the phone.
 
 ### Delete a label or folder
 

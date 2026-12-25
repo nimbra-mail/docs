@@ -1,7 +1,7 @@
 ---
 title: "Privacy and security"
 description: "How Nimbra for Android protects your mail and sign-ins, what it asks permission for, and what leaves your phone."
-date: "2026-12-21"
+date: "2026-12-25"
 category: "Settings"
 categoryOrder: 3
 order: 5
@@ -10,7 +10,7 @@ navIcon: "shield"
 
 # Privacy and security
 
-Nimbra is private by default. It talks straight to your mail provider, with no Nimbra server in between, and keeps your mail and sign-ins on the phone, encrypted. No ads, no tracking. This page explains how, and lists everything that leaves the phone besides your mail.
+Nimbra is private by default. It talks straight to your mail provider, so your mail never passes through a Nimbra server, and keeps your mail and sign-ins on the phone, encrypted. No ads, no tracking. This page explains how, and lists everything that leaves the phone besides your mail.
 
 ## Your mail stays on the phone
 
@@ -18,6 +18,7 @@ Nimbra is private by default. It talks straight to your mail provider, with no N
 |---|---|
 | **Encrypted on this phone** | **Mail is locked with a key sealed by the Android Keystore.** Nimbra's copy of your mail lives in an encrypted store. |
 | **Sign-ins in the Keystore** | **Passwords and sign-ins are sealed with a key that never leaves the Android Keystore.** They're never written to logs. |
+| **OpenPGP keys and S/MIME certificates** | Your secret keys are kept with the Android Keystore on this phone. They're never in a settings backup. |
 | **Only what it needs** | **Nimbra asks to read, organize and send. Deleting forever asks once.** |
 | **Mail is shown safely** | **Scripts never run and web links open outside Nimbra. Remote images, which can tell senders you opened their mail, are your choice in Settings › Appearance.** |
 
@@ -47,7 +48,7 @@ Because Nimbra trusts only Mozilla's list, a certificate that your company or yo
 ## How mail is shown
 
 - **No scripts.** Formatted mail is shown with JavaScript turned off entirely.
-- **Nothing loads by itself.** A message can't fetch anything from the web. Remote images come only through Nimbra, over https, from public servers, and only when you allow them. Tracking pixels are never loaded.
+- **Nothing loads by itself.** A message can't fetch anything from the web. Remote images come only through Nimbra, over https, from public servers, and only when your settings or you allow them. In Spam and Trash they always wait for **Load images**. Tracking pixels are never loaded.
 - **No surprises from links.** Tapping a link shows its real address first, and web links open in your browser, outside Nimbra.
 - **Nothing kept by the viewer.** The mail view has no cookies, storage, downloads or pop-ups.
 
@@ -55,7 +56,11 @@ See [Reading mail](/android/reading#remote-images) for the image settings.
 
 ### Attachments
 
-When you open an attachment, Nimbra gives that one file to the app you open it with, and only that file. Nimbra's copy is removed when you leave the conversation.
+When you open an attachment, Nimbra gives that one file to the app you open it with, and only that file. Nimbra's copy is removed when you leave the conversation. A file from encrypted mail is never written to the phone's storage.
+
+### Signed and encrypted mail
+
+Nimbra signs and encrypts mail with OpenPGP and S/MIME, and opens mail encrypted for you on the phone itself. Once you've read a conversation encrypted for you, its notifications never show its subject or words. See [Signing and encryption](/android/signing-and-encryption).
 
 ## Permissions
 
@@ -72,12 +77,14 @@ Nimbra doesn't ask for your location, camera, microphone, calendar, photos or fi
 
 ## What leaves your phone
 
-Besides talking to your mail provider, Nimbra sends only these, and you control each:
+Besides talking to your mail provider, these are the only things that leave your phone, and you control each:
 
 | What | When | Who sees what |
 |---|---|---|
 | Anonymous usage count | Each time Nimbra opens, if **Anonymous usage counts** is on | One count with the app version and Android version. No ID, no address, nothing about your mail. |
-| Remote images | When you allow them (**Load remote images**, on by default) | The image's server sees your IP address, and that the mail was opened |
+| Push wake-ups | For Microsoft, and Gmail signed in with Google, with notifications on, in a build that has [push](/android/notifications#push) | Nimbra's push server and Google's Firebase Cloud Messaging pass on a signal to check for mail. It holds no address, sender, subject or words. |
+| Looking for someone's OpenPGP key | Only when you tap **Find key** or **Search keys.openpgp.org** | Their mail domain, or keys.openpgp.org, which learns whose key you looked for |
+| Remote images | When they load (**Load remote images**, on by default). See [Remote images](/android/reading#remote-images). | The image's server sees your IP address, and that the mail was opened |
 | Business logos | On mail proven to come from its sender (on by default) | The logo is fetched from where the company publishes it |
 | Gravatar pictures | Only if you turn on **Gravatar** | Gravatar gets a hash of the sender's address and your IP address |
 | Website icons | Only if you turn on **Website Icons** | The sender's website sees your IP address |

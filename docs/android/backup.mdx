@@ -1,7 +1,7 @@
 ---
 title: "Backup and new phones"
 description: "Export your Nimbra settings to a file, import them on another phone, and what moving to a new phone involves."
-date: "2026-12-21"
+date: "2026-12-25"
 category: "Settings"
 categoryOrder: 3
 order: 4
@@ -20,13 +20,16 @@ Nimbra keeps your mail and sign-ins on the phone and leaves them out of Google's
 |---|---|
 | Your preferences | Passwords, app passwords and API tokens |
 | Your accounts and how to connect to them | Sign-ins with Google and Microsoft |
-| Each account's name, color, signatures and addresses | Your mail |
-| Label colors | Snoozes, blocked senders, suggestions and pictures kept on the phone |
-| Your [Spaces](/android/spaces) | |
+| Each account's name, color, addresses, signatures and their pictures | Your mail |
+| Each account's inbox categories, folders (**Mailbox behaviors**), shared mailboxes and **Mute notifications** | OpenPGP keys and S/MIME certificates |
+| Label colors | **Always Bcc** addresses, and which accounts are turned off |
+| Your [Spaces](/android/spaces) | Snoozes, blocked senders, suggestions and pictures kept on the phone |
+
+Your keys and certificates stay out too. Before you move, save your OpenPGP key with **Back up secret key**, and keep the `.p12` or `.pfx` file of your certificate, to import them on the new phone. See [Signing and encryption](/android/signing-and-encryption).
 
 <Callout type="warning">
 
-The file isn't encrypted. It has no passwords or mail, but it does list your addresses and signatures, so keep it somewhere private.
+The file isn't encrypted. It has no passwords, secret keys or mail, but it does list your addresses and signatures, so keep it somewhere private.
 
 </Callout>
 
@@ -85,14 +88,14 @@ Nimbra checks every value in a file before using it, and passes over anything it
 
 ### Backups from a Mac or iPhone
 
-You can import a backup made by Nimbra on a Mac or iPhone, and the other way round. Settings that only Android has (theme and colors, Inbox type, Account colors, the Inbox zero look, swipe actions, the Contacts and usage counts switches, notification buttons and each account's notification switch) are kept in the file for Android. Importing a Mac or iPhone backup leaves them as they are on the phone.
+You can import a backup made by Nimbra on a Mac or iPhone, and the other way round. Settings that only Android has (theme and colors, Inbox type, Account colors, the Inbox zero look, swipe actions, the Contacts and usage counts switches, and the notification sound and buttons) are kept in the file for Android. Importing a Mac or iPhone backup leaves them as they are on the phone. Which accounts are muted is shared: it comes across from a Mac or iPhone too.
 
 ## Move to a new phone
 
 <Steps>
 <Step title="On the old phone">
 
-  Export your settings and put the file somewhere the new phone can reach (a cloud drive, or send it to yourself).
+  Export your settings and put the file somewhere the new phone can reach (a cloud drive, or send it to yourself). Back up your OpenPGP keys too, if you have any.
 
 </Step>
 <Step title="On the new phone">

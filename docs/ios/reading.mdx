@@ -1,7 +1,7 @@
 ---
 title: "Reading mail"
-description: "Read conversations on iPhone and iPad: folding, message details, images, links, attachments, invitations and unsubscribing."
-date: "2026-12-21"
+description: "Read conversations on iPhone and iPad: folding, message details, images, links, attachments, encrypted mail, invitations and unsubscribing."
+date: "2026-12-25"
 category: "Mail"
 categoryOrder: 2
 order: 2
@@ -30,7 +30,7 @@ Messages run oldest first. To see the newest at the top, turn on **Settings › 
 
 Under the sender, a line such as "to Luan, Jonah and 1 more" tells you who got it. Tap it for the details card: **From**, **To**, **Cc**, **Bcc** (on your own messages), **Reply-To** and **Date**. Your own addresses are marked "(you)".
 
-Touch and hold an address for **Copy address** and, for other people, **Mail from** and **All mail with** them.
+Touch and hold an address for **Copy address** and, for other people, **Mail from** and **All mail with** them. The sender also has **Copy Nimbra link** and, when no picture shows for them, **Avatar color**, which picks the color behind their initials everywhere in Nimbra.
 
 ### Messages in Trash or Spam
 
@@ -59,13 +59,15 @@ After **Done**, **Move to trash** or **Snooze**, you're back at the list with **
 | **Mark as unread** | Always. Keeps it unread while you have it open. |
 | **Label** | Accounts with labels. See [Mailboxes, labels and folders](/ios/mailboxes#labels-and-folders). |
 | **Move to** | Always. |
+| **Always show in…** | When Nimbra sorts the account's inbox. See [Inbox categories](/ios/inbox#inbox-categories). |
 | **Star** / **Remove star** | Always. |
 | **Block sender** / **Unblock sender** | See [Blocking senders](/ios/blocking). |
 | **Switch to reader view** / **Switch to original** | For mail with its own formatting. |
 | **Unsubscribe** | When the sender offers a list unsubscribe. |
 | **Mail with this subject** | Searches for related mail. |
 | **Move to Inbox** | When it is outside the inbox. |
-| **Open in Gmail** | Gmail accounts. |
+| **Copy Nimbra link** | Always. See [Links to an email](#links-to-an-email). |
+| **Open in Gmail** | Gmail accounts signed in with Google. |
 | **Move to trash** / **Delete forever** | **Delete forever** inside Trash. |
 | **Report spam** | Outside Spam and Trash. |
 
@@ -90,7 +92,13 @@ Mail designed with its own layout shows in its original formatting by default (*
 
 Images that load from the web can tell senders you opened their mail. **Load remote images** is on by default; tracking pixels are never loaded either way.
 
-With it off, a strip says "Remote images are hidden to protect your privacy." with **Load images**. For mail that proves it comes from its sender, **Load images** is a menu:
+Some images wait for you even with it on:
+
+- **In Spam and Trash**, always, wherever you open the message from. A sender you always allow waits there too, so a spammer never learns that you read their mail.
+- **In a conversation with mail encrypted with S/MIME**, unless you always allow the sender and the message proves it comes from them.
+- **In reader view**, for every message.
+
+When images wait, a strip says "Remote images are hidden to protect your privacy." with **Load images**. For mail that proves it comes from its sender, **Load images** is a menu (not in Spam or Trash, where it loads that one message):
 
 - **This message only**
 - **Always from** the sender's address
@@ -98,7 +106,7 @@ With it off, a strip says "Remote images are hidden to protect your privacy." wi
 
 Senders you chose are listed in **Settings › Appearance › Always load images from**. Swipe one to remove it. Only mail that proves it comes from them loads its images.
 
-**Show images in reader mode** (on by default) decides whether reader view shows images. With it off, a strip says "Images are hidden in reader mode." with **Show images** for that conversation.
+**Show images in reader mode** (on by default) decides whether reader view shows images. With it on, images from the web still wait for **Load images**. With it off, a strip says "Images are hidden in reader mode." with **Show images**, which shows and loads the images of that conversation.
 
 <Callout type="info">
 
@@ -114,6 +122,12 @@ A long address is shortened to fit: a long site name keeps its end, where the re
 
 A `mailto:` link opens a new message from the conversation's account.
 
+### Links to an email
+
+**Copy Nimbra link** copies a link to an email, to keep in a note or a task. Find it in a conversation's **More** menu, a row's long-press menu, and the sender's menu in the details card. Nimbra says "Link copied".
+
+Open the link on any device with Nimbra and that email in one of its accounts, and Nimbra finds the conversation. The link only shows the email, and changes nothing. It's no use to anyone who doesn't have the email.
+
 ## Unsubscribe
 
 When a sender offers it, **More › Unsubscribe**:
@@ -123,9 +137,13 @@ When a sender offers it, **More › Unsubscribe**:
 
 If you are writing another message, Nimbra asks you to finish or close it first. If the list's unsubscribe address isn't valid, Nimbra says so.
 
+## Signed and encrypted mail
+
+A message that was signed or encrypted has a seal under its sender. Tap it to see what it means and who signed. See [Signing and encryption](/ios/signing-and-encryption#seals-on-mail-you-read).
+
 ## Attachments
 
-Each file shows as a tile with its name, kind and size.
+Each file shows as a tile with its name, kind and size, below the message. To put files above it, set **Settings › Appearance › Show attachments** to **Above message**: the first two show, and a tap on, for example, **+3 more** shows the rest.
 
 - **Tap** to open it in Quick Look, where you can also share it.
 - **Touch and hold** for **Quick Look** and **Share**.

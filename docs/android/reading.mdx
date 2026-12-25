@@ -1,7 +1,7 @@
 ---
 title: "Reading mail"
-description: "Read a conversation, act on it, and handle images, links, attachments, invitations and unsubscribing on Android."
-date: "2026-12-21"
+description: "Read a conversation, act on it, and handle images, links, attachments, encrypted mail, invitations and unsubscribing on Android."
+date: "2026-12-25"
 category: "Mail"
 categoryOrder: 2
 order: 2
@@ -10,7 +10,7 @@ navIcon: "mail-open"
 
 # Reading mail
 
-Tap a conversation to read it. Nimbra shows every message in the conversation, folds the ones you've read, and keeps the actions you need in a bar at the bottom. Mail is shown safely: no scripts run, nothing loads from the web unless you allow it, and links show where they go before they open.
+Tap a conversation to read it. Nimbra shows every message in the conversation, folds the ones you've read, and keeps the actions you need in a bar at the bottom. Mail is shown safely: no scripts run, images from the web load only as you allow, and links show where they go before they open.
 
 ## The conversation
 
@@ -28,7 +28,7 @@ In a conversation of five messages or more, the middle folds into one line such 
 
 Tap the **to** line under a sender's name for the details: **From**, **To**, **Cc**, **Bcc** (on messages you sent), **Reply-To** and **Date**. Your own address is marked **(you)**.
 
-Touch and hold an address in the details for **Copy address**, and, for other people, **Mail from** and **All mail with** that address, which open [Search](/android/search).
+Touch and hold an address in the details for **Copy address**, and, for other people, **Mail from** and **All mail with** that address, which open [Search](/android/search). The sender also has **Copy Nimbra link** and, when no picture shows for them, **Avatar color**, which picks the color behind their initials everywhere in Nimbra.
 
 ### Messages elsewhere
 
@@ -59,15 +59,17 @@ Done, Trash and Snooze close the conversation and show a toast with **Undo**. On
 | **Reply all** | When it reaches someone Reply doesn't | Replies to everyone |
 | **Forward as attachment** | Always | Attaches the latest message as a file to a new message |
 | **Mark as unread** | Always | Marks it unread; it stays unread while you have it open |
-| **Label** | Gmail and JMAP accounts | Adds or removes labels |
+| **Label** | JMAP accounts, and Gmail signed in with Google | Adds or removes labels |
 | **Move to** | Always | Moves it to a mailbox, folder or label |
+| **Always show in…** | When Nimbra sorts the account's inbox | Picks the category for this sender's mail. See [Inbox categories](/android/inbox#inbox-categories). |
 | **Star** or **Remove star** | Always | |
 | **Block sender** or **Unblock sender** | Unblock in the Blocked label | See [Blocking senders](/android/blocking) |
 | **Switch to reader view** or **Switch to original** | Formatted (HTML) mail | Changes how the mail is shown |
 | **Unsubscribe** | When the mailing list offers it | See [Unsubscribe](#unsubscribe) |
 | **Mail with this subject** | Always | Searches for the same subject |
 | **Move to Inbox** | When it's outside the inbox | |
-| **Open in Gmail** | Gmail accounts | Opens it in Gmail in your browser |
+| **Copy Nimbra link** | Always | Copies a link to this email. See [Links to an email](#links-to-an-email). |
+| **Open in Gmail** | Gmail accounts signed in with Google | Opens it in Gmail in your browser |
 | **Move to trash** or **Delete forever** | Always (Delete forever in Trash) | |
 | **Report spam** | Not in Spam or Trash | Moves it to Spam |
 
@@ -79,7 +81,7 @@ With **Show original formatting** on (the default), formatted mail looks as its 
 
 **Reader view** shows the mail's text in Nimbra's own type instead, at the size you set in **Mail text size**. Switch a conversation with **More › Switch to reader view** or **Switch to original**, or turn off **Show original formatting** to read everything in reader view.
 
-In reader view, images follow **Show images in reader mode** (on by default). A strip above the message says **Images are hidden in reader mode.** with **Show images**, or **Images are shown in reader mode.** with **Hide images**. That choice is for this conversation only.
+In reader view, images follow **Show images in reader mode** (on by default), and images from the web still wait for **Load images**. When a conversation shows images differently from that setting, a strip says **Images are hidden in reader mode.** with **Show images**, which shows and loads them, or **Images are shown in reader mode.** with **Hide images**. That choice is for this conversation only.
 
 ### Dark theme
 
@@ -89,7 +91,13 @@ Mail that has its own dark look shows it in the dark theme. For mail that's only
 
 Remote images are pictures a message loads from the web. They can tell the sender you opened the mail. **Load remote images** is on by default; tracking pixels are never loaded either way.
 
-When you turn it off, messages with remote images show **Remote images are hidden to protect your privacy.** with **Load images**. If the message proves it comes from its sender, **Load images** offers:
+Some images wait for you even with it on:
+
+- **In Spam and Trash**, always, wherever you open the message from. A sender you always allow waits there too, so a spammer never learns that you read their mail.
+- **In a conversation with mail encrypted with S/MIME**, unless you always allow the sender and the message proves it comes from them.
+- **In reader view**, for every message.
+
+When images wait, the message shows **Remote images are hidden to protect your privacy.** with **Load images**. In Spam and Trash, that loads the one message. Elsewhere, if the message proves it comes from its sender, **Load images** offers:
 
 | Choice | What it does |
 |---|---|
@@ -111,13 +119,25 @@ By default a conversation is marked read when you open it. In **Settings › App
 
 ## Links
 
-When you tap a web link in a message, Nimbra first shows its real address and host, so a link that says one thing and goes somewhere else can't fool you. Then choose **Open Link** (in your browser, or the app that owns the link), **Copy Link** or **Cancel**. Only web links (http and https) open.
+When you tap a web link in a message, Nimbra first shows its real address and host, so a link that says one thing and goes somewhere else can't fool you. A long address is shortened, but the end of its host always shows; **Full Link** shows all of it. Then choose **Open Link** (in your browser, or the app that owns the link), **Copy Link** or **Cancel**. Only web links (http and https) open.
+
+A site name written with look-alike letters shows in its plain `xn--` form, so it can't pass for another site.
 
 Email links (`mailto:`) open a new message in Nimbra.
 
+### Links to an email
+
+**Copy Nimbra link** copies a link to an email, to keep in a note or a task. Find it in a conversation's **More** menu, a row's long-press menu, and the sender's menu in the details. Nimbra says **Link copied**.
+
+Open the link on any device with Nimbra and that email in one of its accounts, and Nimbra finds the conversation. The link only shows the email, and changes nothing. It's no use to anyone who doesn't have the email.
+
+## Signed and encrypted mail
+
+A message that was signed or encrypted has a seal under its sender. Tap it to see what it means and who signed. See [Signing and encryption](/android/signing-and-encryption#seals-on-mail-you-read).
+
 ## Attachments
 
-Each attached file shows as a tile with its type (such as **PDF**), name, kind and size, and a paperclip appears beside the message's time.
+Each attached file shows as a tile with its type (such as **PDF**), name, kind and size, and a paperclip appears beside the message's time. Files are below the message. To put them above it, set **Settings › Appearance › Show attachments** to **Above message**: the first few show, and a tap shows the rest.
 
 - **Tap** a file to open it in another app on your phone. If none can, Nimbra says **No app on this phone opens this file.**
 - **Touch and hold** for **Open** and **Share** (Android's share sheet).

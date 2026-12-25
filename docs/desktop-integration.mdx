@@ -94,7 +94,7 @@ Nimbra adds itself to your startup apps, which you can also see in **Settings â€
 </TabContent>
 <TabContent title="Linux">
 
-Nimbra adds an autostart entry in `~/.config/autostart`. At login it starts in the tray with no window, if your desktop has a tray. The entry follows Nimbra if it moves, for example when you move an AppImage.
+Nimbra adds an autostart entry in `~/.config/autostart`. At login it starts with no window, in the tray if your desktop has one. The entry follows Nimbra if it moves, for example when you move an AppImage.
 
 Messages you may see:
 
@@ -122,7 +122,7 @@ Click the icon to open Nimbra, or open its menu:
 | **Check for Mail** | Checks every account now, and reconnects to servers that push new mail. |
 | **Quit Nimbra** | Quits. |
 
-On Windows, the icon comes back by itself if Explorer restarts. On Linux, the tray needs a desktop that has one: see [Linux notes](/linux#the-tray).
+On Windows, the icon comes back by itself if Explorer restarts. On Linux, the tray needs a desktop that has one; without it, the setting is **Keep Nimbra running in the background**. See [Linux notes](/linux#the-tray).
 
 ## Closing and quitting
 
@@ -146,7 +146,8 @@ Closing Nimbra's window and quitting Nimbra are different. While Nimbra runs, it
 <TabContent title="Linux">
 
 - With **Keep Nimbra in the tray** on and a tray on your desktop, closing the window keeps Nimbra running in the tray. The next window opens where you left off.
-- With it off, or on a desktop with no tray (plain GNOME), closing the window quits.
+- On a desktop with no tray (plain GNOME), the setting is **Keep Nimbra running in the background**. With it on, closing the window leaves Nimbra running; open Nimbra again to bring the window back.
+- With it off, closing the window quits.
 - <Kbd>Ctrl+Q</Kbd> or **Quit Nimbra** in the tray menu quits.
 
 </TabContent>

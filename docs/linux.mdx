@@ -78,7 +78,7 @@ With **Settings › General › Keep Nimbra in the tray** on (the default), clos
 - GNOME with the AppIndicator extension (Ubuntu includes it),
 - waybar and other bars with a tray.
 
-Plain GNOME has no tray. There, Settings says "Your desktop has no tray to keep Nimbra in, so closing the window quits Nimbra." Install the AppIndicator extension to keep Nimbra running with its window closed. See [Desktop integration](/desktop-integration#closing-and-quitting).
+Plain GNOME has no tray. There, the setting is called **Keep Nimbra running in the background**: closing the window still leaves Nimbra running, checking for mail and notifying you. Open Nimbra again to bring the window back, or press <Kbd>Ctrl+Q</Kbd> in it to quit. Install the AppIndicator extension to have the icon too. See [Desktop integration](/desktop-integration#closing-and-quitting).
 
 ## Badge and notifications
 
@@ -91,7 +91,7 @@ See [Notifications](/notifications).
 ## Default mail app and login
 
 - **Default mail app** sets Nimbra as your desktop's handler for email links. It needs Nimbra's desktop entry, which the AppImage doesn't add, so the row is hidden there.
-- **Open Nimbra at login** adds an entry in `~/.config/autostart`. At login, Nimbra starts in the tray without a window.
+- **Open Nimbra at login** adds an entry in `~/.config/autostart`. At login, Nimbra starts without a window, in the tray if your desktop has one.
 
 See [Desktop integration](/desktop-integration).
 

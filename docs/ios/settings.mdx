@@ -1,7 +1,7 @@
 ---
 title: "Settings reference"
 description: "Every setting in Nimbra on iPhone and iPad, what it does, and its default."
-date: "2026-12-21"
+date: "2026-12-25"
 category: "Settings"
 categoryOrder: 3
 order: 2
@@ -17,7 +17,7 @@ This page lists every screen in Nimbra's Settings, with what each setting does a
 |---|---|
 | **ACCOUNTS** | Each account (tap for its page) and **Add account**. |
 | **Spaces** | Your Spaces, with how many you have. See [Spaces](/ios/spaces). |
-| **MAIL** | **Check for mail**, **Notifications**, **Blocked senders**. |
+| **MAIL** | **Check for mail**, **Notifications**, **Blocked senders**, **Keys**. |
 | **COMPOSING** | **Send new messages from**, **Undo send**, **Quote in replies**, **Done after reply or forward**. |
 | **SWIPE ACTIONS** | **Swipe right**, **Swipe left**, **Full swipe left**. |
 | **BACKUP** | **Export…** and **Import…**. |
@@ -30,6 +30,7 @@ This page lists every screen in Nimbra's Settings, with what each setting does a
 | **Check for mail** | **10 seconds**, **30 seconds**, **1 minute**, **5 minutes** | **30 seconds** |
 | **Notifications** | Opens notification settings. See [Notifications](/ios/notifications). | On |
 | **Blocked senders** | Opens the blocked list. See [Blocking senders](/ios/blocking). | |
+| **Keys** | The OpenPGP keys of people you write to. See [Signing and encryption](/ios/signing-and-encryption#keys-of-people-you-write-to). | |
 
 "Nimbra checks this often while it's open. When it's closed, iOS decides when to check."
 
@@ -64,16 +65,34 @@ Tap an account in **ACCOUNTS**.
 | **SPACE** | The Space it belongs to (with Spaces). "Its mail shows only while this Space is open." |
 | **NAME** | A nickname, shown in Mailboxes and Settings instead of the domain. Never sent. |
 | **COLOR** | Tints what's selected in Mailboxes while this account is shown, and its bar with **Account colors**. |
+| **AVATAR COLOR** | The color "behind your initials wherever there is no photo, on your mail too." |
 | **SIGNATURES** | The account's signatures, the default marked, and **New signature**. |
 | **Addresses** | Addresses you send from. See below. |
+| **Inbox categories** | **Off**, **Categories** or **Important & Other**, with **Notify only for important mail** and, for Gmail signed in with Google, **Sort on Gmail too**. See [Inbox categories](/ios/inbox#inbox-categories). |
+| **Always Bcc** | Addresses that get a copy of everything the account sends. See below. |
+| **Mute notifications** | Stops the account's notifications and keeps it off the badge. Nimbra still checks it. |
+| **Security** | Its OpenPGP key and S/MIME certificate. See [Signing and encryption](/ios/signing-and-encryption). |
+| **Mailbox behaviors** | The folders it uses for **Archive**, **Trash**, **Spam**, **Sent** and **Drafts**. See [Mailboxes](/ios/mailboxes#which-folders-an-account-uses). |
+| **Shared mailboxes** | Microsoft accounts. See [Shared mailboxes](/ios/mailboxes#shared-mailboxes). |
 | **Sign in again** | Shown when the account was signed out. |
 | **STORAGE** | How much it keeps **On this iPhone**, and **Clear this account's mail**. |
+| **Turn off this account** | Stops using the account without signing out. See below. |
 | **Remove account** | Signs out and deletes its mail from this iPhone. |
 
 - **Sign in again**: for Google and Microsoft, Nimbra opens the provider's page. For IMAP and JMAP, type the password or API token. Until then the account says "This account was signed out. Sign in again to keep getting mail."
 - **Show your Microsoft photo**: older Microsoft sign-ins offer **Sign in again** to show your Microsoft photo.
 - **Clear this account's mail** frees space: "Its mail stays on the server and downloads again as needed. The account stays signed in."
 - **Remove account** asks first: "Nimbra signs out of it and deletes its mail from this iPhone. Its mail on the server, and your other accounts, stay as they are." Removing your last account takes you back to Welcome.
+
+### Turn off an account
+
+**Turn off this account** puts it aside: "Nimbra stops checking it and leaves it out of your inboxes. Its sign-in and mail stay on this iPhone." It also leaves search, the **From** menu, the badge and notifications. **Turn on this account**, on the same page, brings it back.
+
+At least one account stays on. Turning an account on or off is for this iPhone only, and a backup doesn't carry it.
+
+### Always Bcc
+
+Type one or more addresses, separated by commas: "Every message this account sends, replies and forwards too, goes to these addresses as Bcc." They show in **Bcc** as you write, so you can remove one from a single message.
 
 ### Signatures
 
@@ -82,6 +101,7 @@ Tap a signature, or **New signature**, to open the editor:
 - **Name** (up to 60 characters).
 - **Default for** the account: new messages, replies and forwards from it start with the default.
 - **Text**, **HTML** or **Preview**. Text has **Bold**, **Italic**, **Underline** and **Link**. If a signature has HTML the text editor can't keep, Nimbra asks you to edit it in HTML.
+- **Add picture…** puts a logo or photo in the signature: "PNG, JPEG, GIF or WebP. It goes inside each message, not as an attachment." Choose **Beside text** or **Above text**, and **Small**, **Medium** or **Large**. **Alt text** describes it for people who can't see it.
 - "Links, tables and images from the web are kept. Scripts and forms are taken out when it is saved."
 - **Delete signature**: "New messages can no longer use it. Messages already sent and drafts keep it as they are."
 
@@ -91,6 +111,8 @@ Tap a signature, or **New signature**, to open the editor:
 
 <Tabs>
 <TabContent title="Gmail">
+
+For Gmail signed in with Google. Gmail with an app password works as under **Other accounts**.
 
 Addresses come from **Send mail as** in Gmail and stay in step with it. **Open Gmail settings** goes to Gmail's settings to add one. **Use Gmail's signature** brings in the signature you set in Gmail.
 
@@ -130,6 +152,7 @@ Each address can start with its own signature: **Account default**, **No signatu
 |---|---|---|
 | **Mail text size** | **Small**, **Default**, **Large**, **Extra large**. "Text size is for the text of emails." | **Default** |
 | **Inbox type** | **Default**, or **Starred first** (starred conversations on top). | **Default** |
+| **Group messages into conversations** | Replies sit together in one row. Off, lists show each email on its own, and lists and search need a connection. **Snooze** still takes the whole conversation. | On |
 | **Newest message first** | Shows the newest message at the top of a conversation. | Off |
 | **Subject on its own line** | Gives the subject its own line in lists. | On |
 | **Account colors** | A thin bar in each account's color on rows in **All inboxes**, and in mailboxes that list every account together (such as Sent with **All inboxes** chosen). Shown with more than one account. | Off |
@@ -141,9 +164,10 @@ Each address can start with its own signature: **Account default**, **No signatu
 |---|---|---|
 | **Show original formatting** | Shows mail as its sender designed it. | On |
 | **Darken emails in dark theme** | Gives light emails a dark page. | On |
-| **Load remote images** | Loads images from the web in mail. | On |
+| **Load remote images** | Loads images from the web in mail. In Spam and Trash, in reader view and in conversations encrypted with S/MIME, they wait for **Load images**. See [Remote images](/ios/reading#remote-images). | On |
 | **Show images in reader mode** | Shows images in reader view. | On |
-| **Always load images from** | Senders whose images always load. Swipe to remove one. | None |
+| **Show attachments** | **Below message** or **Above message**. | **Below message** |
+| **Always load images from** | Senders whose images always load, except in Spam, in Trash and in reader view. Swipe to remove one. | None |
 | **Mark as read** | **When opened**, **After 2 seconds**, **Manually**. | **When opened** |
 
 See [Reading mail](/ios/reading).
@@ -171,7 +195,7 @@ Move your settings to a new iPhone, or between the desktop app and your iPhone. 
 - **Export…** saves one file: "Preferences, accounts, signatures, addresses and label colors, in one file. Passwords, sign-ins and mail stay out. The file is not encrypted." Keep it somewhere safe.
 - **Import…** opens a file and shows what it will do: **ACCOUNTS ON THIS IPHONE**, **ADDED, SIGNED OUT**, and **NOT ON THIS IPHONE**, and whether its Spaces replace yours. Tap **Replace** to apply it. Accounts that aren't on this iPhone are added signed out: sign in to each in **Settings › Accounts**.
 
-The iPhone's own settings travel in the file too: theme and colors, Inbox type, account colors, the Inbox zero look, swipe actions, notification sound and buttons, per-account notifications, and your snooze time and **Only if nobody replies** choice. A backup made on the desktop app works too, and leaves these iPhone-only settings as they are.
+The iPhone's own settings travel in the file too: theme and colors, Inbox type, account colors, the Inbox zero look, swipe actions, notification sound and buttons, and your snooze time and **Only if nobody replies** choice. A backup made on the desktop app works too, and leaves these iPhone-only settings as they are.
 
 <Callout type="warning">
 

@@ -1,7 +1,7 @@
 ---
 title: "Inbox, swipes and selecting"
-description: "Read the Inbox and All inboxes, use Split Inbox, swipe rows, long-press for every action, and act on many conversations at once."
-date: "2026-12-21"
+description: "Read the Inbox and All inboxes, use inbox categories, swipe rows, long-press for every action, and act on many conversations at once."
+date: "2026-12-25"
 category: "Mail"
 categoryOrder: 2
 categoryIcon: "mail"
@@ -34,19 +34,43 @@ With **Account colors** on (**Settings › Appearance**), rows in **All inboxes*
 
 ## What a row shows
 
-- The sender's picture, or their initials. See [profile pictures](/ios/settings#profile-pictures).
-- The sender's name (their address if there is no name), and the number of messages in the conversation.
+- The picture of who wrote, or their initials. When two people write, both show. See [profile pictures](/ios/settings#profile-pictures).
+- Who wrote in the conversation (an address if there is no name), how many more people there are, and the number of messages. In Sent and Drafts, the row names who the mail goes to.
 - The first label, as a colored pill.
 - The time (with the year for earlier years).
 - The subject, a paperclip when the conversation has attachments, and two lines of preview.
 
 With **Subject on its own line** on (the default), the subject sits on its own line above two lines of preview. Turn it off to show the subject and preview side by side.
 
-In Drafts, rows show **Draft**. In search results, the pill says where a conversation is: Trash, Spam, Sent, Drafts or Done.
+A conversation with a draft waiting shows a **Draft** chip, in every list. In search results, the pill says where a conversation is: Trash, Spam, Sent, Drafts or Done.
 
-## Split Inbox (Gmail)
+With **Group messages into conversations** off (**Settings › Appearance › Layout**), each row is one email instead of a conversation. See [Settings reference](/ios/settings#layout).
 
-Gmail accounts show chips above the list: **Inbox** (everything), **Primary**, **Updates**, **Promotions** and **Social**, each with its unread count. In **All inboxes**, the chips gather each category from every Gmail account. Other accounts have one inbox and no chips.
+## Inbox categories
+
+An inbox can be divided into categories. Chips above the list show **Inbox** (everything) and each category, with its unread count. You choose how for each account, in **Settings**, on the account's page, under **Inbox categories**:
+
+| Choice | Categories |
+|---|---|
+| **Off** | None: the inbox is one list. |
+| **Categories** | **People**, **Notifications** and **Newsletters** |
+| **Important & Other** | **Important** and **Other** |
+
+- **Gmail signed in with Google** shows Gmail's own categories until you choose: **Primary**, **Updates** and **Promotions**. Mail Gmail files under Social and Forums is in **Updates**.
+- **Every other account**, Gmail with an app password included, has one inbox until you choose. Nimbra then sorts its mail on your iPhone.
+- In **All inboxes**, the chips gather each category from every account that has it.
+
+### Always show in…
+
+To keep a sender in one category, touch and hold their conversation, or open it and tap **More**, then choose **Always show in…**. Pick a category, or **Automatic** to let Nimbra decide again. On a Gmail account signed in with Google, this needs **Sort on Gmail too**.
+
+### Sort on Gmail too
+
+For Gmail signed in with Google, Nimbra changes nothing in Gmail unless you turn on **Sort on Gmail too** (off by default). Nimbra asks first: "Nimbra will move automated mail out of Primary in Gmail itself, so it moves on every device you use. Turning this off later doesn't move it back."
+
+### Notify only for important mail
+
+With categories on, **Notify only for important mail** (off by default) keeps the rest quiet: only People and Notifications notify, or only Important. The lists still show everything.
 
 ## The More menu
 
@@ -100,10 +124,12 @@ Touch and hold a row for its menu:
 | **Move to inbox** | In Done, Spam or Trash. |
 | **Label…** | Accounts with labels (Gmail, JMAP). |
 | **Move to…** | Always. |
+| **Always show in…** | When Nimbra sorts the account's inbox. See [Inbox categories](#inbox-categories). |
 | **Move to trash** | Outside Trash. **Delete forever** inside Trash. |
 | **Report spam** | Outside Spam and Trash. |
 | **Mail from** the sender, **All mail with** the sender, **Mail with this subject** | Finds related mail. See [Search](/ios/search#find-related-mail). |
-| **Open in Gmail** | Gmail accounts. |
+| **Copy Nimbra link** | Always. See [Links to an email](/ios/reading#links-to-an-email). |
+| **Open in Gmail** | Gmail accounts signed in with Google. |
 
 ## Selecting many conversations
 
@@ -148,7 +174,7 @@ Done, Trash, Snooze, Report spam and Block show a toast with **Undo** for a few 
 
 ## Inbox zero
 
-When an inbox, a Split Inbox category or **All inboxes** is empty, Nimbra shows Inbox zero: an aurora and a line for the day, one of 365, with its author. You choose the look in **Settings › Appearance › Inbox zero**:
+When an inbox, an inbox category or **All inboxes** is empty, Nimbra shows Inbox zero: an aurora and a line for the day, one of 365, with its author. You choose the look in **Settings › Appearance › Inbox zero**:
 
 - **Sun and moon** (default): the sun by day, from 6:00 to 18:00, and the moon at night, rising to the height the clock puts it, with stars that fade as the sun climbs.
 - **Classic**: "Inbox zero." in a large serif headline under a starry sky.

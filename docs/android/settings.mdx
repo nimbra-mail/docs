@@ -1,7 +1,7 @@
 ---
 title: "Settings reference"
 description: "Every setting in Nimbra for Android, where it is and what it does by default."
-date: "2026-12-21"
+date: "2026-12-25"
 category: "Settings"
 categoryOrder: 3
 order: 2
@@ -28,6 +28,7 @@ On a phone, Settings fills the screen as a sheet; on a tablet it opens as a page
 | **MAIL** | **Check for mail** | **30 seconds** | How often Nimbra checks while open: **10 seconds**, **30 seconds**, **1 minute** or **5 minutes** |
 | | **Notifications** | **On** | See [Notifications and background checks](/android/notifications) |
 | | **Blocked senders** | | See [Blocking senders](/android/blocking) |
+| | **Keys** | | The OpenPGP keys of people you write to. See [Signing and encryption](/android/signing-and-encryption#keys-of-people-you-write-to) |
 | **COMPOSING** | **Send new messages from** | Your first account | The account new messages come from on All inboxes and for email links from other apps. Shown with two or more accounts. |
 | | **Undo send** | **5 seconds** | **Off**, **5 seconds**, **10 seconds**, **20 seconds** or **30 seconds** |
 | | **Quote in replies** | On | Quotes the earlier message under your reply |
@@ -57,10 +58,28 @@ Tap an account under **ACCOUNTS**.
 | **SPACE** | With Spaces only: the account's **Space**. **Its mail shows only while this Space is open.** |
 | **NAME** | **Name**: **Shown in Mailboxes and Settings instead of the domain. Never sent.** |
 | **COLOR** | **Tints what is selected in Mailboxes while this account is shown.** A dot in this color appears beside the account in lists. |
+| **AVATAR COLOR** | The color behind your initials wherever there is no photo, on your mail too |
 | **SIGNATURES** | The account's signatures, with **Default** on the default one, and **New signature**. See [Signatures](#signatures). |
 | **Addresses** | The addresses you send from. See [Addresses](#addresses). |
+| **Inbox categories** | **Off**, **Categories** or **Important & Other**, with **Notify only for important mail** and, for Gmail signed in with Google, **Sort on Gmail too**. See [Inbox categories](/android/inbox#inbox-categories). |
+| **Always Bcc** | Addresses that get a copy of everything the account sends. See [Always Bcc](#always-bcc). |
+| **Mute notifications** | Stops the account's notifications and keeps it off the badge. Nimbra still checks it. |
+| **Security** | Its OpenPGP key and S/MIME certificate. See [Signing and encryption](/android/signing-and-encryption). |
+| **Mailbox behaviors** | The folders it uses for **Archive**, **Trash**, **Spam**, **Sent** and **Drafts**. See [Mailboxes](/android/mailboxes#which-folders-an-account-uses). |
+| **Shared mailboxes** | Microsoft accounts. See [Shared mailboxes](/android/mailboxes#shared-mailboxes). |
 | **STORAGE** | **On this phone** shows how much the account's mail takes. **Clear this account's mail** frees it. |
+| **Turn off this account** | Stops using the account without signing out. See [Turn off an account](#turn-off-an-account). |
 | **Remove account** | Signs out and deletes the account's mail from the phone |
+
+### Always Bcc
+
+Type one or more addresses, separated by commas: **Every message this account sends, replies and forwards too, goes to these addresses as Bcc.** They show in **Bcc** as you write, so you can remove one from a single message.
+
+### Turn off an account
+
+**Turn off this account** puts it aside: **Nimbra stops checking it and leaves it out of your inboxes. Its sign-in and mail stay on this phone.** It also leaves search, the From menu, the badge and notifications. **Turn on this account**, on the same page, brings it back.
+
+At least one account stays on. Turning an account on or off is for this phone only, and a backup doesn't carry it.
 
 ### Clear an account's mail
 
@@ -92,6 +111,7 @@ On an account's page, tap a signature to edit it, or **New signature** to make o
 | **Default for** the address | Makes it the account's default |
 | **Text**, **HTML**, **Preview** | Edit as formatted text, edit the HTML, or see how it looks |
 | Formatting bar | **Bold**, **Italic**, **Underline** and **Link** (**Add a link**) |
+| **Picture** | **Add picture…** puts a logo or photo in the signature: **PNG, JPEG, GIF or WebP. It goes inside each message, not as an attachment.** Choose **Beside text** or **Above text**, and **Small**, **Medium** or **Large**. **Alt text** describes it for people who can't see it. |
 | **Save** | Keeps your changes. Back leaves without saving. |
 | **Delete signature** | Asks first. **New messages can no longer use it. Messages already sent and drafts keep it as they are.** |
 
@@ -105,6 +125,8 @@ On an account's page, **Addresses** lists the addresses you can send from, under
 
 <Tabs>
 <TabContent title="Gmail">
+
+  For Gmail signed in with Google. Gmail with an app password works as under **IMAP and Microsoft**.
 
   Gmail's addresses come from **Send mail as** in Gmail's settings. **These come from Send mail as in Gmail and stay in step with it. Tap an address to see how Gmail sends it and choose the signature it starts with.** To add or change one, tap **Open Gmail settings**.
 
@@ -126,7 +148,7 @@ On an account's page, **Addresses** lists the addresses you can send from, under
 Tap an address for its page:
 
 - **SENDING**: **Sent by**, **Replies go to**, and **New messages** (**Start from it**, to make it the address new messages start from).
-- **SIGNATURE**: **Account default**, **No signature**, or one of the account's signatures. For Gmail, **Use Gmail's signature** adds the signature Gmail keeps for that address.
+- **SIGNATURE**: **Account default**, **No signature**, or one of the account's signatures. For Gmail signed in with Google, **Use Gmail's signature** adds the signature Gmail keeps for that address.
 
 ## Notifications
 

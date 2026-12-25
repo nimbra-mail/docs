@@ -1,7 +1,7 @@
 ---
 title: "Nimbra for Android"
 description: "What Nimbra for Android is, what it needs, and how it differs from the iPhone and desktop apps."
-date: "2026-12-21"
+date: "2026-12-25"
 section: "Android"
 sectionOrder: 3
 category: "Get started"
@@ -13,7 +13,7 @@ navIcon: "smartphone"
 
 # Nimbra for Android
 
-Nimbra for Android brings the calm, fast email client to Android phones, tablets and foldables. It reads Gmail, Microsoft and any IMAP or JMAP account, keeps your mail on the phone in an encrypted store, and talks to your mail provider directly, with no Nimbra server in between.
+Nimbra for Android brings the calm, fast email client to Android phones, tablets and foldables. It reads Gmail, Microsoft and any IMAP or JMAP account, keeps your mail on the phone in an encrypted store, and talks to your mail provider directly: your mail never passes through a Nimbra server.
 
 <img style={{ borderRadius: 0 }} src="/images/android.png" alt="Nimbra for Android on a phone, showing the Inbox with conversations grouped under Today and the floating tab bar with Inbox, Mailboxes and the Compose button" />
 
@@ -36,10 +36,11 @@ Nimbra works on phones, tablets and foldables. On a wide screen it shows the lis
 
 ## What it does
 
-- **Every account in one Inbox.** All inboxes merges your accounts, or you can show one at a time. Gmail's Split Inbox (Primary, Updates, Promotions, Social) is there too.
+- **Every account in one Inbox.** All inboxes merges your accounts, or you can show one at a time. Inbox categories keep newsletters and notifications apart from people's mail.
 - **Done, Snooze and reminders.** Mark a conversation done, put it away until later, or have it come back only if nobody replies.
 - **Spaces.** Group accounts into Spaces such as Work and Personal, and see one at a time.
 - **Private by default.** Mail and sign-ins are encrypted on the phone with keys sealed by the Android Keystore. Mail is shown with no scripts, and nothing goes into Google's backups.
+- **Signed and encrypted mail.** Sign and encrypt with OpenPGP or S/MIME, and read mail encrypted for you.
 - **Works offline.** What is on the phone stays readable, and what you do offline is sent when you're back.
 
 ## Find your way around
@@ -52,7 +53,7 @@ Nimbra works on phones, tablets and foldables. On a wide screen it shows the lis
     The tab bar, back gestures, tablets and foldables.
 </Card>
 <Card title="Inbox, swipes and selecting" icon="inbox" href="/android/inbox">
-    All inboxes, Split Inbox, swipes and acting on many conversations.
+    All inboxes, inbox categories, swipes and acting on many conversations.
 </Card>
 <Card title="Reading mail" icon="mail-open" href="/android/reading">
     Conversations, images, links, attachments and invitations.
@@ -74,6 +75,9 @@ Nimbra works on phones, tablets and foldables. On a wide screen it shows the lis
 </Card>
 <Card title="Blocking senders" icon="ban" href="/android/blocking">
     Send someone's mail straight to the Blocked label.
+</Card>
+<Card title="Signing and encryption" icon="key-round" href="/android/signing-and-encryption">
+    OpenPGP keys, S/MIME certificates, and the seals on mail.
 </Card>
 <Card title="Notifications and background checks" icon="bell" href="/android/notifications">
     How and when Nimbra tells you about new mail.
@@ -107,16 +111,15 @@ Nimbra on Android shares its mail engine with the iPhone and desktop apps, so ac
 
 | | Android | iPhone and iPad |
 |---|---|---|
-| New mail while Nimbra is closed | A background check at most every 15 minutes, when Android allows | Push |
-| Notification sound | **Play a sound** on or off; the sound itself is chosen in Android's notification settings | A choice of sounds in Nimbra |
+| New mail while Nimbra is closed | Push for Microsoft, and Gmail signed in with Google, in a build that has it set up. Otherwise a background check at most every 15 minutes, when Android allows. See [Push](/android/notifications#push). | Push for Microsoft, and Gmail signed in with Google; background checks for the rest |
 | Contacts | All of the phone's contacts, or none | All, or only the contacts you choose |
 | Calendar invitations | **Add to Calendar** opens your calendar app's new event, filled in | Added from Nimbra's own sheet |
+
 On a hardware keyboard, Android has the main mail shortcuts, with the conversation keys on tablets only (see [Keyboard, accessibility and languages](/android/accessibility)). The desktop app has the full set, and lets you change them.
 
 These desktop features are not in the Android app:
 
 - [Writing help](/writing-help) and [assistants (MCP)](/assistants)
-- [S/MIME](/smime) signing and encryption
 - The [command palette](/command-palette) and [custom shortcuts](/custom-shortcuts)
 
 Android also has no home screen widgets, no app lock, and doesn't appear in Android's share sheet, so you can't share a file from another app into a new Nimbra message. Attach it from Compose instead (see [Writing and sending](/android/compose)).

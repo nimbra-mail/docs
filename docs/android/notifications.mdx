@@ -1,7 +1,7 @@
 ---
 title: "Notifications and background checks"
-description: "How Nimbra for Android checks for mail while open and in the background, its notifications and buttons, snooze returns and the badge."
-date: "2026-12-21"
+description: "Push, how Nimbra for Android checks for mail while open and in the background, its notifications and buttons, snooze returns and the badge."
+date: "2026-12-25"
 category: "Settings"
 categoryOrder: 3
 categoryIcon: "settings"
@@ -11,13 +11,12 @@ navIcon: "bell"
 
 # Notifications and background checks
 
-Nimbra tells you about new mail with one quiet notification for each new conversation. How soon it knows depends on whether Nimbra is open: while it's open, new mail shows up within seconds; while it's closed, Android lets Nimbra check in the background from time to time.
+Nimbra tells you about new mail with one quiet notification for each new conversation. How soon it knows depends on whether Nimbra is open: while it's open, new mail shows up within seconds; while it's closed, it depends on [push](#push) and on when Android lets Nimbra check in the background.
 
-<Callout type="info">
-
-Nimbra for Android doesn't have push notifications yet, so it can't learn about new mail the moment it arrives while it's closed. Until it does, a background check covers it, at most every 15 minutes.
-
-</Callout>
+| Account | While Nimbra is closed |
+|---|---|
+| Microsoft, and Gmail signed in with Google | [Push](#push) in a build that has it set up. Otherwise, background checks. |
+| IMAP, JMAP, and Gmail with an app password | [Background checks](#in-the-background) |
 
 ## While Nimbra is open
 
@@ -34,9 +33,29 @@ When Nimbra is on screen, it checks every account's inbox and counts, then watch
 
 If the connection drops, Nimbra tries again after a few seconds, and shows **OFFLINE** only once it's sure you're offline. What's on the phone stays readable, and it catches up when you're back.
 
+## Push
+
+Push wakes Nimbra soon after new mail arrives, even while it's closed. Nimbra then fetches the mail from your provider itself and notifies you. While it does, Android may show **Checking for mail…** for a moment.
+
+<Callout type="info">
+
+Push on Android goes through Google's Firebase Cloud Messaging, so it works only in a build of Nimbra that has Firebase set up. A copy you build yourself has push only if you set up Firebase for it. Without push, everything on this page works the same, and background checks bring the mail.
+
+</Callout>
+
+Push needs:
+
+- A Microsoft account, or Gmail signed in with Google.
+- **Notify me about new mail** on, and Android's permission for notifications.
+- An account that is on and not muted, by itself or with its Space.
+
+An account you signed in to before Nimbra had push may need you to sign in again before push works for it.
+
+The wake-up signal goes from Google or Microsoft through Nimbra's push server and Firebase to your phone. It never holds a sender, a subject, your address or any part of a message. It's the same server the iPhone app uses; [what it keeps](/ios/notifications#what-the-push-server-keeps) is described there.
+
 ## In the background
 
-When Nimbra is closed, Android runs a background check for it at most every 15 minutes, and only with a network connection. Each check:
+With or without push, while Nimbra is closed Android runs a background check for it at most every 15 minutes, and only with a network connection. Each check:
 
 - Looks for new mail and sends notifications.
 - Brings back conversations whose snooze is over.
@@ -61,9 +80,10 @@ The first time new mail arrives while Nimbra is open, it asks: **Know when mail 
 
 ## What a notification shows
 
-Each new conversation gets its own notification with the sender, the subject and the first words of the message. Expand it to read more. When Nimbra finds the sender's picture, it shows that too.
+Each new conversation gets its own notification with the sender, the subject and the first words of the message. Expand it to read more. When Nimbra finds the sender's picture, the notification shows it and looks like a message from them.
 
 - Notifications are grouped by account.
+- Once you've read a conversation encrypted for you, its notifications say only **Encrypted message**.
 - You're notified once per conversation, never twice for the same one.
 - When many arrive at once, the extra ones are summed up as, for example, **4 more new messages**.
 - Mail from [blocked senders](/android/blocking) never notifies.
@@ -98,16 +118,21 @@ Open **Settings › Notifications**. The Settings home page shows **On** or **Of
 | **Notify me about new mail** | On | Turns new-mail notifications on or off |
 | **Notify about** | **Inbox** | **Inbox**, or **All folders**: also mail your filters put in your own folders and labels. Never Spam, Trash or Sent. |
 | **Play a sound** | On | Off posts notifications silently |
+| **Notification sound** | **Nimbra Chime (Default)** | See [Sound and importance](#sound-and-importance) |
 | **Badge app icon** | On | Lets the launcher show a count on Nimbra's icon |
 | **Badge counts** | **Inbox** | **Inbox**, or **All folders** to count your own folders and labels too |
 | **FROM** | Each account on | A switch for each account |
 | **NOTIFICATION BUTTONS** | Done and Mark as read on | See [Notification buttons](#notification-buttons) |
 
-Turning an account off under **FROM** stops its notifications on this phone, but Nimbra still checks it, so you don't get a flood when you turn it back on. To quiet a whole group of accounts, [mute a Space](/android/spaces#change-a-space).
+Turning an account off under **FROM** stops its notifications and keeps it off the badge, but Nimbra still checks it, so you don't get a flood when you turn it back on. The same switch is on the account's page in Settings, as **Mute notifications**, and it's part of a [settings backup](/android/backup), so it comes along to your other devices.
+
+An account with inbox categories can also **Notify only for important mail**. See [Inbox categories](/android/inbox#inbox-categories). To quiet a whole group of accounts, [mute a Space](/android/spaces#change-a-space).
 
 ### Sound and importance
 
-Nimbra's notifications use its own chime, in an Android notification channel called **New mail**. To change the sound, the vibration, or how the notification appears, open Android's settings for Nimbra (touch and hold a notification, or go to Android **Settings › Apps › Nimbra › Notifications**) and change the **New mail** channel there.
+Tap **Notification sound** and choose **Nimbra Chime (Default)**, **Classic Bell**, **Gentle Ping**, **Subtle Chord** or **Android System Sound**. Each one plays as you pick it. Snooze returns use it too.
+
+To change the vibration or how notifications appear, open Android's settings for Nimbra: touch and hold a notification, or go to Android **Settings › Apps › Nimbra › Notifications**. What you change there stays when you pick another sound in Nimbra.
 
 ## Snooze returns
 
@@ -125,4 +150,4 @@ Android doesn't let apps put a number on their icon directly. The number your la
 
 - Whether there is a badge, and whether it's a number or a dot, depends on your launcher.
 - With no Nimbra notification showing, most launchers show no number.
-- A [muted Space](/android/spaces#change-a-space) adds nothing to the badge.
+- A [muted Space](/android/spaces#change-a-space), or one you hid from the badge, adds nothing to it.

@@ -1,7 +1,7 @@
 ---
 title: "Writing and sending"
-description: "Write, reply and forward on Android: addresses, formatting, attachments, signatures, drafts, Undo send, Send later and sending offline."
-date: "2026-12-21"
+description: "Write, reply and forward on Android: addresses, formatting, attachments, signatures, encryption, drafts, Undo send, Send later and sending offline."
+date: "2026-12-25"
 category: "Mail"
 categoryOrder: 2
 order: 3
@@ -36,11 +36,12 @@ At the top are **Close** (the X), the title, and **Send**, which shows a spinner
 
 - Changing From changes only this message.
 - If the signature was the account's default, it changes to the new address's.
+- The account's [Always Bcc](/android/settings#always-bcc) addresses are swapped for the new account's.
 - A reply sent from a different account goes out as a new conversation.
 
 ### To, Cc and Bcc
 
-Type addresses in **To**. Tap **Cc Bcc** to show **Cc** and **Bcc**, and the arrow (**Hide Cc and Bcc**) to hide them again while they're empty.
+Type addresses in **To**. Tap **Cc Bcc** to show **Cc** and **Bcc**, and the arrow (**Hide Cc and Bcc**) to hide them again while they're empty. Addresses from the account's [Always Bcc](/android/settings#always-bcc) are in **Bcc** from the start.
 
 An address turns into a chip when you type a comma or semicolon, press Next on the keyboard, or leave the field. Tap a chip's X to remove it.
 
@@ -82,6 +83,10 @@ Your signature shows under what you write. Tap it for a menu:
 You can also edit the signature in the message itself. Your change is for this message only, and the signature shows **Edited**. Set up signatures in [Settings](/android/settings#signatures).
 
 In a reply, the earlier message is quoted under yours; tap **Show the quoted message** to see it. Turn quoting off with **Quote in replies** in Settings.
+
+## Sign and encrypt
+
+When the account in **From** has an OpenPGP key or an S/MIME certificate, a seal sits at the end of **From**. Tap it to choose **Sign**, **Encrypt**, **Sign and encrypt** or **Off** for this message. A message that can't be protected as it asks isn't sent, and Nimbra says why. See [Signing and encryption](/android/signing-and-encryption#send-signed-or-encrypted-mail).
 
 ## Drafts
 
@@ -132,7 +137,7 @@ Send later writes the message now and sends it at a time you pick.
 </Step>
 <Step title="Pick a time">
 
-  Choose **In an hour**, **This evening** (6 PM, shown before 5 PM), **Tomorrow morning** (8 AM) or **Monday morning** (8 AM, when Monday isn't tomorrow). Or tap **Pick a date and time** for a calendar and a time.
+  Choose **In an hour**, **This evening** (6 PM, shown before 5 PM), **Tomorrow morning** (8 AM) or **Monday morning** (8 AM, when Monday isn't tomorrow). Or type one in the field at the top, such as `tomorrow 9am` or `in 3 days`, or tap **Pick a date and time** for a calendar and a time.
 
 </Step>
 <Step title="Done">
@@ -149,6 +154,8 @@ Send later writes the message now and sends it at a time you pick.
 </Callout>
 
 If the server never answered while a scheduled message was going out, Nimbra can't tell whether it was sent, and it doesn't try again by itself. The message stays in Drafts and Nimbra says **A scheduled message may already be sent: check Sent before sending it again. It is in Drafts.** (or how many, when there are several). Look in Sent, and send it again only if it isn't there.
+
+A scheduled message that asks to be signed or encrypted is never sent without it. If it can't be protected when its time comes, it stays in Drafts, and Nimbra tells you which message and why. While Nimbra is closed, a notification says **A scheduled message was not sent**, without the subject or who it's to.
 
 ## Keyboard
 

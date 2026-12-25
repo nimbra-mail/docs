@@ -1,7 +1,7 @@
 ---
 title: "Writing and sending"
-description: "Write, reply and forward on iPhone and iPad: recipients, From addresses, formatting, attachments, signatures, drafts, Undo send and Send later."
-date: "2026-12-21"
+description: "Write, reply and forward on iPhone and iPad: recipients, From addresses, formatting, attachments, signatures, encryption, drafts, Undo send and Send later."
+date: "2026-12-25"
 category: "Mail"
 categoryOrder: 2
 order: 3
@@ -24,7 +24,7 @@ Compose opens as a sheet over your mail. Write, format, attach photos and files,
 |---|---|
 | **From** | The address it's sent from. See below. |
 | **To** | Recipients. |
-| **Cc**, **Bcc** | Hidden at first: tap **Cc Bcc** to show them. While both are empty, the arrow hides them again. |
+| **Cc**, **Bcc** | Hidden at first: tap **Cc Bcc** to show them. While both are empty, the arrow hides them again. Addresses from the account's [Always Bcc](/ios/settings#always-bcc) are in **Bcc** from the start. |
 | **Subject** | |
 
 Tap a field's label to jump into it.
@@ -41,9 +41,13 @@ Tap **From** for a menu of your accounts (in the Space shown) with each one's ex
 
 - A **reply** starts from the address the message was sent to.
 - A **new message** starts from the account you're looking at. In **All inboxes**, it starts from **Settings › Composing › Send new messages from**.
-- Gmail starts from your default "Send mail as" address in Gmail.
+- Gmail signed in with Google starts from your default "Send mail as" address in Gmail.
 
-Changing **From** also changes the signature to that address's. To add addresses, see [Settings reference](/ios/settings#addresses).
+Changing **From** also changes the signature to that address's, and swaps the **Always Bcc** addresses for the other account's. To add addresses, see [Settings reference](/ios/settings#addresses).
+
+## Sign and encrypt
+
+When the account in **From** has an OpenPGP key or an S/MIME certificate, a seal sits at the end of **From**. Tap it to choose **Sign**, **Encrypt**, **Sign and encrypt** or **Off** for this message. A message that can't be protected as it asks isn't sent, and Nimbra says why. See [Signing and encryption](/ios/signing-and-encryption#send-signed-or-encrypted-mail).
 
 ## Formatting
 
@@ -132,7 +136,7 @@ In the formatting bar, tap **Send later**. The sheet shows the message's subject
 </Step>
 <Step title="Pick a time">
 
-Choose a quick time, or **Pick a date and time** for a calendar and a time, then **Send later**.
+**Type a time** in words, such as "tomorrow 9am" or "in 3 days", choose a quick time, or **Pick a date and time** for a calendar and a time, then **Send later**.
 
 </Step>
 <Step title="Done">
@@ -156,5 +160,7 @@ Nimbra sends it from this iPhone at that time, or as soon as iOS lets it run aft
 </Callout>
 
 If the server never answered while a scheduled message was going out, Nimbra can't tell whether it was sent, and it doesn't try again by itself. The message stays in Drafts and Nimbra says so: "3 scheduled messages may already be sent: check Sent before sending them again. They are in Drafts." For one message, it names its subject. Look in Sent, and send it again only if it isn't there.
+
+A scheduled message that asks to be signed or encrypted is never sent without it. If it can't be protected when its time comes, it stays in Drafts. Nimbra tells you which message and why, and **Open** brings it back to Compose. While Nimbra is closed, a notification says so without the subject or who it's to.
 
 On the desktop app, see [Writing a message](/compose) and [Sending, Undo send and Send later](/sending).

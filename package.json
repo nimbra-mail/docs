@@ -1,0 +1,10 @@
+{
+  "name": "doccupine",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0 <23"
+  },
+  "dependencies": {
+    "doccupine": "latest"
+  }
+}

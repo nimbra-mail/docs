@@ -31,6 +31,8 @@ Nimbra tells you about new mail with a notification, a count on its app icon, an
   With **All folders**, an IMAP account checks each of its folders every time Nimbra checks for mail. On a large account that is more work for the server, so **Inbox** is the lighter choice.
 </Callout>
 
+An account with [inbox categories](/sidebar#inbox-categories) has one more switch, on its page in **Settings › Accounts**: **Notify only for important mail**. It is off by default.
+
 You can also mute an account on its page in **Settings › Accounts**, and mute a Space or hide it from the badge from its right-click menu in the Space switcher (**Mute notifications**, **Hide from badge**).
 
 ## Set up notifications
@@ -82,6 +84,7 @@ A new message in a conversation replaces that conversation's earlier notificatio
 - Spam, Trash, Sent, Drafts and Archive
 - shared mailboxes
 - muted accounts and muted Spaces
+- with **Notify only for important mail** on, an account's mail outside People and Notifications, or outside Important
 - accounts that are turned off
 - mail that was already unread the first time Nimbra looked
 - with **Notify about › Inbox**, mail your server's filters move to another folder
@@ -139,7 +142,7 @@ It leaves out muted accounts, muted Spaces, Spaces you turned off under **Spaces
 | System | Where the badge shows |
 |---|---|
 | macOS | On the Dock icon, up to 9999+. |
-| Windows | A red count over the taskbar button, up to 99+. Screen readers announce it as unread. |
+| Windows | A red count over the taskbar button, up to 99+. Screen readers announce it as unread. With Nimbra closed to the tray, the tray icon has the same badge, and its tooltip has the exact count. |
 | Linux | On docks that show counts: GNOME's Ubuntu Dock and Dash to Dock, KDE and Plank. Desktops without a dock count show nothing. |
 
 On a Mac, if badges are turned off for Nimbra in System Settings, Settings says so under **Badge app icon**.

@@ -9,7 +9,7 @@ navIcon: "wrench"
 ---
 # Assistant tools reference
 
-This page lists the 18 tools Nimbra's MCP server offers to [assistants](/assistants), what each one does, the level an account needs for it, and its parameters. You don't call these tools yourself: your assistant does, when you ask it about your mail. Knowing them helps you choose levels and understand what an assistant can and can't do.
+This page lists the 19 tools Nimbra's MCP server offers to [assistants](/assistants), what each one does, the level an account needs for it, and its parameters. You don't call these tools yourself: your assistant does, when you ask it about your mail. Knowing them helps you choose levels and understand what an assistant can and can't do.
 
 The server is called `nimbra`, so an assistant shows its tools as, for example, `mcp__nimbra__search_threads`.
 
@@ -18,7 +18,7 @@ The server is called `nimbra`, so an assistant shows its tools as, for example, 
 | Tool | Level | What it does |
 | --- | --- | --- |
 | [`list_accounts`](#list_accounts) | Read | The accounts assistants may use, and each one's level. |
-| [`list_mailboxes`](#list_mailboxes) | Read | Standard mailboxes and the account's labels, folders or tags. |
+| [`list_mailboxes`](#list_mailboxes) | Read | Standard mailboxes, inbox categories, and the account's labels, folders or tags. |
 | [`list_threads`](#list_threads) | Read | A page of a mailbox, newest first. |
 | [`search_threads`](#search_threads) | Read | Gmail-style search in one account or every readable one. |
 | [`read_thread`](#read_thread) | Read | A conversation's messages as plain text. |
@@ -30,6 +30,7 @@ The server is called `nimbra`, so an assistant shows its tools as, for example, 
 | [`change_threads`](#change_threads) | Triage | Archive, trash, star or mark conversations read or unread. |
 | [`change_messages`](#change_messages) | Triage | Trash, star or mark single messages read or unread. |
 | [`label_threads`](#label_threads) | Triage | Add or remove one of the account's labels. |
+| [`set_sender_category`](#set_sender_category) | Triage | Puts a sender's mail in an inbox category from now on. |
 | [`set_note`](#set_note) | Triage | Writes your private note on a conversation, or removes it. |
 | [`create_draft`](#create_draft) | Drafts | A new message, reply, reply all or forward, saved in Drafts. |
 | [`update_draft`](#update_draft) | Drafts | Changes a draft the assistant wrote. |
@@ -50,7 +51,7 @@ The accounts you allowed assistants to use, with what each allows (its level) an
 
 ### list_mailboxes
 
-An account's mailboxes: the standard ones and its own labels, folders or tags, each with the id `list_threads` takes and its kind (`folder` or `tag`).
+An account's mailboxes: the standard ones, its [inbox categories](/sidebar#inbox-categories) when they are on, and its own labels, folders or tags, each with the id `list_threads` takes and its kind (`folder`, `category` or `tag`).
 
 <Field value="account" type="string" required>
   The account's email address.
@@ -65,7 +66,7 @@ A page of a mailbox's conversations, newest first. Summaries only: `read_thread`
 </Field>
 
 <Field value="mailbox" type="string">
-  `inbox` (the default), `starred`, `sent`, `drafts`, `all`, `spam`, `trash`, or a label or folder id from `list_mailboxes`.
+  `inbox` (the default), `starred`, `sent`, `drafts`, `all`, `spam`, `trash`, an inbox category that `list_mailboxes` lists (`people`, `notifications`, `newsletters`, `important` or `other`), or a label or folder id from it.
 </Field>
 
 <Field value="limit" type="integer">
@@ -265,6 +266,22 @@ What a label means depends on the account:
 
 See [Labels and folders](/labels-and-folders).
 
+### set_sender_category
+
+Puts a sender's mail in one of the account's [inbox categories](/sidebar#inbox-categories) from now on, as **Always show in…** does in Nimbra, or back to automatic. It works only on an account with inbox categories on. On Gmail signed in with Google it also needs **Sort on Gmail too**, and the sender's mail in the inbox then moves in Gmail as well.
+
+<Field value="account" type="string" required>
+  The account's email address.
+</Field>
+
+<Field value="sender" type="string" required>
+  The sender's email address.
+</Field>
+
+<Field value="category" type="string" required>
+  `people`, `notifications` or `newsletters`; `important` or `other` on an account set to **Important & Other**; or `automatic`.
+</Field>
+
 ### set_note
 
 Writes your [private note](/notes) on a conversation, or removes it. It replaces any note already there, and the earlier text isn't kept. The note stays in Nimbra on this computer.
@@ -446,7 +463,7 @@ To keep your own mail fast (Gmail's quota is shared between Nimbra and the assis
 | --- | --- | --- |
 | Listing and searching | `list_mailboxes`, `list_threads`, `search_threads` | 60 |
 | Reading | `read_thread`, `read_link`, `list_attachments`, `get_attachment` | 30 |
-| Changing | `change_threads`, `change_messages`, `label_threads`, `set_note` | 30 |
+| Changing | `change_threads`, `change_messages`, `label_threads`, `set_sender_category`, `set_note` | 30 |
 | Writing drafts | `create_draft`, `update_draft` | 20 |
 | Sending | `send_draft` | 10 |
 

@@ -17,19 +17,19 @@ The words matter, because they behave differently. A **label** goes on a convers
 
 | Account | Sidebar section | What you get | Deleting one |
 | --- | --- | --- | --- |
-| Gmail (signed in with Google) | **LABELS** | Gmail labels, with Gmail's colors. Mail can carry several labels and stay in the inbox. | Removes the label from Gmail. The mail it was on stays where it is. |
-| IMAP (your own servers, iCloud, Yahoo, Gmail with an app password, and others) | **FOLDERS**, plus **TAGS** on servers that keep tags | Folders on your server. Moving a message puts it in that folder. Tags, where the server keeps them, mark messages without moving them. | A folder is deleted **with the mail in it**. A tag is removed from the messages, which stay where they are. |
+| Gmail (signed in with Google, or added with an app password) | **LABELS** | Gmail labels. Mail can carry several labels and stay in the inbox. Signed in with Google, they have Gmail's colors. | Removes the label from Gmail. The mail it was on stays where it is. |
+| IMAP (your own servers, iCloud, Yahoo and others) | **FOLDERS**, plus **TAGS** on servers that keep tags | Folders on your server. Moving a message puts it in that folder. Tags, where the server keeps them, mark messages without moving them. | A folder is deleted **with the mail in it**. A tag is removed from the messages, which stay where they are. |
 | Microsoft (Outlook.com, Microsoft 365) | **FOLDERS**, and **SHARED** for shared mailboxes | Outlook folders. Shared mailboxes you have Full Access to appear under SHARED with their own folders. | The folder is deleted **with the mail in it**. |
 | JMAP (Fastmail and others) | **LABELS** | Labels kept on your mail server. | Removes the label. The mail it was on stays. |
 | Proton Mail (through Proton Mail Bridge) | **FOLDERS** and **LABELS**, apart | Proton's folders and Proton's labels, shown without Bridge's `Folders/` and `Labels/` prefixes. A message is in one folder at most and can have any number of labels. | A folder is removed from Proton Mail, and its mail stays in All Mail. A label is removed, and its mail stays where it is. |
 
 <Callout type="warning">
 
-On IMAP and Microsoft accounts, deleting a folder deletes the mail inside it on the server. Nimbra says so in the confirmation before anything happens. Move the mail out first if you want to keep it.
+On IMAP and Microsoft accounts with folders, deleting a folder deletes the mail inside it on the server. Nimbra says so in the confirmation before anything happens. Move the mail out first if you want to keep it.
 
 </Callout>
 
-Colors work the same everywhere in Nimbra, but only Gmail keeps a label's color on the server. For other accounts, the color you pick is kept on this computer (and in your [settings backup](/backup)).
+Colors work the same everywhere in Nimbra, but only Gmail signed in with Google keeps a label's color on the server. For other accounts, the color you pick is kept on this computer (and in your [settings backup](/backup)).
 
 Outlook's categories are not shown in Nimbra; Microsoft accounts use their folders.
 
@@ -158,13 +158,13 @@ On a Gmail account, marking a conversation done can also add a label of your cho
 
 <Accordion title="Why can't I add a label on my IMAP account?">
 
-On IMAP and Microsoft accounts, labels are folders, so Nimbra offers **Move to** instead. **Add a label** appears there only when the server keeps tags.
+On Microsoft and most IMAP accounts, mail is kept in folders, so Nimbra offers **Move to** instead. **Add a label** appears there only when the server keeps tags. Gmail added with an app password has labels, as in Gmail.
 
 </Accordion>
 
 <Accordion title="Why did a label's color not show on my phone or in Gmail?">
 
-Only Gmail keeps label colors on its server. Colors for other accounts are kept on the computer where you set them.
+Only Gmail signed in with Google keeps label colors on its server. Colors for other accounts are kept on the computer where you set them.
 
 </Accordion>
 

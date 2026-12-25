@@ -84,6 +84,12 @@ When the account you write from has a certificate, two toggles sit beside the pa
 
 Change them for the message you are writing. See [Writing a message](/compose).
 
+### Bcc on encrypted mail
+
+An encrypted message names the certificates that can open it, so a Bcc recipient would show. Instead, each Bcc recipient of an S/MIME encrypted message gets an email of their own. Sent shows one for each of them, beside the one everyone else gets. If sending stops halfway, only the people who haven't got theirs yet are left to send to.
+
+### Messages that stop a send
+
 Two messages can stop a send:
 
 - **"This message asks to be signed or encrypted, but this account has no certificate on this Mac. Turn both off, or import the certificate in Settings."** The draft asks for S/MIME but the account has no certificate on this computer (for example, after you moved computers). Import the certificate or turn both toggles off.
@@ -104,6 +110,8 @@ A signed or encrypted message shows a badge. Hover it, or open it, for the detai
 | **Can't decrypt** | This message is encrypted for a certificate that isn't on this computer. Import it in Settings to read it. |
 
 Encrypted mail is decrypted on your computer. Like the rest of your mail, what Nimbra keeps is stored encrypted (see [Privacy and security](/privacy-and-security)).
+
+In a conversation with S/MIME encrypted mail, remote images wait until you click **Load images**, even with **Load remote images** on. See [Remote images](/remote-images#where-images-always-wait).
 
 ## Trust
 

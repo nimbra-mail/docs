@@ -41,7 +41,7 @@
 
 The docs follow the apps as they are on `main`, written for the people who use them, in the apps' own words for every button, menu and setting.
 
-- **Desktop.** Install on macOS, Windows and Linux, add Gmail, Microsoft, iCloud, Fastmail and any IMAP or JMAP account, then read, organise and write: the sidebar and the list, Spaces and Split Inbox, labels and folders, snooze and reminders, search with every operator, Send later and Undo send, signatures and aliases.
+- **Desktop.** Install on macOS, Windows and Linux, add Gmail, Microsoft, iCloud, Fastmail and any IMAP or JMAP account, then read, organise and write: the sidebar and the list, Spaces and inbox categories, labels and folders, snooze and reminders, search with every operator, Send later and Undo send, signatures and aliases.
 - **AI.** Writing help with eight providers, and assistants such as Claude and Cursor working with your mail over MCP, with every tool they can call.
 - **Make it yours.** Appearance, every keyboard shortcut and preset, the command palette, the menus, 25 languages, and a reference of every setting with its default.
 - **Privacy and security.** What stays on your device, what leaves it and when, S/MIME, backups, updates, and help when something goes wrong.

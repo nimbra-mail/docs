@@ -64,6 +64,9 @@ Click the pencil to open an account's page. It has these groups:
 | **Color** | Tints what is selected in the sidebar while this account is shown. |
 | **Avatar color** | The color behind your initials wherever there is no photo, on your mail too. |
 | **Mute new mail notifications** | No new mail alerts for this account, and it is left off the badge. The same switch is in [Notifications](/notifications). |
+| **Inbox categories** | Sorts this account's inbox into **Categories** (People, Notifications, Newsletters) or **Important & Other**. Off by default. See [Inbox categories](/sidebar#inbox-categories). |
+| **Sort on Gmail too** | Moves automated mail out of Primary in Gmail itself, and lets you pick where a sender's mail goes. Gmail signed in with Google only, while Inbox categories are on. |
+| **Notify only for important mail** | Notifies you only about mail in People and Notifications, or only in Important. Shown while Inbox categories are on. |
 | **Space** | The [Space](/spaces) this account belongs to. Shown when you have two or more Spaces. |
 
 ### Sign-in
@@ -143,11 +146,18 @@ To turn it off, use its switch in **Settings › Accounts**. Nimbra says "Turned
 - At least one account always stays on.
 - You can't turn an account off while a message from it is being sent. Try again in a moment.
 - If the account is on screen, Nimbra switches to another first, one in the same Space when it can.
+- Its messages scheduled with **Send later** leave Scheduled, and go out once the account is on again.
 - Whether an account is off is kept on this computer only. A [settings backup](/backup) doesn't carry it.
 
 ## Sign out
 
 **Sign out** takes an account off this computer. Nimbra asks first: "Nimbra signs out of it and deletes its mail and your notes on it from this computer. Its mail on the server, and your other accounts, stay as they are."
+
+If something is still waiting, it says so first:
+
+- **Messages that haven't been sent yet:** signing out deletes them.
+- **Changes that haven't reached the server yet:** signing out drops them.
+- **Scheduled messages:** they won't be sent, and stay in Drafts.
 
 **What is deleted from this computer:**
 

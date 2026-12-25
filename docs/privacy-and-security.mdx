@@ -53,6 +53,10 @@ A [private note](/notes) you write on a conversation stays on this computer, enc
 - A [settings backup](/backup) you export includes your notes, and that file is not encrypted.
 - An [assistant](/assistants) can read the notes of an account you let it read, and what it reads goes to that assistant's provider.
 
+### Widgets on a Mac
+
+If you add Nimbra's [widgets](/desktop-integration#widgets-on-the-desktop) to your Mac's desktop, macOS keeps its own copy of what they show, outside the encrypted store. With the **Inbox** widget that is each conversation's sender, subject and time, never its text.
+
 ### Where the key and your sign-ins are kept
 
 | System | Secret store |
@@ -120,7 +124,7 @@ Signing out of an account in Nimbra removes it from this computer, but does not 
 
 - Scripts in emails never run.
 - Links open in your browser, not inside Nimbra.
-- **Remote images** can tell a sender that you opened their mail. They load by default; turn off **Settings › Reading › Load remote images** to hide them until you choose **Load images** in a message. You can also let chosen senders always load theirs. See [Remote images and dark emails](/remote-images).
+- **Remote images** can tell a sender that you opened their mail. They load by default; turn off **Settings › Reading › Load remote images** to hide them until you choose **Load images** in a message. In Spam and Trash, and in conversations with S/MIME encrypted mail, they wait for **Load images** whatever the setting says. You can also let chosen senders always load theirs. See [Remote images and dark emails](/remote-images).
 - **Sender pictures** come from sources you choose in **Settings › Appearance › Profile Pictures**. Business Logos is on by default and shows a company's logo only on mail proven to come from it. Gravatar, Website Icons and Google Icons are off; each one's description says who learns what when it is on. See [Appearance](/appearance).
 - **Encrypted DNS** (**Settings › Privacy & Security › Profile Pictures**, on by default) sends picture lookups to 1.1.1.1 over HTTPS, so your network can't see which senders' pictures are looked up.
 - **Blocked senders**: their mail goes straight to the Blocked label, marked read, and never notifies. See [Block and unsubscribe](/blocking-and-unsubscribe).
@@ -133,7 +137,7 @@ Nimbra connects to the places below, and only for the reason given.
 |---|---|---|
 | Your mail, sign-in and changes | Your own mail provider | While Nimbra runs, over TLS |
 | Server lookup for a new address | The address's own domain, its DNS records, and Thunderbird's public list of providers | When you add an account under **Another address** |
-| Remote images in emails | The sender's image servers | When an email with remote images is shown and images load |
+| Remote images in emails | The sender's image servers | When an email with remote images is shown and images load. In Spam and Trash, only when you click **Load images** |
 | Sender picture lookups | 1.1.1.1 (encrypted DNS), and the picture sources you turned on | When a sender's picture is looked up |
 | Your account's photo | Google or Microsoft | To show the provider's photo for your account |
 | Update check | nimbra.me (Mac and Linux) or Nimbra's releases on GitHub (Windows) | A minute after launch, then every few hours, with **Update automatically** on. The check sends nothing but the request. See [Updates](/updates). |

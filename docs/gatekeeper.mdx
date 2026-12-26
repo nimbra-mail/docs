@@ -1,0 +1,85 @@
+---
+title: "Gatekeeper"
+description: "Hold back the first mail from people you don't know, and decide who can reach your inbox."
+date: "2026-12-26"
+category: "Organise"
+categoryOrder: 4
+order: 7
+navIcon: "eye"
+---
+# Gatekeeper
+
+With Gatekeeper on, the first mail from someone you don't know waits for your answer. It doesn't show in your inbox and doesn't notify you. Accept the sender and their mail reaches your inbox from then on. Block them and it never does.
+
+Gatekeeper is off until you turn it on, and each account has its own switch.
+
+<Callout type="info">
+Gatekeeper is in the desktop app, on macOS, Windows and Linux. The iPhone and Android apps don't have it, so mail that waits here still shows in their inbox.
+</Callout>
+
+## Turn it on
+
+Open **Settings › Privacy & Security** and turn on **Gatekeeper**. With several accounts, each one signed in has a switch beside its address.
+
+It starts with mail that arrives from then on. Mail already in your inbox stays there.
+
+## Accept or block a new sender
+
+While someone waits, your inbox starts with a section called **NEW SENDERS**. It shows the latest four people, each with the subject of their latest email. Click its heading to fold it away.
+
+| Button | What it does |
+| --- | --- |
+| **Accept** | Their mail goes to your inbox, now and from now on. |
+| **Block** (the thumb down) | Their mail goes to Blocked from now on, as with **Block** in a message's ⋯ menu. See [Block and unsubscribe](/blocking-and-unsubscribe). |
+
+**Undo**, or <Kbd>Z</Kbd>, takes either answer back, and the person waits again.
+
+To read the mail first, click the person. To see everyone, click **Show all**, which is there when more than four people wait. Both open **Gatekeeper**, a mailbox that sits under Inbox in the sidebar while someone waits. A conversation you open there has **Accept** and **Block** above it.
+
+The sender isn't told what you chose. Blocking needs a connection, because their mail moves on the server. Accepting works offline too.
+
+## Who counts as someone you know
+
+Mail from these people never waits:
+
+- people you have written to,
+- people whose mail came before you turned Gatekeeper on,
+- people you accepted,
+- on a Mac with [Apple Contacts](/privacy-and-security#apple-contacts) turned on, people in your contacts.
+
+A conversation you wrote in, or that someone you know wrote in, doesn't wait either.
+
+If Nimbra can't check a sender yet, for example because you are offline, their mail waits in Gatekeeper until it can.
+
+## What happens to mail that waits
+
+- **It isn't moved.** It stays in the inbox on your mail server, so your other mail apps still show it.
+- **It is quiet.** It doesn't notify you, and it isn't in the inbox's unread count or on the badge.
+- **Filters leave it alone.** Once you accept the sender, your [filters](/filters) sort it.
+
+## Turn it off
+
+Turn off the account's switch in **Settings › Privacy & Security**. Everything that was waiting shows in your inbox again. The people you accepted are remembered if you turn it back on.
+
+<Accordion title="Does Gatekeeper come with a settings backup?">
+
+No. The switch and your answers are kept on this computer, with the account's mail. On a new computer, turn Gatekeeper on again. Signing out of an account deletes them too. See [Backup and moving computers](/backup).
+
+</Accordion>
+
+<Accordion title="I'm waiting for an email and it isn't in my inbox">
+
+If it is from an address you don't know, such as a new shop or a sign-up, look under **NEW SENDERS** or in **Gatekeeper** in the sidebar. **NEW SENDERS** doesn't show while the list's **Unread** filter is on.
+
+</Accordion>
+
+## Related
+
+<Columns cols={2}>
+<Card title="Block and unsubscribe" icon="ban" href="/blocking-and-unsubscribe">
+    Stop a sender's mail, and leave mailing lists.
+</Card>
+<Card title="Filters" icon="funnel" href="/filters">
+    Sort new mail as it arrives.
+</Card>
+</Columns>

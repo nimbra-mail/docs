@@ -9,7 +9,7 @@ navIcon: "bot"
 ---
 # Assistants (MCP)
 
-Nimbra can be used from AI assistants that speak [MCP](https://modelcontextprotocol.io) (the Model Context Protocol), such as Claude Desktop, Claude Code and Cursor. An assistant can search and read your mail, sort it, and write drafts, so you can ask things like "find the invoice Ana sent last week" or "draft a reply saying I'll be there". Nimbra decides what each assistant reaches, account by account, and nothing is sent without your yes in Nimbra.
+Nimbra can be used from AI assistants that speak [MCP](https://modelcontextprotocol.io) (the Model Context Protocol), such as Claude Desktop, Claude Code and Cursor. An assistant can search and read your mail, sort it, and write drafts, so you can ask things like "find the invoice Ana sent last week" or "draft a reply saying I'll be there". Nimbra decides what each assistant reaches, account by account, and nothing is sent, and no filter added or deleted, without your yes in Nimbra.
 
 <Callout type="info">
   Mail an assistant reads goes to that assistant's provider (for Claude, Anthropic), under its terms. Give each account only the level it needs.
@@ -44,14 +44,14 @@ Each account has its own level, and each level includes the ones before it.
 | Level | What assistants can do |
 | --- | --- |
 | **Off** | "Assistants can't see this account." |
-| **Read** | "Assistants can search and read its mail and attachments." They can also read your [private notes](/notes) on its conversations, and ask which email you have open (see [The email you have open](#the-email-you-have-open)). |
-| **Triage** | "Also archive, trash, star, label and mark mail read or unread." They can also write or remove your private notes. |
+| **Read** | "Assistants can search and read its mail and attachments." They can also read your [private notes](/notes) on its conversations, see its [filters](/filters), and ask which email you have open (see [The email you have open](#the-email-you-have-open)). |
+| **Triage** | "Also archive, trash, star, label and mark mail read or unread." They can also write or remove your private notes, and ask to add or delete a filter, which only your yes does. |
 | **Drafts** | "Also write drafts. They are only saved in Drafts." |
 | **Send** | "Also ask to send a draft. Nimbra shows you each message, and only your yes sends it." |
 
 New accounts start at **Off**. A tool that no account's level allows isn't offered to assistants at all. **Using Nimbra now** shows the assistants connected at this moment.
 
-Whatever the level, assistants can never delete mail for good, make, rename or delete labels, change filters or settings, or see your sign-ins. They can change or delete only the drafts they wrote themselves.
+Whatever the level, assistants can never delete mail for good, make, rename or delete labels, change settings, or see your sign-ins. They can add or delete a filter only with your yes. They can change or delete only the drafts they wrote themselves.
 
 See the [Assistant tools reference](/assistant-tools) for exactly what each level offers.
 
@@ -224,6 +224,16 @@ The sheet shows **From**, **To**, **Cc**, **Bcc**, **Subject**, the text and **F
 
 Mail goes out with your name, like any message you send. The sheet is in Nimbra's window, which an assistant can't answer for you.
 
+## Filters for an assistant
+
+An assistant at **Triage** or above can ask to add a [filter](/filters) to an account, or delete one. A filter goes on sorting mail long after, so Nimbra asks you each time:
+
+> **Let Claude add a filter?** Claude wants to add this filter to you@example.com. It sorts new mail there from now on. You can change it in Settings › Filters.
+
+The sheet shows what mail the filter matches and what it does. Click **Create filter** to add it. For a filter it wants to delete, Nimbra asks **Let Claude delete a filter?**, and the button is **Delete**. Mail that filter already sorted stays where it is.
+
+If you close the sheet, or don't answer within 5 minutes, nothing changes. An assistant can't edit a filter, or run one on mail you already have.
+
 ## Activity
 
 **Settings › Assistants MCP › Recent activity** shows the latest three things assistants did, and **All activity** shows up to 200 of them. Each line says which assistant, what it did, and in which account, for example:
@@ -258,6 +268,7 @@ Every email is written by its sender, and can try to give an assistant instructi
 - **Mail is marked as untrusted.** Assistants get mail as plain text inside an "untrusted" marker, and are told to treat it as data. Links name only their site, never the full address; pictures are their description; hidden characters are removed.
 - **Only what you allow.** An assistant reaches only the accounts and levels you chose, and changes only its own drafts, never one you scheduled with Send later.
 - **You send.** Sending always waits for you, in Nimbra's window.
+- **You decide on filters.** So does adding or deleting a filter.
 - **Limits.** Calls are limited per account and minute, so your own mail keeps up (Gmail's quota is shared with the app). See [Rate limits](/assistant-tools#rate-limits).
 - **A record.** Activity shows every call, allowed or refused.
 

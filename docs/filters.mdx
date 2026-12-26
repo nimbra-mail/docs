@@ -1,0 +1,135 @@
+---
+title: "Filters"
+description: "Sort new mail as it arrives: skip the inbox, mark it read, star it, label it, move it to a folder or to Trash."
+date: "2026-12-26"
+category: "Organise"
+categoryOrder: 4
+order: 8
+navIcon: "funnel"
+---
+# Filters
+
+A filter sorts an account's new mail as it arrives. You say what mail to match and what to do with it, such as moving receipts to a folder or keeping delivery updates out of your inbox. Filters work on every kind of account, and each account has its own.
+
+<Callout type="info">
+Filters are kept on this computer and run while Nimbra is open. Mail that arrives while it is closed is sorted the next time you open it. They are in the desktop app only, not on iPhone or Android, and they are not the filters Gmail or another provider keeps on its own site.
+</Callout>
+
+## Make a filter
+
+<Steps>
+<Step title="Start one">
+
+Do any of these:
+
+- In **Settings › Filters**, click **New filter**.
+- In a message's ⋯ menu, choose **Filter messages like this**. The filter starts with that message's sender.
+- Over the results of a [search](/search), click **Create filter**. The filter starts with what you searched for.
+
+</Step>
+<Step title="Pick the account">
+
+With several accounts, choose one beside **Account**. A filter's account can't be changed later.
+
+</Step>
+<Step title="Say what to match">
+
+Fill in one or more fields under **When new mail matches**. Nimbra shows how many conversations you already have match. See [What a filter can match](#what-a-filter-can-match).
+
+</Step>
+<Step title="Say what to do">
+
+Turn on one or more choices under **Do this**. See [What a filter can do](#what-a-filter-can-do).
+
+</Step>
+<Step title="Create it">
+
+To sort the mail you already have too, turn on **Apply to existing messages**. Then click **Create filter**.
+
+</Step>
+</Steps>
+
+## What a filter can match
+
+| Field | Matches |
+| --- | --- |
+| **From** | The sender's name, address or domain |
+| **To** | Who the message is to |
+| **Subject** | Words in the subject |
+| **Has the words** | Words in the message, or [search words](/search#search-words) such as `delivery OR shipped` |
+| **Doesn't have** | Words the message must not have |
+| **Has an attachment** | Only messages with a file |
+
+A message must match every field you fill in. In **From**, **To** and **Subject**, write `OR` in capitals between two values to match either, such as `ana@example.com OR ben@example.com`.
+
+A filter needs something mail must have. Words to leave out, a date or `is:unread` aren't enough on their own. Search words that only Gmail knows, such as `category:promotions`, can't be used in a filter, and the whole search can be up to 500 characters long.
+
+## What a filter can do
+
+| Choice | What it does |
+| --- | --- |
+| **Skip the inbox** | Moves the message to Done |
+| **Mark as read** | Marks it read |
+| **Star it** | Stars it |
+| **Apply labels** | Adds up to eight labels. For accounts with labels, such as Gmail and Fastmail |
+| **Move to folder** | Moves it to one folder, out of the inbox. For accounts that keep mail in folders, such as Microsoft and iCloud |
+| **Move to Trash** | Moves it to Trash. This wins over the other choices |
+
+Mail that a filter marks as read, moves or takes out of the inbox doesn't notify you.
+
+## How filters run
+
+- A filter looks at each new message on its own and changes only that message, never the rest of its conversation.
+- It sorts mail from other people that reaches your inbox after you made the filter. It never sorts your own mail.
+- Each message is sorted once. If you move it back to the inbox, it stays there.
+- Every filter that matches applies. If two would move a message to different folders, the first one in the list does.
+- [Blocked senders](/blocking-and-unsubscribe) go first. Mail that waits in [Gatekeeper](/gatekeeper) is sorted once you accept its sender.
+
+### Apply to existing messages
+
+This does the filter's work once, when you save it, on the mail that matches now. It changes only the messages that match, not the rest of their conversations, and leaves out everything you wrote yourself. Mail in Trash and Spam is left alone. **Settings › Filters** then says how many conversations it was done to.
+
+<Callout type="warning">
+Look at the number of matches before you use this with **Move to Trash**. There is no Undo for it, though you can bring messages back from Trash yourself.
+</Callout>
+
+## Change or delete a filter
+
+**Settings › Filters** lists your filters by account, each with what it matches and what it does. Click **Edit** to change one, then **Save**, or **Delete** to remove it. Delete doesn't ask first. Mail a filter already sorted stays where it is.
+
+If you delete or rename a label or folder that a filter uses, Settings may say "That label or folder is gone. Edit the filter to pick another." Until you do, the filter skips that step and still does the rest.
+
+An account keeps at most 200 filters.
+
+## Backups and new computers
+
+A [settings backup](/backup) carries your filters. Importing one adds the filters an account doesn't have yet and keeps the ones it has. Added filters sort mail that arrives from then on.
+
+Signing out of an account deletes its filters from this computer, so make a backup first if you want to keep them.
+
+## Filters and assistants
+
+An [assistant](/assistants) you connected can list an account's filters if you gave it **Read**. At **Triage** or above, it can ask to add or delete one. Nimbra shows you the filter, and does it only if you say yes.
+
+<Accordion title="Does Nimbra show or change my Gmail filters?">
+
+No. Filters you made in Gmail keep working on Gmail's side, before mail reaches Nimbra. To see or change them, use Gmail on the web.
+
+</Accordion>
+
+<Accordion title="Why wasn't a message sorted?">
+
+Check that Nimbra was open, or has been opened since the message came. Then open the filter in **Settings › Filters** and see that it matches: every field you filled in has to. A filter leaves mail that came before you made it, unless you turned on **Apply to existing messages**.
+
+</Accordion>
+
+## Related
+
+<Columns cols={2}>
+<Card title="Labels and folders" icon="tag" href="/labels-and-folders">
+    Make the places your filters sort mail into.
+</Card>
+<Card title="Search" icon="search" href="/search">
+    The search words a filter understands.
+</Card>
+</Columns>

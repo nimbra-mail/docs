@@ -36,7 +36,7 @@ You can read these same four points at the bottom of **Settings › Privacy & Se
 
 ### The encrypted store
 
-Nimbra keeps a copy of your mail so it opens and searches quickly, also offline (see [Sync and offline](/sync-and-offline)). Everything it keeps is encrypted: messages and their text, the search index, counts, changes waiting to go out, copies of sent mail waiting to be filed in Sent, snoozes, your private notes, address suggestions, pictures, other people's S/MIME certificates and anything read from Apple Contacts.
+Nimbra keeps a copy of your mail so it opens and searches quickly, also offline (see [Sync and offline](/sync-and-offline)). Everything it keeps is encrypted: messages and their text, the search index, counts, changes waiting to go out, copies of sent mail waiting to be filed in Sent, snoozes, your private notes, your filters, address suggestions, pictures, other people's S/MIME certificates and anything read from Apple Contacts.
 
 - The first time Nimbra runs, it makes a 256-bit key and puts it in your system's secret store. The key never leaves it.
 - Each account's mail is kept in its own database, encrypted with AES-256.
@@ -128,6 +128,7 @@ Signing out of an account in Nimbra removes it from this computer, but does not 
 - **Sender pictures** come from sources you choose in **Settings › Appearance › Profile Pictures**. Business Logos is on by default and shows a company's logo only on mail proven to come from it. Gravatar, Website Icons and Google Icons are off; each one's description says who learns what when it is on. See [Appearance](/appearance).
 - **Encrypted DNS** (**Settings › Privacy & Security › Profile Pictures**, on by default) sends picture lookups to 1.1.1.1 over HTTPS, so your network can't see which senders' pictures are looked up.
 - **Blocked senders**: their mail goes straight to the Blocked label, marked read, and never notifies. See [Block and unsubscribe](/blocking-and-unsubscribe).
+- **Gatekeeper** (**Settings › Privacy & Security**, off by default): the first mail from someone you don't know waits until you accept or block them. See [Gatekeeper](/gatekeeper).
 
 ## What leaves your device
 
@@ -170,7 +171,7 @@ A minute into your third launch, Nimbra asks once: **Want news about new feature
 Both are off until you turn them on.
 
 - **Writing help** sends the text you ask it to work on to the model provider you choose in **Settings › AI**, or keeps it on your computer with a local model. For a summary or a reply, it sends the subject and each message's sender name, date and text, never addresses, attachments or pictures. The first time you use a provider that isn't on your computer, Nimbra tells you what it sends and asks once. Nothing is kept. See [Writing help](/writing-help).
-- **Assistants** (MCP) let an app such as Claude Desktop, Claude Code or Cursor work with your mail. Each account shares nothing until you give it a level, Nimbra asks you before anything is sent, and mail an assistant reads goes to that assistant's provider. See [Assistants (MCP)](/assistants).
+- **Assistants** (MCP) let an app such as Claude Desktop, Claude Code or Cursor work with your mail. Each account shares nothing until you give it a level, Nimbra asks you before anything is sent and before a filter is added or deleted, and mail an assistant reads goes to that assistant's provider. See [Assistants (MCP)](/assistants).
 
 ## Apple Contacts
 
@@ -213,7 +214,7 @@ There is no single erase button. Choose how much to remove:
 
 Both clear buttons ask for a second click (**Click again to clear**). Your mail stays on the server and downloads again as needed. Clearing one account leaves your other accounts, sender pictures, Apple Contacts and your chosen account picture alone. **Clear all** also clears accounts that are turned off, and turns Apple Contacts off.
 
-**Signing out** deletes the account's sign-in, password or token, its S/MIME certificate, its OpenPGP key, your private notes on its conversations, and all its kept mail from this computer. Its mail on the server, and your other accounts, stay as they are. See [Manage accounts](/manage-accounts).
+**Signing out** deletes the account's sign-in, password or token, its S/MIME certificate, its OpenPGP key, your private notes on its conversations, its filters, and all its kept mail from this computer. Its mail on the server, and your other accounts, stay as they are. See [Manage accounts](/manage-accounts).
 
 ### Uninstalling
 

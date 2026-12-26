@@ -9,7 +9,7 @@ navIcon: "wrench"
 ---
 # Assistant tools reference
 
-This page lists the 19 tools Nimbra's MCP server offers to [assistants](/assistants), what each one does, the level an account needs for it, and its parameters. You don't call these tools yourself: your assistant does, when you ask it about your mail. Knowing them helps you choose levels and understand what an assistant can and can't do.
+This page lists the 22 tools Nimbra's MCP server offers to [assistants](/assistants), what each one does, the level an account needs for it, and its parameters. You don't call these tools yourself: your assistant does, when you ask it about your mail. Knowing them helps you choose levels and understand what an assistant can and can't do.
 
 The server is called `nimbra`, so an assistant shows its tools as, for example, `mcp__nimbra__search_threads`.
 
@@ -27,11 +27,14 @@ The server is called `nimbra`, so an assistant shows its tools as, for example, 
 | [`list_attachments`](#list_attachments) | Read | Names, types and sizes of a conversation's files. |
 | [`get_attachment`](#get_attachment) | Read | A file's content. |
 | [`search_notes`](#search_notes) | Read | Your private notes on conversations, by words or all of them. |
+| [`list_filters`](#list_filters) | Read | The account's filters: what each matches, and what it does to new mail. |
 | [`change_threads`](#change_threads) | Triage | Archive, trash, star or mark conversations read or unread. |
 | [`change_messages`](#change_messages) | Triage | Trash, star or mark single messages read or unread. |
 | [`label_threads`](#label_threads) | Triage | Add or remove one of the account's labels. |
 | [`set_sender_category`](#set_sender_category) | Triage | Puts a sender's mail in an inbox category from now on. |
 | [`set_note`](#set_note) | Triage | Writes your private note on a conversation, or removes it. |
+| [`create_filter`](#create_filter) | Triage | Asks you to add a filter for new mail. |
+| [`delete_filter`](#delete_filter) | Triage | Asks you to delete one of the account's filters. |
 | [`create_draft`](#create_draft) | Drafts | A new message, reply, reply all or forward, saved in Drafts. |
 | [`update_draft`](#update_draft) | Drafts | Changes a draft the assistant wrote. |
 | [`delete_draft`](#delete_draft) | Drafts | Deletes a draft the assistant wrote. |
@@ -193,6 +196,14 @@ Finds your [private notes](/notes) on conversations, newest first, at most 100. 
   One account's email address. Every allowed account when left out.
 </Field>
 
+### list_filters
+
+The account's [filters](/filters), in order: the search each one matches and what it does to new mail, with its id and when it was made.
+
+<Field value="account" type="string" required>
+  The account's email address.
+</Field>
+
 ## Triage
 
 Every triage change to your mail can be undone with its opposite (archive and unarchive, trash and untrash, and so on). No mail is ever deleted for good.
@@ -296,6 +307,56 @@ Writes your [private note](/notes) on a conversation, or removes it. It replaces
 
 <Field value="text" type="string" required>
   The note, at most 2,000 characters. Blank removes it.
+</Field>
+
+### create_filter
+
+Asks you to add a [filter](/filters) for new mail. Nimbra shows you the filter and waits up to 5 minutes for your yes. It sorts mail that arrives from then on, and leaves the mail already there as it is. See [Filters for an assistant](/assistants#filters-for-an-assistant).
+
+<Field value="account" type="string" required>
+  The account's email address.
+</Field>
+
+<Field value="query" type="string" required>
+  The search new mail must match, such as `from:shop.example`. Words only Gmail's own search knows are refused.
+</Field>
+
+<Field value="archive" type="boolean">
+  Skip the inbox.
+</Field>
+
+<Field value="mark_read" type="boolean">
+  Mark it read.
+</Field>
+
+<Field value="star" type="boolean">
+  Star it.
+</Field>
+
+<Field value="label_ids" type="string[]">
+  Labels to add, by their ids from `list_mailboxes`. For accounts with labels (Gmail and JMAP).
+</Field>
+
+<Field value="move_to_id" type="string">
+  One folder to move it to, by its id from `list_mailboxes`. For accounts that keep mail in folders (Microsoft and other IMAP accounts). Not a tag.
+</Field>
+
+<Field value="trash" type="boolean">
+  Move it to Trash.
+</Field>
+
+At least one thing to do is needed.
+
+### delete_filter
+
+Asks you to delete one of the account's filters. Nimbra shows you the filter and waits up to 5 minutes for your yes. Mail it already sorted stays where it is.
+
+<Field value="account" type="string" required>
+  The account's email address.
+</Field>
+
+<Field value="id" type="string" required>
+  The filter, from `list_filters`.
 </Field>
 
 ## Drafts
@@ -464,6 +525,7 @@ To keep your own mail fast (Gmail's quota is shared between Nimbra and the assis
 | Listing and searching | `list_mailboxes`, `list_threads`, `search_threads` | 60 |
 | Reading | `read_thread`, `read_link`, `list_attachments`, `get_attachment` | 30 |
 | Changing | `change_threads`, `change_messages`, `label_threads`, `set_sender_category`, `set_note` | 30 |
+| Adding and deleting filters | `create_filter`, `delete_filter` | 10 |
 | Writing drafts | `create_draft`, `update_draft` | 20 |
 | Sending | `send_draft` | 10 |
 
@@ -485,7 +547,8 @@ Whatever the level:
 
 - delete mail for good;
 - create, rename or delete labels;
-- change filters or settings;
+- change settings;
+- add or delete a filter without your yes in Nimbra;
 - see your passwords or sign-ins;
 - change or delete drafts they didn't write;
 - send without your yes in Nimbra.

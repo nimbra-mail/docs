@@ -20,7 +20,7 @@ This page lists every setting in Nimbra for the desktop, in the order Settings s
 
 Settings opens in a window of its own, with the list of sections on the left and a **Search settings** field above it. In a narrow window, Settings shows one column: the list of sections, then the page you pick, with a **Settings** link to go back.
 
-The 13 sections, in order: [General](#general), [Accounts](#accounts), [Spaces](#spaces), [Appearance](#appearance), [Reading](#reading), [Composing](#composing), [Notifications](#notifications), [Privacy & Security](#privacy--security), [Assistants MCP](#assistants-mcp), [Shortcuts](#shortcuts), [AI](#ai), [About](#about) and [Diagnostics](#diagnostics).
+The 14 sections, in order: [General](#general), [Accounts](#accounts), [Spaces](#spaces), [Appearance](#appearance), [Reading](#reading), [Composing](#composing), [Filters](#filters), [Notifications](#notifications), [Privacy & Security](#privacy--security), [Assistants MCP](#assistants-mcp), [Shortcuts](#shortcuts), [AI](#ai), [About](#about) and [Diagnostics](#diagnostics).
 
 <Callout type="info">
 
@@ -49,11 +49,11 @@ Settings works fully from the keyboard. The focus ring shows only once you use t
 | <Kbd>Left</Kbd> / <Kbd>Right</Kbd> | Change a choice of side-by-side options |
 | <Kbd>Up</Kbd> / <Kbd>Down</Kbd> on a drag handle | Move the row up or down |
 | <Kbd>Up</Kbd> / <Kbd>Down</Kbd>, then <Kbd>Enter</Kbd> or <Kbd>Space</Kbd> | Pick from an open list |
-| <Kbd>Mod+1</Kbd> to <Kbd>Mod+9</Kbd> | Go to General, Accounts, Appearance, Reading, Composing, Notifications, Privacy & Security, Assistants MCP or Shortcuts (Spaces, AI, About and Diagnostics have no number key) |
+| <Kbd>Mod+1</Kbd> to <Kbd>Mod+9</Kbd> | Go to General, Accounts, Appearance, Reading, Composing, Notifications, Privacy & Security, Assistants MCP or Shortcuts (Spaces, Filters, AI, About and Diagnostics have no number key) |
 | <Kbd>Cmd+]</Kbd> / <Kbd>Cmd+[</Kbd> (Mac) | Next or previous section |
 | <Kbd>Ctrl+Tab</Kbd> / <Kbd>Ctrl+Shift+Tab</Kbd>, or <Kbd>Ctrl+Page Down</Kbd> / <Kbd>Ctrl+Page Up</Kbd> (Windows and Linux) | Next or previous section |
 | <Kbd>Mod+F</Kbd> | Search settings |
-| <Kbd>Esc</Kbd> | Clear the search, go back from a page inside a section (an account, Blocked senders, All activity) or to the section list in a narrow window, or else close Settings |
+| <Kbd>Esc</Kbd> | Clear the search, go back from a page inside a section (an account, a filter, Blocked senders, All activity) or to the section list in a narrow window, or else close Settings |
 | <Kbd>Mod+W</Kbd> | Close Settings |
 
 ## General
@@ -85,7 +85,7 @@ Details: [Swipe actions](/swipe-actions).
 
 | Setting | What it does | Choices | Default |
 |---|---|---|---|
-| **Back up settings** | Saves preferences, accounts, signatures, addresses, notes, label colours, shortcuts and swipe actions in one file, or brings them back from one. Passwords, sign-ins and mail stay out, and the file is not encrypted | **Export…**, **Import…** | |
+| **Back up settings** | Saves preferences, accounts, signatures, templates, filters, addresses, notes, label colours, shortcuts and swipe actions in one file, or brings them back from one. Passwords, sign-ins and mail stay out, and the file is not encrypted | **Export…**, **Import…** | |
 
 Details: [Backup and moving computers](/backup).
 
@@ -201,8 +201,20 @@ Details: [Reading a conversation](/reading), [Remote images and dark emails](/re
 | **Addresses** | Other addresses each account sends from, which one new messages start from, **Your name** for each, and the account's **Always Bcc** | **Add**, **Make default**, **Remove address** | The account's own address |
 | **Signatures** | Each account's signatures: **New signature**, **Make default**, **Use in every account**, **Delete signature**, a **Picture**, and **Text**, **HTML** and **Preview** | | A new account gets **Sent with Nimbra** |
 | **Signatures by address** | The signature each of an account's other addresses starts with. Shown when an account has other addresses | **Account default**, a signature, or **No signature** | Account default |
+| **Templates** | The messages you saved to use again, with **Rename** and **Delete template**. Make one from the **Templates** button in the composer | | None |
 
-Details: [Sending, Undo send and Send later](/sending), [Addresses and aliases](/addresses), [Signatures](/signatures), [Attachments and drafts](/attachments-and-drafts).
+Details: [Sending, Undo send and Send later](/sending), [Addresses and aliases](/addresses), [Signatures](/signatures), [Templates](/templates), [Attachments and drafts](/attachments-and-drafts).
+
+## Filters
+
+Filters sort an account's new mail as it arrives, while Nimbra is open.
+
+| Control | What it does |
+|---|---|
+| **New filter** | Makes a filter: what new mail must match, and what to do with it |
+| **Edit**, **Delete** | Beside each filter. With several accounts, filters are listed by account |
+
+Details: [Filters](/filters).
 
 ## Notifications
 
@@ -231,12 +243,13 @@ Details: [Notifications](/notifications).
 | **Clear mail kept on this Mac** | Deletes the mail kept on this computer for every account. Your mail stays on the server and downloads again as needed. Click **Clear all**, then **Click again to clear** | | |
 | **Apple Contacts** (Mac) | Suggests addresses, finds people in search and shows their photos, from the contacts on this Mac. Nothing is sent anywhere | On or off | Off |
 | **Blocked senders** | Opens the list of people you blocked, with **Unblock**. Their mail goes straight to the Blocked label, marked read, and never notifies | | None |
+| **Gatekeeper** | The first mail from someone you don't know waits until you accept or block them. It doesn't show in your inbox or notify. Other mail apps still show it. With several accounts, one switch for each | On or off | Off |
 | **Encrypted DNS** | Picture lookups go to 1.1.1.1 over HTTPS | On or off | On |
 | **Anonymous usage counts** | Each launch sends one count with the app and system versions: no ID, no address, nothing about your mail | On or off | On |
 
 Under the settings, four facts say how Nimbra keeps your mail private: **Encrypted on disk**, **Sign-ins in the Keychain** (Credential Manager on Windows, the keyring on Linux), **Only what it needs** and **Mail is shown safely**.
 
-Details: [Privacy and security](/privacy-and-security), [Sync and offline](/sync-and-offline), [Block and unsubscribe](/blocking-and-unsubscribe).
+Details: [Privacy and security](/privacy-and-security), [Sync and offline](/sync-and-offline), [Block and unsubscribe](/blocking-and-unsubscribe), [Gatekeeper](/gatekeeper).
 
 ## Assistants MCP
 

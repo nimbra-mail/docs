@@ -1,0 +1,114 @@
+---
+title: "Quick actions"
+description: "Do several steps on a conversation with one key, such as mark it read, label it and move it to a folder."
+date: "2026-12-26"
+category: "Organise"
+categoryOrder: 4
+order: 9
+navIcon: "zap"
+---
+# Quick actions
+
+A quick action does several steps at once, on the open conversation or on all those you selected. If you often mark a newsletter read, label it and archive it, make that one quick action and give it a key.
+
+<Callout type="info">
+Quick actions are in the desktop app, on macOS, Windows and Linux. The iPhone and Android apps don't have them.
+</Callout>
+
+## Make a quick action
+
+<Steps>
+<Step title="Start one">
+
+Open **Settings › Shortcuts**, and under **Quick actions** click **New**.
+
+</Step>
+<Step title="Name it">
+
+Type a **Name**, up to 60 characters.
+
+</Step>
+<Step title="Give it a key, if you like">
+
+Click the field beside **Key** and press the key you want. If a shortcut or another quick action has that key, Nimbra says which. Saving takes the key from it.
+
+</Step>
+<Step title="Choose the steps">
+
+Set one or more under **Steps**. See [The steps](#the-steps).
+
+</Step>
+<Step title="Save it">
+
+Click **Save**. It needs a name and at least one step.
+
+</Step>
+</Steps>
+
+You can have up to 100 quick actions.
+
+## The steps
+
+| Step | What it does |
+| --- | --- |
+| **Read or unread** | **Mark read** or **Mark unread** |
+| **Star** | **Star** or **Remove star** |
+| **Add labels** | Adds one or more labels |
+| **Remove labels** | Takes labels off |
+| **Remind me** | Takes the conversation out of the inbox and brings it back at a time you choose, as [Snooze](/snooze-and-reminders) does, or only if nobody replies |
+| **Then** | **Leave it there**, **Archive**, or **Move** to a folder |
+
+Each step sets something and never switches it back. A conversation that already has a star keeps it, so you can run the same quick action on mixed conversations.
+
+**Archive** does nothing to a conversation that isn't in the inbox.
+
+## Run it
+
+Open a conversation or [select several](/message-list#selecting-several-conversations), then do any of these:
+
+- Press the quick action's key.
+- Click the **Quick actions** button (the lightning bolt) in the toolbar, and pick one. The button appears once you have made a quick action.
+- Press <Kbd>Mod+K</Kbd> and type the quick action's name. See [Command palette](/command-palette).
+
+Quick actions do nothing in Drafts, Scheduled, Spam and Trash.
+
+## Undo
+
+Press <Kbd>Z</Kbd> or click **Undo**. One Undo takes back everything the quick action changed, on every conversation, and only that: a conversation that was already starred stays starred.
+
+## With several accounts
+
+Folders and labels are found by their names, in each conversation's own account. So one quick action works in every account that has them.
+
+If an account has no folder or label with that name, Nimbra leaves its conversations as they were and says so. It never makes a folder or label for you.
+
+## Change or delete one
+
+**Settings › Shortcuts › Quick actions** lists them, each with its steps and its key. Click **Edit** to change one, or **Delete** to remove it.
+
+If you rename or delete a folder or label a quick action uses, edit the quick action and choose it again. Its page says "No account has this now", with the name.
+
+## Backups and new computers
+
+Quick actions are kept on this computer. A [settings backup](/backup) carries them.
+
+<Callout type="warning">
+Importing a backup that has quick actions replaces the ones you have. It doesn't add to them, as it does with filters and templates.
+</Callout>
+
+<Accordion title="What is the difference between a quick action and a filter?">
+
+You run a quick action yourself, on the conversations you choose. A [filter](/filters) runs by itself on new mail that matches.
+
+</Accordion>
+
+## Related
+
+<Columns cols={2}>
+<Card title="Change shortcuts and presets" icon="settings-2" href="/custom-shortcuts">
+    Give any other action your own key.
+</Card>
+<Card title="Filters" icon="funnel" href="/filters">
+    Sort new mail by itself, as it arrives.
+</Card>
+</Columns>

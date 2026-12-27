@@ -1,7 +1,7 @@
 ---
 title: "Backup and new iPhones"
 description: "Export your Nimbra settings to a file, import them on another iPhone or iPad, and what moving to a new iPhone involves."
-date: "2026-12-25"
+date: "2026-12-27"
 category: "Settings"
 categoryOrder: 3
 order: 4
@@ -22,7 +22,7 @@ Nimbra keeps your mail and sign-ins on the iPhone and leaves them out of iCloud 
 | Your accounts and how to connect to them | Sign-ins with Google and Microsoft |
 | Each account's name, color, addresses, signatures and their pictures | Your mail |
 | Each account's inbox categories, folders (**Mailbox behaviors**), shared mailboxes and **Mute notifications** | OpenPGP keys and S/MIME certificates |
-| Label colors | **Always Bcc** addresses, and which accounts are turned off |
+| Label colors, and each account's [filters](/ios/filters) | **Always Bcc** addresses, and which accounts are turned off |
 | Your [Spaces](/ios/spaces) | Snoozes, reminders and blocked senders |
 | This iPhone's own settings (see below) | The **Apple Contacts** switch |
 
@@ -74,7 +74,7 @@ Nimbra shows **Replace your settings?** with what the file will do:
 - **ADDED, SIGNED OUT**: accounts from the file that aren't on the iPhone yet. Nimbra adds them, and you sign in to each one afterwards.
 - **NOT ON THIS IPHONE**: accounts the file can't add by itself. Add them yourself, then import again to bring back their signatures.
 
-If the file has Spaces, Nimbra says they replace yours.
+If the file has Spaces, Nimbra says they replace yours. If it has [filters](/ios/filters), they are added to the ones you have. Nimbra says how many, and how many of them move mail to Trash.
 
 </Step>
 <Step title="Tap Replace">
@@ -93,7 +93,7 @@ Nimbra checks every value in a file before using it, and passes over anything it
 
 ### Backups from a Mac or Android phone
 
-You can import a backup made by Nimbra on a Mac or an Android phone, and the other way round. Your accounts, signatures, addresses, label colors, Spaces, shared preferences and which accounts are muted come across. The iPhone's own settings listed above are kept in the file for the iPhone, so importing a backup from a Mac or Android phone leaves them as they are.
+You can import a backup made by Nimbra on a Mac or an Android phone, and the other way round. Your accounts, signatures, addresses, label colors, filters, Spaces, shared preferences and which accounts are muted come across. The iPhone's own settings listed above are kept in the file for the iPhone, so importing a backup from a Mac or Android phone leaves them as they are.
 
 ## Move to a new iPhone
 

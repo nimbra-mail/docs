@@ -1,7 +1,7 @@
 ---
 title: "Backup and new phones"
 description: "Export your Nimbra settings to a file, import them on another phone, and what moving to a new phone involves."
-date: "2026-12-25"
+date: "2026-12-27"
 category: "Settings"
 categoryOrder: 3
 order: 4
@@ -22,8 +22,8 @@ Nimbra keeps your mail and sign-ins on the phone and leaves them out of Google's
 | Your accounts and how to connect to them | Sign-ins with Google and Microsoft |
 | Each account's name, color, addresses, signatures and their pictures | Your mail |
 | Each account's inbox categories, folders (**Mailbox behaviors**), shared mailboxes and **Mute notifications** | OpenPGP keys and S/MIME certificates |
-| Label colors | **Always Bcc** addresses, and which accounts are turned off |
-| Your [Spaces](/android/spaces) | Snoozes, blocked senders, suggestions and pictures kept on the phone |
+| Label colors, and each account's [filters](/android/filters) | **Always Bcc** addresses, and which accounts are turned off |
+| Your [Spaces](/android/spaces) and [templates](/android/templates) | Snoozes, blocked senders, [Gatekeeper](/android/gatekeeper) and its answers, suggestions and pictures kept on the phone |
 
 Your keys and certificates stay out too. Before you move, save your OpenPGP key with **Back up secret key**, and keep the `.p12` or `.pfx` file of your certificate, to import them on the new phone. See [Signing and encryption](/android/signing-and-encryption).
 
@@ -69,7 +69,7 @@ The file isn't encrypted. It has no passwords, secret keys or mail, but it does 
   - **ADDED, SIGNED OUT**: accounts from the file that aren't on the phone yet. Nimbra adds them, and you sign in to each one afterwards.
   - **NOT ON THIS PHONE**: accounts the file can't add by itself. Add them yourself, then import again to bring back their signatures.
 
-  If the file has Spaces, Nimbra says they replace yours.
+  If the file has Spaces, Nimbra says they replace yours. Its [filters](/android/filters) and [templates](/android/templates) are added to the ones you have. Nimbra says how many, and how many of the filters move mail to Trash.
 
 </Step>
 <Step title="Tap Replace">
@@ -117,6 +117,6 @@ You can import a backup made by Nimbra on a Mac or iPhone, and the other way rou
 
 <Callout type="info">
 
-Android's own backup and phone-to-phone transfer skip Nimbra on purpose: nothing of Nimbra's goes into your Google backup or moves to a new phone that way. Snoozes, reminders and blocked senders are kept on the old phone only. A message scheduled with Send later is sent by the phone that scheduled it, so keep the old phone on until it has gone, or send it now.
+Android's own backup and phone-to-phone transfer skip Nimbra on purpose: nothing of Nimbra's goes into your Google backup or moves to a new phone that way. Snoozes, reminders, blocked senders and Gatekeeper's answers are kept on the old phone only. A message scheduled with Send later is sent by the phone that scheduled it, so keep the old phone on until it has gone, or send it now.
 
 </Callout>

@@ -1,7 +1,7 @@
 ---
 title: "Notifications"
 description: "Choose which new mail notifies you, set up and test notifications, and control the badge and the menu bar or tray icon."
-date: "2026-12-21"
+date: "2026-12-27"
 category: "Accounts and sync"
 categoryOrder: 2
 order: 3
@@ -106,6 +106,16 @@ Click a notification to open the conversation in Nimbra. Its buttons act without
 | **Delete** | Moves it to the trash. |
 
 If the account isn't connected yet, the button waits up to two minutes for it, then tells you it couldn't do it.
+
+### Verification codes
+
+When a new email has a code to sign in or confirm something, its notification shows the code with a **Copy code** button. Click it to copy the code without leaving the app you're in. This button is always there, whichever buttons you chose in Settings.
+
+Nimbra leaves the code out when the email fails its sender check. Which numbers count as a code is in [Attachments, invitations and codes](/attachments#verification-codes).
+
+<Callout type="note">
+On Linux, the button needs a desktop that lets apps copy in the background: GNOME, KDE Plasma, Hyprland, Sway, niri, or any X11 session. On others, the notification shows the code without the button.
+</Callout>
 
 ### How notifications look on each system
 

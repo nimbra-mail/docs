@@ -1,7 +1,7 @@
 ---
 title: "Labels and folders"
 description: "Add labels, move mail to folders, and make, nest, color and delete them, on Gmail, IMAP, Microsoft, JMAP and Proton."
-date: "2026-12-21"
+date: "2026-12-27"
 category: "Organise"
 categoryOrder: 4
 order: 2
@@ -20,7 +20,7 @@ The words matter, because they behave differently. A **label** goes on a convers
 | Gmail (signed in with Google, or added with an app password) | **LABELS** | Gmail labels. Mail can carry several labels and stay in the inbox. Signed in with Google, they have Gmail's colors. | Removes the label from Gmail. The mail it was on stays where it is. |
 | IMAP (your own servers, iCloud, Yahoo and others) | **FOLDERS**, plus **TAGS** on servers that keep tags | Folders on your server. Moving a message puts it in that folder. Tags, where the server keeps them, mark messages without moving them. | A folder is deleted **with the mail in it**. A tag is removed from the messages, which stay where they are. |
 | Microsoft (Outlook.com, Microsoft 365) | **FOLDERS**, and **SHARED** for shared mailboxes | Outlook folders. Shared mailboxes you have Full Access to appear under SHARED with their own folders. | The folder is deleted **with the mail in it**. |
-| JMAP (Fastmail and others) | **LABELS** | Labels kept on your mail server. | Removes the label. The mail it was on stays. |
+| JMAP (Fastmail and others) | **LABELS** | Labels kept on your mail server. | Removes the label from your mail server. Mail that is only in it moves to Done, and the rest stays where it is. |
 | Proton Mail (through Proton Mail Bridge) | **FOLDERS** and **LABELS**, apart | Proton's folders and Proton's labels, shown without Bridge's `Folders/` and `Labels/` prefixes. A message is in one folder at most and can have any number of labels. | A folder is removed from Proton Mail, and its mail stays in All Mail. A label is removed, and its mail stays where it is. |
 
 <Callout type="warning">
@@ -46,7 +46,7 @@ Both also sit in a conversation's right-click menu in the list (**Add a label �
 
 ### The label picker
 
-**Add a label** opens a list of the account's labels with a **Search** field at the top. Type a few letters to narrow it down, and pick one. <Kbd>Right</Kbd> shows the labels nested inside the one you're on, and <Kbd>Left</Kbd> folds them again. If nothing matches, **Create new…** makes a label with the name you typed.
+**Add a label** opens a list of the account's labels with a **Search** field at the top. Type a few letters to narrow it down, and pick one. The labels the conversation has are ticked: pick a ticked one to take it off. With several conversations picked, a dash marks a label only some of them have. The list stays open so you can set several, and <Kbd>Esc</Kbd> closes it. <Kbd>Right</Kbd> shows the labels nested inside the one you're on, and <Kbd>Left</Kbd> folds them again. If nothing matches, **Create new…** makes a label with the name you typed.
 
 ### Move to
 

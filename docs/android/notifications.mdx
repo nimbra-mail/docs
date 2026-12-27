@@ -1,7 +1,7 @@
 ---
 title: "Notifications and background checks"
 description: "Push, how Nimbra for Android checks for mail while open and in the background, its notifications and buttons, snooze returns and the badge."
-date: "2026-12-25"
+date: "2026-12-27"
 category: "Settings"
 categoryOrder: 3
 categoryIcon: "settings"
@@ -57,7 +57,7 @@ The wake-up signal goes from Google or Microsoft through Nimbra's push server an
 
 With or without push, while Nimbra is closed Android runs a background check for it at most every 15 minutes, and only with a network connection. Each check:
 
-- Looks for new mail and sends notifications.
+- Looks for new mail, runs your [filters](/android/filters) and sends notifications.
 - Brings back conversations whose snooze is over.
 - Sends what's waiting: scheduled messages and messages you sent offline.
 - Removes notifications for mail you've read elsewhere.
@@ -86,7 +86,8 @@ Each new conversation gets its own notification with the sender, the subject and
 - Once you've read a conversation encrypted for you, its notifications say only **Encrypted message**.
 - You're notified once per conversation, never twice for the same one.
 - When many arrive at once, the extra ones are summed up as, for example, **4 more new messages**.
-- Mail from [blocked senders](/android/blocking) never notifies.
+- Mail from [blocked senders](/android/blocking) never notifies, and neither does mail that waits in [Gatekeeper](/android/gatekeeper).
+- Mail your [filters](/android/filters) mark as read, move or take out of the inbox doesn't notify.
 - A notification goes away by itself when you read the conversation, in Nimbra or on another device.
 
 Tap a notification to open the conversation (Nimbra switches to its Space if needed).
@@ -116,7 +117,7 @@ Open **Settings › Notifications**. The Settings home page shows **On** or **Of
 | Setting | Default | What it does |
 |---|---|---|
 | **Notify me about new mail** | On | Turns new-mail notifications on or off |
-| **Notify about** | **Inbox** | **Inbox**, or **All folders**: also mail your filters put in your own folders and labels. Never Spam, Trash or Sent. |
+| **Notify about** | **Inbox** | **Inbox**, or **All folders**: also new mail in your own folders and labels, such as mail your provider's filters put there. Never Spam, Trash or Sent. |
 | **Play a sound** | On | Off posts notifications silently |
 | **Notification sound** | **Nimbra Chime (Default)** | See [Sound and importance](#sound-and-importance) |
 | **Badge app icon** | On | Lets the launcher show a count on Nimbra's icon |

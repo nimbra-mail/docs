@@ -1,7 +1,7 @@
 ---
 title: "Nimbra for Android"
 description: "Get started with Nimbra on Android: add your accounts, read and write mail, use swipes, snooze and Spaces, and see how it differs from the desktop app."
-date: "2026-12-25"
+date: "2026-12-27"
 section: "Android"
 sectionOrder: 3
 category: "Get started"
@@ -38,6 +38,7 @@ Nimbra works on phones, tablets and foldables. On a wide screen it shows the lis
 
 - **Every account in one Inbox.** All inboxes merges your accounts, or you can show one at a time. Inbox categories keep newsletters and notifications apart from people's mail.
 - **Done, Snooze and reminders.** Mark a conversation done, put it away until later, or have it come back only if nobody replies.
+- **Filters, templates and Gatekeeper.** Sort new mail as it arrives, reuse the messages you write often, and decide who can reach your inbox for the first time.
 - **Spaces.** Group accounts into Spaces such as Work and Personal, and see one at a time.
 - **Private by default.** Mail and sign-ins are encrypted on the phone with keys sealed by the Android Keystore. Mail is shown with no scripts, and nothing goes into Google's backups.
 - **Signed and encrypted mail.** Sign and encrypt with OpenPGP or S/MIME, and read mail encrypted for you.
@@ -50,7 +51,7 @@ Nimbra works on phones, tablets and foldables. On a wide screen it shows the lis
     Gmail with an app password, Microsoft, iCloud, Fastmail and any IMAP or JMAP address.
 </Card>
 <Card title="Getting around" icon="compass" href="/android/getting-around">
-    The tab bar, back gestures, tablets and foldables.
+    The bar at the bottom, back gestures, tablets and foldables.
 </Card>
 <Card title="Inbox, swipes and selecting" icon="inbox" href="/android/inbox">
     All inboxes, inbox categories, swipes and acting on many conversations.
@@ -71,10 +72,19 @@ Nimbra works on phones, tablets and foldables. On a wide screen it shows the lis
     Keep work and life apart.
 </Card>
 <Card title="Search" icon="search" href="/android/search">
-    Find mail by words, people, attachments and more.
+    Find mail in one account or all of them, by words, people and more.
 </Card>
 <Card title="Blocking senders" icon="ban" href="/android/blocking">
     Send someone's mail straight to the Blocked label.
+</Card>
+<Card title="Filters" icon="funnel" href="/android/filters">
+    Sort new mail as it arrives.
+</Card>
+<Card title="Gatekeeper" icon="eye" href="/android/gatekeeper">
+    Decide who can reach your inbox for the first time.
+</Card>
+<Card title="Templates" icon="file-text" href="/android/templates">
+    Save a message you write often, and use it again.
 </Card>
 <Card title="Signing and encryption" icon="key-round" href="/android/signing-and-encryption">
     OpenPGP keys, S/MIME certificates, and the seals on mail.
@@ -113,6 +123,7 @@ Nimbra on Android shares its mail engine with the iPhone and desktop apps, so ac
 |---|---|---|
 | New mail while Nimbra is closed | Push for Microsoft, and Gmail signed in with Google, in a build that has it set up. Otherwise a background check at most every 15 minutes, when Android allows. See [Push](/android/notifications#push). | Push for Microsoft, and Gmail signed in with Google; background checks for the rest |
 | Contacts | All of the phone's contacts, or none | All, or only the contacts you choose |
+| [Templates](/android/templates) and [Gatekeeper](/android/gatekeeper) | Yes | Not yet |
 | Calendar invitations | **Add to Calendar** opens your calendar app's new event, filled in | Added from Nimbra's own sheet |
 
 On a hardware keyboard, Android has the main mail shortcuts, with the conversation keys on tablets only (see [Keyboard, accessibility and languages](/android/accessibility)). The desktop app has the full set, and lets you change them.

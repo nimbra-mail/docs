@@ -1,7 +1,7 @@
 ---
 title: "Mailboxes, labels and folders"
-description: "The Mailboxes tab: accounts, inbox categories, every mailbox, labels and folders, Move to, and emptying Trash and Spam."
-date: "2026-12-25"
+description: "The Mailboxes tab: accounts, inbox categories, every mailbox, labels and folders, scheduled messages, Move to, and emptying Trash and Spam."
+date: "2026-12-27"
 category: "Mail"
 categoryOrder: 2
 order: 5
@@ -24,13 +24,12 @@ Then, from top to bottom:
 | Section | What it lists |
 |---|---|
 | **ACCOUNTS** | **All inboxes** with its unread total, then each account with its picture, name or nickname, address, color and unread count. With Spaces, the title adds the Space's name. |
-| **SPLIT INBOX** or **INBOX CATEGORIES** | The account's [inbox categories](/ios/inbox#inbox-categories) with their counts: Gmail's own (**Primary**, **Updates**, **Promotions**), or the ones you chose. Accounts without categories don't have it. |
+| **INBOX CATEGORIES** | The account's [inbox categories](/ios/inbox#inbox-categories) with their counts, once you turn them on. |
 | **MAILBOX** | The account's mailboxes. |
 | **LABELS** or **FOLDERS** | The account's labels (Gmail, JMAP) or folders (IMAP, Microsoft). |
 | **SHARED** | Microsoft 365: each [shared mailbox](#shared-mailboxes) with its folders. |
-| Space switcher | At the bottom. See [Spaces](/ios/spaces). |
 
-Pull down to check mail.
+Pull down to check mail. With [Spaces](/ios/spaces), swipe sideways for the next or previous one. On iPhone you also switch from the bar at the bottom; on iPad, your Spaces are at the bottom of the sidebar.
 
 ### Putting accounts in order
 
@@ -44,11 +43,18 @@ Each account lists the mailboxes it has, from:
 
 - **Done** is where conversations go when you mark them done (Gmail's archive).
 - **Snoozed** and **Reminders** are Nimbra's own. See [Snooze and reminders](/ios/snooze-and-reminders).
+- **Scheduled** joins them, after Snoozed, while messages wait to be sent. See [Scheduled](#scheduled).
 - Counts show on mailboxes where they help. Spam shows its unread count; Trash, Sent and All Mail show none.
 
 ### Every account at once
 
-With **All inboxes** chosen, the section is **MAILBOX · EVERY ACCOUNT** and its mailboxes merge every account: **Starred**, **Important** (when you have Gmail), **Snoozed**, **Reminders**, **Drafts**, **Sent**, **Spam** and **Trash**. Their subtitle is "All accounts".
+With **All inboxes** chosen, the section is **MAILBOX · EVERY ACCOUNT** and its mailboxes merge every account: **Starred**, **Important** (when you have Gmail), **Snoozed**, **Reminders**, **Drafts**, **Sent**, **Spam** and **Trash**. **Scheduled** is there too while any account has a message waiting. Their subtitle is "All accounts".
+
+### Scheduled
+
+**Scheduled** lists the messages you set to [send later](/ios/compose#send-later), soonest first, with who each is to and when it goes. It shows only while something waits, for one account or, with **All inboxes** chosen, for every account in the Space.
+
+Tap a message to open it in Compose. Touch and hold it to send it now, change its time or cancel it. See [Change or cancel a scheduled message](/ios/compose#change-or-cancel-a-scheduled-message).
 
 ### Shared mailboxes
 
@@ -121,7 +127,7 @@ Nimbra asks first: "The label is removed from Gmail. The mail it was on stays wh
 
 ### Delete forever
 
-Inside Trash, **Delete forever** removes a conversation from the server for good. Nimbra asks first: "It is deleted from the server for good. This can't be undone."
+Inside Trash, **Delete forever** removes a conversation from the server for good. Nimbra asks first: "It is deleted from the server for good. This can't be undone." Only its messages in Trash are deleted. Others in the same conversation, such as one in your inbox or your reply in Sent, stay where they are.
 
 ### Empty Trash and Empty Spam
 

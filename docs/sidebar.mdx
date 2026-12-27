@@ -1,7 +1,7 @@
 ---
 title: "The sidebar"
 description: "Find your mailboxes, labels and folders in the sidebar, and arrange, hide and resize it the way you like."
-date: "2026-12-21"
+date: "2026-12-27"
 category: "Reading"
 categoryOrder: 3
 order: 1
@@ -30,7 +30,7 @@ From top to bottom, the sidebar holds:
 | --- | --- | --- |
 | **INBOX CATEGORIES** | **Inbox**, **People**, **Notifications** and **Newsletters**, or **Inbox**, **Important** and **Other**, each with its unread count | Accounts with [inbox categories](#inbox-categories) turned on |
 | **ACCOUNTS** | **All inboxes**, then a row for each account that opens its inbox | Shown when you have two or more accounts |
-| **MAILBOX** | **Starred**, **Important**, **Snoozed**, **Scheduled**, **Reminders**, **Drafts**, **Sent**, **Done**, **All Mail**, **Spam**, **Trash** | Every account |
+| **MAILBOX** | **Starred**, **Important**, **Snoozed**, **Scheduled**, **Reminders**, **Drafts**, **Sent**, **Done**, **Files**, **All Mail**, **Spam**, **Trash** | Every account |
 | **LABELS** | Your labels | Gmail (however it signs in) and JMAP accounts (such as Fastmail) |
 | **FOLDERS** | Your folders | IMAP and Microsoft accounts |
 | **TAGS** | Tags kept on your messages beside their folders | IMAP servers that keep tags |
@@ -41,6 +41,7 @@ A few details depend on the account:
 - **Important** under MAILBOX is Gmail's own, so only Gmail accounts signed in with Google show it.
 - An account without inbox categories has its **Inbox** as the first row of MAILBOX.
 - **Scheduled** appears under Snoozed only while a message is waiting to be sent later. See [Sending, Undo send and Send later](/sending).
+- **Files** lists every file in the mail kept on your computer, sent and received. See [Files](/files).
 - **Gatekeeper** appears under Inbox only while mail from someone you don't know waits for your answer, with the number of people waiting. See [Gatekeeper](/gatekeeper).
 - Proton Mail Bridge accounts show their folders and labels as separate sections, without Bridge's `Folders/` and `Labels/` prefixes.
 
@@ -74,6 +75,8 @@ Open the account's page in **Settings › Accounts** (its pencil) and choose **I
 ### All inboxes
 
 With two or more accounts, **All inboxes** shows every account's inbox in one list, newest first. While it is open, the sidebar merges the mailboxes of all your accounts: **Sent** shows sent mail from every account, and labels with the same name across accounts appear once. There are no inbox categories and no per-account Inbox in this view. If you use Spaces, All inboxes covers the accounts of the open Space.
+
+With **Account colors** on (**Settings › Appearance**), a ring around each account's picture under ACCOUNTS shows the color of its emails' bar in the list.
 
 Click an account's row under ACCOUNTS to see only that account, with its own inbox categories, labels and folders.
 
@@ -205,6 +208,7 @@ You can also drag conversations from the list onto a mailbox, label or folder to
 | Right-click on | Menu |
 | --- | --- |
 | A mailbox | **Hide from sidebar** or **Show in sidebar**, **Move up** and **Move down**, and the section's **Reset … order** |
+| An account | **Color**, to change its color, and **Edit account** |
 | Trash or Spam | The same, plus **Empty trash…** or **Empty spam…**, which deletes everything in it for good after you confirm. See [Done, Trash, Spam and Undo](/done-trash-spam). |
 | A label, folder or tag | **Edit…**, **New label inside…** or **New folder inside…**, **Move up** and **Move down**, and **Delete label…**, **Delete folder…** or **Delete tag…**. See [Labels and folders](/labels-and-folders). |
 | The "N hidden" row | **Show** a mailbox, **Show all**, **Sidebar settings…** |

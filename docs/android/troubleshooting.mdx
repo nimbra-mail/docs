@@ -1,7 +1,7 @@
 ---
 title: "Troubleshooting"
 description: "Fixes for sign-in, sync, notifications, sending and other problems in Nimbra for Android."
-date: "2026-12-25"
+date: "2026-12-27"
 category: "Settings"
 categoryOrder: 3
 order: 8
@@ -110,7 +110,25 @@ Nimbra's keys are sealed by the Android Keystore, which opens them only after th
 
 <Accordion title="Nimbra takes a lot of space on my phone">
 
-Each account's page in Settings shows how much it takes under **STORAGE**. **Clear this account's mail** frees it; the mail stays on the server and downloads again as you need it. **Settings › Privacy & Security › Clear mail kept on this phone** does it for every account.
+Each account's page in Settings shows how much it takes under **STORAGE**. **Clear this account's mail** frees it; the mail stays on the server and downloads again as you need it. **Settings › Privacy & Security › Clear mail kept on this phone** does it for every account. Both also delete blocked senders and address suggestions, and keep your snoozes, reminders and messages waiting to be sent.
+
+</Accordion>
+
+<Accordion title="Mail from someone new isn't in my inbox">
+
+With [Gatekeeper](/android/gatekeeper) on, the first mail from someone you don't know waits for your answer. Tap the **Gatekeeper** line at the top of the inbox, then **Accept**.
+
+</Accordion>
+
+<Accordion title="My inbox has no categories any more">
+
+Inbox categories are off until you choose them, on Gmail too. Turn them on in **Settings**, on the account's page, under **Inbox categories**. See [Inbox categories](/android/inbox#inbox-categories).
+
+</Accordion>
+
+<Accordion title="A filter didn't sort a message">
+
+Filters run on your phone, when Nimbra checks for mail. Open Nimbra so it can catch up. See [Filters](/android/filters#change-or-delete-a-filter).
 
 </Accordion>
 
@@ -124,9 +142,9 @@ Check, in order:
 
 1. **Settings › Notifications › Notify me about new mail** is on.
 2. The account's switch under **FROM** is on, and its [Space](/android/spaces#change-a-space) isn't muted.
-3. **Notify about** is set the way you expect: **Inbox** doesn't notify for mail your filters move into folders or labels. An account set to **Notify only for important mail** stays quiet about the rest.
+3. **Notify about** is set the way you expect: **Inbox** doesn't notify for mail in your own folders. Mail your [filters](/android/filters) mark as read, move or take out of the inbox doesn't notify either. An account set to **Notify only for important mail** stays quiet about the rest.
 4. Android allows Nimbra's notifications: Android **Settings › Apps › Nimbra › Notifications**, including the **New mail** channel.
-5. The sender isn't [blocked](/android/blocking).
+5. The sender isn't [blocked](/android/blocking), or waiting in [Gatekeeper](/android/gatekeeper).
 
 </Accordion>
 
@@ -159,6 +177,12 @@ That's on purpose: **Done**, **Mark as read** and **Delete** work only once the 
 <Accordion title="A scheduled message went out late">
 
 Send later is done by your phone, not a server. If Android delayed Nimbra's background work, the message goes as soon as Nimbra can run. Opening Nimbra sends anything due. See [Writing and sending](/android/compose#send-later).
+
+</Accordion>
+
+<Accordion title="A scheduled message is no longer in Drafts">
+
+Its draft was deleted or sent from another device, so there's nothing left to send. Look in **Sent** to see if it went out.
 
 </Accordion>
 

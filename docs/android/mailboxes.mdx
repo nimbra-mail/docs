@@ -1,7 +1,7 @@
 ---
 title: "Mailboxes, labels and folders"
-description: "The Mailboxes tab, every mailbox, labels and folders, Move to, and emptying Trash and Spam on Android."
-date: "2026-12-25"
+description: "The Mailboxes tab, every mailbox, scheduled messages, labels and folders, Move to, and emptying Trash and Spam on Android."
+date: "2026-12-27"
 category: "Mail"
 categoryOrder: 2
 order: 5
@@ -24,16 +24,20 @@ Tap an account to choose it: the rest of the tab shows its mailboxes, and the In
 
 With two or more accounts, **Edit** puts them in order: drag the handles, then tap **Done**. **Drag an account to change its place here, in All inboxes and in Compose.**
 
+### Templates
+
+**Templates**, under the accounts, holds the messages you saved to use again. Every account uses them. See [Templates](/android/templates).
+
 ### Mailboxes for every account
 
-With **All inboxes** chosen, **MAILBOX · EVERY ACCOUNT** lists merged mailboxes across the accounts of the Space: **Starred**, **Important**, **Snoozed**, **Reminders**, **Drafts**, **Sent**, **Spam** and **Trash**.
+With **All inboxes** chosen, **MAILBOX · EVERY ACCOUNT** lists merged mailboxes across the accounts of the Space: **Starred**, **Important**, **Snoozed**, **Reminders**, **Drafts**, **Sent**, **Spam** and **Trash**. [Scheduled](#scheduled) joins them, after Snoozed, while a message waits to be sent.
 
 ### One account's mailboxes
 
 With an account chosen, you see:
 
-- **SPLIT INBOX** or **INBOX CATEGORIES**: the account's [inbox categories](/android/inbox#inbox-categories), either Gmail's own (**Primary**, **Updates**, **Promotions**) or the ones you chose. Accounts without categories don't have it.
-- **MAILBOX**: the Inbox and the account's standard mailboxes, such as **Starred**, **Important**, **Snoozed**, **Reminders**, **Drafts**, **Sent**, **Done**, **All Mail**, **Spam** and **Trash**, as the provider has them.
+- **INBOX CATEGORIES**: the account's [inbox categories](/android/inbox#inbox-categories), once you turn them on.
+- **MAILBOX**: the Inbox and the account's standard mailboxes, such as **Starred**, **Important**, **Snoozed**, **Reminders**, **Drafts**, **Sent**, **Done**, **All Mail**, **Spam** and **Trash**, as the provider has them. **Scheduled** is there while a message waits to be sent.
 - **LABELS** (JMAP accounts, and Gmail signed in with Google) or **FOLDERS** (IMAP and Microsoft accounts, and Gmail with an app password): your own.
 - **SHARED** (Microsoft 365): each [shared mailbox](#shared-mailboxes) with its folders.
 
@@ -43,10 +47,17 @@ With an account chosen, you see:
 |---|---|
 | Most mailboxes | Unread conversations |
 | **Drafts** | All drafts |
+| **Scheduled** | All messages waiting to be sent |
 | **Spam** | Unread conversations |
 | **Trash**, **Sent**, **All Mail** | No number |
 
-Pull down on Mailboxes to check for mail. With two or more Spaces, swipe sideways to switch Space.
+Pull down on Mailboxes to check for mail. With two or more [Spaces](/android/spaces), swipe sideways to switch Space.
+
+### Scheduled
+
+**Scheduled** lists the messages you set to [send later](/android/compose#send-later), soonest first, with who each is to and when it goes. It shows only while something waits, for one account or, with **All inboxes** chosen, for every account in the Space.
+
+Tap a message to open it in Compose. Touch and hold it to send it now, change its time or cancel it. See [Change or cancel a scheduled message](/android/compose#change-or-cancel-a-scheduled-message).
 
 ### Shared mailboxes
 

@@ -1,0 +1,133 @@
+---
+title: "Filters"
+description: "Sort new mail as it arrives on Android: skip the inbox, mark it read, star it, label it, move it to a folder or to Trash."
+date: "2026-12-27"
+category: "Mail"
+categoryOrder: 2
+order: 10
+navIcon: "funnel"
+---
+
+# Filters
+
+A filter sorts an account's new mail as it arrives. You say what mail to match and what to do with it, such as moving receipts to a folder or keeping delivery updates out of your inbox. Filters work on every kind of account, and each account has its own.
+
+<Callout type="info">
+
+Filters are kept on this phone and run whenever Nimbra checks for mail. Mail that arrives while Nimbra is closed may be sorted by a background check, and otherwise the next time you open it. They are not the filters Gmail or another provider keeps on its own site.
+
+</Callout>
+
+## Make a filter
+
+<Steps>
+<Step title="Start one">
+
+  Do either of these:
+
+  - Open a conversation, tap **More** and choose **Filter messages like this**. The filter starts with the sender of its latest message from someone else.
+  - Go to **Settings › Filters** and tap **New filter**. With several accounts, tap it under the account the filter is for. A filter's account can't be changed later.
+
+</Step>
+<Step title="Say what to match">
+
+  Fill in one or more lines under **When new mail matches**. Nimbra shows how many messages you already have match. See [What a filter can match](#what-a-filter-can-match).
+
+</Step>
+<Step title="Say what to do">
+
+  Turn on one or more choices under **Do this**. See [What a filter can do](#what-a-filter-can-do).
+
+</Step>
+<Step title="Create it">
+
+  To sort the mail you already have too, turn on **Apply to** the existing messages. Then tap **Create filter**.
+
+</Step>
+</Steps>
+
+**Filter messages like this** isn't offered in a [shared mailbox](/android/mailboxes#shared-mailboxes).
+
+## What a filter can match
+
+| Line | Matches |
+|---|---|
+| **From** | The sender's name, address or domain |
+| **To** | Who the message is to |
+| **Subject** | Words in the subject |
+| **Has the words** | Words in the message |
+| **Doesn't have** | Words the message must not have |
+| **Has an attachment** | Only messages with a file |
+
+Tap the name of a line to add it, and its **✕** to take it away. A line can hold several values: finish each with Return or a comma, or tap **+** to add another. Tap a value to remove it.
+
+- Between the values of a line it says **or**: one of them is enough.
+- Between lines it says **and**: a message must match every line.
+
+From a conversation, Nimbra offers shortcuts. Under **From**, tap **Anyone at** the sender's domain to match everyone who writes from there. Under **Subject**, tap the words that matter: **Tap a word to only match mail with it in the subject.**
+
+Under the lines, Nimbra says how many existing messages match. Tap the number to see the newest ones and check that the filter finds what you mean.
+
+A filter needs something mail must have, so **Doesn't have** isn't enough on its own. Search words that only Gmail knows, such as `category:promotions`, can't be used in a filter.
+
+## What a filter can do
+
+| Choice | What it does |
+|---|---|
+| **Skip the inbox** | Moves the message to Done |
+| **Mark as read** | Marks it read |
+| **Star it** | Stars it |
+| **Apply labels** | Adds one or more labels. For accounts with labels: Gmail signed in with Google, and JMAP |
+| **Move to folder** | Moves it to one folder, out of the inbox. For accounts with folders: Microsoft, IMAP, and Gmail with an app password |
+| **Move to Trash** | Moves it to Trash. This wins over the other choices |
+
+Mail that a filter marks as read, moves or takes out of the inbox doesn't notify you.
+
+## How filters run
+
+- A filter looks at each new message on its own and changes only that message, never the rest of its conversation.
+- It sorts mail from other people that reaches your inbox after you made the filter. It never sorts your own mail.
+- Each message is sorted once. If you move it back to the inbox, it stays there.
+- Every filter that matches applies. If two would move a message to different folders, the first one in the list does.
+- [Blocked senders](/android/blocking) go first. Mail that waits in [Gatekeeper](/android/gatekeeper) is sorted once you accept its sender.
+
+### Apply to existing messages
+
+This does the filter's work once, when you save it, on the messages that match now. It changes only those messages, not the rest of their conversations, and leaves out everything you wrote yourself. Mail in Trash and Spam is left alone. When it's finished, Nimbra says how many messages it was done to.
+
+<Callout type="warning">
+
+Look at the number of matches before you use this with **Move to Trash**. There is no **Undo** for it, though you can bring messages back from Trash yourself.
+
+</Callout>
+
+## Change or delete a filter
+
+**Settings › Filters** lists your filters by account, each with what it matches and what it does.
+
+- **Tap** a filter to change it, then tap **Save**.
+- **Swipe** it, or tap **Delete** at the bottom of its page, to delete it. A toast offers **Undo** for a few seconds. Mail the filter already sorted stays where it is.
+
+If you delete or rename a label or folder that a filter uses, the filter says **That label or folder is gone. Edit the filter to pick another.** Until you do, it skips that step and still does the rest.
+
+An account keeps at most 200 filters.
+
+## Other devices and backups
+
+Each device has its own filters: one you make here isn't on your computer, and the other way round. A [settings backup](/android/backup) carries them. Importing one adds the filters an account doesn't have yet and keeps the ones it has.
+
+Removing an account deletes its filters from this phone, so export a backup first if you want to keep them. **Clear mail kept on this phone** leaves them alone.
+
+<Accordion title="Does Nimbra show or change my Gmail filters?">
+
+No. Filters you made in Gmail keep working on Gmail's side, before mail reaches Nimbra. To see or change them, use Gmail on the web.
+
+</Accordion>
+
+<Accordion title="Why wasn't a message sorted?">
+
+Check that Nimbra has been open since the message came. Then open the filter in **Settings › Filters** and see that it matches: every line has to. A filter leaves mail that came before you made it, unless you applied it to existing messages.
+
+</Accordion>
+
+On the desktop app, see [Filters](/filters).

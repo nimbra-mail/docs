@@ -1,7 +1,7 @@
 ---
 title: "Writing and sending"
 description: "Write, reply and forward on iPhone and iPad: recipients, From addresses, formatting, attachments, signatures, encryption, drafts, Undo send and Send later."
-date: "2026-12-25"
+date: "2026-12-27"
 category: "Mail"
 categoryOrder: 2
 order: 3
@@ -13,9 +13,9 @@ Compose opens as a sheet over your mail. Write, format, attach photos and files,
 
 ## Starting a message
 
-- **New message**: the round Compose button beside the tab bar on iPhone, or <Kbd>Cmd+N</Kbd> on an iPad keyboard.
+- **New message**: **Compose** in the bar at the bottom on iPhone, or <Kbd>Cmd+N</Kbd> on an iPad keyboard.
 - **Reply**, **Reply all**, **Forward** or **Forward as attachment** from a conversation (see [Reading mail](/ios/reading)).
-- A row in **Drafts** opens that draft.
+- A row in **Drafts** or **Scheduled** opens that message.
 - A `mailto:` link in mail you read, or an unsubscribe by mail.
 
 ## The fields
@@ -96,6 +96,7 @@ With **Done after reply or forward** on (off by default), sending a reply or for
 - Nimbra saves a draft by itself once you pause typing.
 - Swiping the sheet down saves it to Drafts.
 - Tapping **✕** on a new message with something in it asks **Save this draft?** with **Save draft**, **Delete draft** and **Keep writing**.
+- If you close a message while offline, Nimbra keeps it: "You're offline. Your draft is kept on this iPhone and saved to Drafts when you're back." **Undo** opens it again.
 
 If you change the same draft on another device, Nimbra tells you while you write. For example: "This draft was deleted from another device. Keep writing to save it as a new draft." or "This message was already sent from another device. Keep writing to save your changes as a new draft."
 
@@ -141,7 +142,7 @@ In the formatting bar, tap **Send later**. The sheet shows the message's subject
 </Step>
 <Step title="Done">
 
-Nimbra says "Scheduled for" the time you chose. The message waits in Drafts until then.
+Nimbra says "Scheduled for" the time you chose. The message waits in Drafts until then, and in [Scheduled](/ios/mailboxes#scheduled) in the Mailboxes tab.
 
 </Step>
 </Steps>
@@ -159,8 +160,26 @@ Nimbra sends it from this iPhone at that time, or as soon as iOS lets it run aft
 
 </Callout>
 
+### Change or cancel a scheduled message
+
+Open **Mailboxes › Scheduled** and touch and hold the message:
+
+| Item | What it does |
+|---|---|
+| **Send now** | Sends it right away. |
+| **Change time** | Opens the same choices again. Pick a time, or a date and time and **Reschedule**. |
+| **Cancel schedule** | Takes it off the schedule. It stays in Drafts. |
+
+To change what it says, tap it. Compose shows "This message is scheduled for" its time: your edits keep that time, and **Send** sends it now. It never goes out while you're writing it.
+
+If you remove a recipient, Nimbra takes the message off the schedule at once, so it can't go to them. It goes back at the same time once it's saved without them. If a message can't stay scheduled, because it has no recipients left or its time passed while you wrote, Nimbra says so and it stays in Drafts.
+
+### If a scheduled message doesn't go
+
 If the server never answered while a scheduled message was going out, Nimbra can't tell whether it was sent, and it doesn't try again by itself. The message stays in Drafts and Nimbra says so: "3 scheduled messages may already be sent: check Sent before sending them again. They are in Drafts." For one message, it names its subject. Look in Sent, and send it again only if it isn't there.
 
 A scheduled message that asks to be signed or encrypted is never sent without it. If it can't be protected when its time comes, it stays in Drafts. Nimbra tells you which message and why, and **Open** brings it back to Compose. While Nimbra is closed, a notification says so without the subject or who it's to.
+
+If its draft was deleted or sent from another device, Nimbra says the message "is no longer in Drafts: check Sent to see if it went out."
 
 On the desktop app, see [Writing a message](/compose) and [Sending, Undo send and Send later](/sending).

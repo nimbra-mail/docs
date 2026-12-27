@@ -1,7 +1,7 @@
 ---
 title: "Writing and sending"
 description: "Write, reply and forward on Android: addresses, formatting, attachments, signatures, encryption, drafts, Undo send, Send later and sending offline."
-date: "2026-12-25"
+date: "2026-12-27"
 category: "Mail"
 categoryOrder: 2
 order: 3
@@ -16,11 +16,12 @@ Compose is where you write new messages, replies and forwards. It saves as you t
 
 | To | Do this |
 |---|---|
-| Write a new message | Tap the round **Compose** button beside the tab bar, or press <Kbd>Ctrl+N</Kbd> on a hardware keyboard |
+| Write a new message | Tap **Compose** in the bar at the bottom, or press <Kbd>Ctrl+N</Kbd> on a hardware keyboard |
 | Reply | Tap **Reply** in a conversation's bar |
 | Reply to everyone | **More › Reply all** (on a tablet it's on the bar) |
 | Forward | Tap **Forward** in a conversation's bar |
 | Forward the message as a file | **More › Forward as attachment** |
+| Start from a template | Tap it in **Mailboxes › Templates**. See [Templates](/android/templates). |
 | Finish a draft | Tap it in the **Drafts** mailbox |
 | Write from an email link | Tap a `mailto:` link in a message or another app. See [Default mail app](/android/default-mail-app). |
 
@@ -62,6 +63,7 @@ A bar floats above the keyboard:
 | Button | What it does |
 |---|---|
 | **Attach** | **Photos** opens Android's photo picker (up to 10 at once). **Files** opens Android's file picker. |
+| **Templates** | Adds a message you saved, or saves this one. See [Templates](/android/templates). |
 | **Bold**, **Italic**, **Underline** | Formats the selected text |
 | **Bulleted list** | Starts or ends a list |
 | **Link** | Adds a link: **Paste or type a link. An address becomes a mail link.** Tap **Add**, or **Remove link** when you're in one. |
@@ -95,6 +97,7 @@ Nimbra saves the message to the account's **Drafts** as you write, a moment afte
 - **Back** (or the back gesture) closes Compose and keeps the draft.
 - **Close** (the X) on a new message asks **Save this draft?**: **Save draft**, **Delete draft** or **Keep writing**. A draft you opened from Drafts closes without asking.
 - Open a draft from the **Drafts** mailbox to carry on. Nimbra opens the latest copy from the server.
+- If you close a message while offline, Nimbra keeps it, encrypted: **You're offline. Your draft is kept on this phone and saved to Drafts when you're back.** **Undo** opens it again.
 
 While a draft is open, Nimbra checks now and then whether it was deleted or sent on another device. If so, it tells you: **This draft was deleted from another device. Keep writing to save it as a new draft.** or **This message was already sent from another device. Keep writing to save your changes as a new draft.**
 
@@ -142,7 +145,7 @@ Send later writes the message now and sends it at a time you pick.
 </Step>
 <Step title="Done">
 
-  Nimbra says **Scheduled for** and the time. The message waits in Drafts until then.
+  Nimbra says **Scheduled for** and the time. The message waits in Drafts until then, and in [Scheduled](/android/mailboxes#scheduled) on the Mailboxes tab.
 
 </Step>
 </Steps>
@@ -153,9 +156,27 @@ Send later writes the message now and sends it at a time you pick.
 
 </Callout>
 
+### Change or cancel a scheduled message
+
+Open **Mailboxes › Scheduled** and touch and hold the message:
+
+| Item | What it does |
+|---|---|
+| **Send now** | Sends it right away |
+| **Change time** | Opens the same choices again, to pick another time |
+| **Cancel schedule** | Takes it off the schedule. It stays in Drafts. |
+
+To change what it says, tap it. Compose shows **This message is scheduled for** its time: your edits keep that time, and **Send** sends it now. It never goes out while you're writing it.
+
+If you remove a recipient, Nimbra takes the message off the schedule at once, so it can't go to them. It goes back at the same time once it's saved without them. If a message can't stay scheduled, because it has no recipients left or its time passed while you wrote, Nimbra says so and it stays in Drafts.
+
+### If a scheduled message doesn't go
+
 If the server never answered while a scheduled message was going out, Nimbra can't tell whether it was sent, and it doesn't try again by itself. The message stays in Drafts and Nimbra says **A scheduled message may already be sent: check Sent before sending it again. It is in Drafts.** (or how many, when there are several). Look in Sent, and send it again only if it isn't there.
 
 A scheduled message that asks to be signed or encrypted is never sent without it. If it can't be protected when its time comes, it stays in Drafts, and Nimbra tells you which message and why. While Nimbra is closed, a notification says **A scheduled message was not sent**, without the subject or who it's to.
+
+If its draft was deleted or sent from another device, Nimbra says the message **is no longer in Drafts: check Sent to see if it went out.**
 
 ## Keyboard
 

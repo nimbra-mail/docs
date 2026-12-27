@@ -1,7 +1,7 @@
 ---
 title: "Settings reference"
 description: "Every setting in Nimbra on iPhone and iPad, what it does, and its default."
-date: "2026-12-25"
+date: "2026-12-27"
 category: "Settings"
 categoryOrder: 3
 order: 2
@@ -17,7 +17,7 @@ This page lists every screen in Nimbra's Settings, with what each setting does a
 |---|---|
 | **ACCOUNTS** | Each account (tap for its page) and **Add account**. |
 | **Spaces** | Your Spaces, with how many you have. See [Spaces](/ios/spaces). |
-| **MAIL** | **Check for mail**, **Notifications**, **Blocked senders**, **Keys**. |
+| **MAIL** | **Check for mail**, **Notifications**, **Filters**, **Blocked senders**, **Keys**. |
 | **COMPOSING** | **Send new messages from**, **Undo send**, **Quote in replies**, **Done after reply or forward**. |
 | **SWIPE ACTIONS** | **Swipe right**, **Swipe left**, **Full swipe left**. |
 | **BACKUP** | **Export…** and **Import…**. |
@@ -29,6 +29,7 @@ This page lists every screen in Nimbra's Settings, with what each setting does a
 |---|---|---|
 | **Check for mail** | **10 seconds**, **30 seconds**, **1 minute**, **5 minutes** | **30 seconds** |
 | **Notifications** | Opens notification settings. See [Notifications](/ios/notifications). | On |
+| **Filters** | Sort new mail as it arrives, with how many you have. See [Filters](/ios/filters). | None |
 | **Blocked senders** | Opens the blocked list. See [Blocking senders](/ios/blocking). | |
 | **Keys** | The OpenPGP keys of people you write to. See [Signing and encryption](/ios/signing-and-encryption#keys-of-people-you-write-to). | |
 
@@ -64,7 +65,7 @@ Tap an account in **ACCOUNTS**.
 | Picture | Tap to choose a picture from Photos (**Choose a picture**); **✕** removes it. It's kept on this iPhone and never sent. |
 | **SPACE** | The Space it belongs to (with Spaces). "Its mail shows only while this Space is open." |
 | **NAME** | A nickname, shown in Mailboxes and Settings instead of the domain. Never sent. |
-| **COLOR** | Tints what's selected in Mailboxes while this account is shown, and its bar with **Account colors**. |
+| **COLOR** | Tints what's selected in Mailboxes while this account is shown, and its bar with **Account colors**. An account you don't pick a color for gets one by itself. |
 | **AVATAR COLOR** | The color "behind your initials wherever there is no photo, on your mail too." |
 | **SIGNATURES** | The account's signatures, the default marked, and **New signature**. |
 | **Addresses** | Addresses you send from. See below. |
@@ -81,7 +82,7 @@ Tap an account in **ACCOUNTS**.
 
 - **Sign in again**: for Google and Microsoft, Nimbra opens the provider's page. For IMAP and JMAP, type the password or API token. Until then the account says "This account was signed out. Sign in again to keep getting mail."
 - **Show your Microsoft photo**: older Microsoft sign-ins offer **Sign in again** to show your Microsoft photo.
-- **Clear this account's mail** frees space: "Its mail stays on the server and downloads again as needed. The account stays signed in."
+- **Clear this account's mail** frees space: "Its mail stays on the server and downloads again as needed. The account stays signed in." Its snoozes, reminders, filters and messages waiting to be sent stay. Its blocked senders and address suggestions are deleted.
 - **Remove account** asks first: "Nimbra signs out of it and deletes its mail from this iPhone. Its mail on the server, and your other accounts, stay as they are." Removing your last account takes you back to Welcome.
 
 ### Turn off an account
@@ -193,7 +194,7 @@ Your own accounts show the picture you chose, else your Gmail or Outlook photo, 
 Move your settings to a new iPhone, or between the desktop app and your iPhone. For the whole story, see [Backup and new iPhones](/ios/backup).
 
 - **Export…** saves one file: "Preferences, accounts, signatures, addresses and label colors, in one file. Passwords, sign-ins and mail stay out. The file is not encrypted." Keep it somewhere safe.
-- **Import…** opens a file and shows what it will do: **ACCOUNTS ON THIS IPHONE**, **ADDED, SIGNED OUT**, and **NOT ON THIS IPHONE**, and whether its Spaces replace yours. Tap **Replace** to apply it. Accounts that aren't on this iPhone are added signed out: sign in to each in **Settings › Accounts**.
+- **Import…** opens a file and shows what it will do: **ACCOUNTS ON THIS IPHONE**, **ADDED, SIGNED OUT**, and **NOT ON THIS IPHONE**, and whether its Spaces replace yours. Tap **Replace** to apply it. Accounts that aren't on this iPhone are added signed out: sign in to each in **Settings › Accounts**. Filters in the file are added to yours.
 
 The iPhone's own settings travel in the file too: theme and colors, Inbox type, account colors, the Inbox zero look, swipe actions, notification sound and buttons, and your snooze time and **Only if nobody replies** choice. A backup made on the desktop app works too, and leaves these iPhone-only settings as they are.
 
@@ -207,7 +208,7 @@ The backup file isn't encrypted. It has no passwords or mail, but it does have y
 
 | Setting | What it does | Default |
 |---|---|---|
-| **Clear mail kept on this iPhone** | Deletes Nimbra's copy of your mail, with snoozes and reminders, blocked senders, address suggestions, profile pictures and messages waiting to send. Your mail stays on the server. | |
+| **Clear mail kept on this iPhone** | Deletes Nimbra's copy of your mail, with blocked senders, address suggestions and profile pictures. Your mail stays on the server. Snoozes, reminders, filters and messages waiting to be sent stay. | |
 | **Apple Contacts** | Suggests addresses, finds people in search and shows their photos, from the contacts on this iPhone. Nothing is sent anywhere. | Off |
 | **Anonymous usage counts** | Sends one count each time Nimbra opens, with the app and iOS versions. | On |
 

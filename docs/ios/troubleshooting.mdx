@@ -1,7 +1,7 @@
 ---
 title: "Troubleshooting"
 description: "Fixes for sign-in, sync, notifications, sending and other problems in Nimbra for iPhone and iPad."
-date: "2026-12-25"
+date: "2026-12-27"
 category: "Settings"
 categoryOrder: 3
 order: 6
@@ -90,13 +90,25 @@ Nimbra's sign-ins and the key to your mail are in the iPhone's Keychain, which o
 
 <Accordion title="Nimbra takes a lot of space on my iPhone">
 
-Each account's page in Settings shows how much it takes under **STORAGE**. **Clear this account's mail** frees it; the mail stays on the server and downloads again as you need it. **Settings › Privacy & Security › Clear mail kept on this iPhone** does it for every account, and also deletes snoozes, reminders and blocked senders.
+Each account's page in Settings shows how much it takes under **STORAGE**. **Clear this account's mail** frees it; the mail stays on the server and downloads again as you need it. **Settings › Privacy & Security › Clear mail kept on this iPhone** does it for every account. Both also delete blocked senders and address suggestions, and keep your snoozes, reminders and messages waiting to be sent.
+
+</Accordion>
+
+<Accordion title="My inbox has no categories any more">
+
+Inbox categories are off until you choose them, on Gmail too. Turn them on in **Settings**, on the account's page, under **Inbox categories**. See [Inbox categories](/ios/inbox#inbox-categories).
+
+</Accordion>
+
+<Accordion title="A filter didn't sort a message">
+
+Filters run on your iPhone, when Nimbra checks for mail. Open Nimbra so it can catch up. See [Filters](/ios/filters#change-or-delete-a-filter).
 
 </Accordion>
 
 ## Notifications are late or missing
 
-How fast you hear about new mail depends on the account: Microsoft, and Gmail signed in with Google, have push. IMAP and JMAP accounts, and Gmail with an app password, wait for iOS to let Nimbra check. See [Notifications](/ios/notifications#how-new-mail-reaches-your-iphone).
+How fast you hear about new mail depends on the account: Microsoft (without filters or **Notify only for important mail**), and Gmail signed in with Google, have push. IMAP and JMAP accounts, and Gmail with an app password, wait for iOS to let Nimbra check. See [Notifications](/ios/notifications#how-new-mail-reaches-your-iphone).
 
 <Accordion title="I get no notifications at all">
 
@@ -104,7 +116,7 @@ Check, in order:
 
 1. **Settings › Mail › Notifications › Notify me about new mail** is on.
 2. The account's switch under **FROM** is on, and its [Space](/ios/spaces) isn't muted. If the account is set to **Notify only for important mail**, the rest stays quiet.
-3. **Notify about** is set the way you expect: **Inbox** doesn't notify for mail your filters move into folders or labels.
+3. **Notify about** is set the way you expect: **Inbox** doesn't notify for mail in your own folders. Mail your [filters](/ios/filters) mark as read, move or take out of the inbox doesn't notify either.
 4. iOS allows Nimbra's notifications: the iPhone's **Settings › Notifications › Nimbra**. A Focus can hold them back too.
 5. The sender isn't [blocked](/ios/blocking).
 
@@ -133,6 +145,12 @@ That's on purpose: **Done**, **Mark as read** and **Delete** work only once the 
 <Accordion title="A scheduled message went out late">
 
 Send later is done by your iPhone, not a server. If the iPhone was off or offline, or iOS didn't let Nimbra run at that time, the message goes as soon as Nimbra can run. Opening Nimbra sends anything due. See [Writing and sending](/ios/compose#send-later).
+
+</Accordion>
+
+<Accordion title="A scheduled message is no longer in Drafts">
+
+Its draft was deleted or sent from another device, so there's nothing left to send. Look in **Sent** to see if it went out.
 
 </Accordion>
 

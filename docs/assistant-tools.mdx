@@ -1,7 +1,7 @@
 ---
 title: "Assistant tools reference"
 description: "Every tool Nimbra offers to MCP assistants, with its parameters, the level it needs, search operators and rate limits."
-date: "2026-12-21"
+date: "2026-12-27"
 category: "AI"
 categoryOrder: 6
 order: 3
@@ -9,7 +9,7 @@ navIcon: "wrench"
 ---
 # Assistant tools reference
 
-This page lists the 22 tools Nimbra's MCP server offers to [assistants](/assistants), what each one does, the level an account needs for it, and its parameters. You don't call these tools yourself: your assistant does, when you ask it about your mail. Knowing them helps you choose levels and understand what an assistant can and can't do.
+This page lists the 23 tools Nimbra's MCP server offers to [assistants](/assistants), what each one does, the level an account needs for it, and its parameters. You don't call these tools yourself: your assistant does, when you ask it about your mail. Knowing them helps you choose levels and understand what an assistant can and can't do.
 
 The server is called `nimbra`, so an assistant shows its tools as, for example, `mcp__nimbra__search_threads`.
 
@@ -26,6 +26,7 @@ The server is called `nimbra`, so an assistant shows its tools as, for example, 
 | [`get_open`](#get_open) | Read | The conversation you have open in Nimbra, and the ones you picked. |
 | [`list_attachments`](#list_attachments) | Read | Names, types and sizes of a conversation's files. |
 | [`get_attachment`](#get_attachment) | Read | A file's content. |
+| [`search_files`](#search_files) | Read | Files you've sent and received, by name, kind and sender. |
 | [`search_notes`](#search_notes) | Read | Your private notes on conversations, by words or all of them. |
 | [`list_filters`](#list_filters) | Read | The account's filters: what each matches, and what it does to new mail. |
 | [`change_threads`](#change_threads) | Triage | Archive, trash, star or mark conversations read or unread. |
@@ -177,11 +178,35 @@ A file's content.
 </Field>
 
 <Field value="message_id" type="string" required>
-  The message, from `list_attachments`.
+  The message, from `list_attachments` or `search_files`.
 </Field>
 
 <Field value="attachment_id" type="string" required>
-  The file, from `list_attachments`.
+  The file, from `list_attachments` or `search_files`.
+</Field>
+
+### search_files
+
+Finds files you've sent and received, newest first, as [Files](/files) lists them. It looks in the mail kept on your computer and asks no server. Each file comes with its name, kind, size, sender, date, the email's subject and what `get_attachment` needs to read it.
+
+<Field value="name" type="string">
+  Text in the file's name, such as `invoice` or `.pdf`.
+</Field>
+
+<Field value="kinds" type="string[]">
+  Only these kinds: `pdf`, `image`, `video`, `audio`, `document`, `spreadsheet`, `presentation`, `archive`, `invitation`, `code` or `other`.
+</Field>
+
+<Field value="from" type="string">
+  A sender's email address, or `me` for the files you sent.
+</Field>
+
+<Field value="account" type="string">
+  One account's email address. Every allowed account when left out.
+</Field>
+
+<Field value="limit" type="integer">
+  How many files, 1 to 100. 25 when left out.
 </Field>
 
 ### search_notes

@@ -1,7 +1,7 @@
 ---
 title: "Privacy and security"
 description: "What Nimbra keeps on your computer, how it is locked, and exactly what leaves your device."
-date: "2026-12-21"
+date: "2026-12-28"
 category: "Privacy and security"
 categoryOrder: 8
 order: 1
@@ -127,6 +127,7 @@ Signing out of an account in Nimbra removes it from this computer, but does not 
 - **Remote images** can tell a sender that you opened their mail. They load by default; turn off **Settings › Reading › Load remote images** to hide them until you choose **Load images** in a message. In Spam and Trash, and in conversations with S/MIME encrypted mail, they wait for **Load images** whatever the setting says. You can also let chosen senders always load theirs. See [Remote images and dark emails](/remote-images).
 - **Sender pictures** come from sources you choose in **Settings › Appearance › Profile Pictures**. Business Logos is on by default and shows a company's logo only on mail proven to come from it. Gravatar, Website Icons and Google Icons are off; each one's description says who learns what when it is on. See [Appearance](/appearance).
 - **Encrypted DNS** (**Settings › Privacy & Security › Profile Pictures**, on by default) sends picture lookups to 1.1.1.1 over HTTPS, so your network can't see which senders' pictures are looked up.
+- **Scam and look-alike warnings** say when an email may not be from who it claims, and why. The checks run on your computer, and nothing is sent anywhere for them. See [Scam and look-alike warnings](/scam-warnings).
 - **Blocked senders**: their mail goes straight to the Blocked label, marked read, and never notifies. See [Block and unsubscribe](/blocking-and-unsubscribe).
 - **Gatekeeper** (**Settings › Privacy & Security**, off by default): the first mail from someone you don't know waits until you accept or block them. See [Gatekeeper](/gatekeeper).
 
@@ -246,6 +247,9 @@ Remove the remaining entries named `nimbra` from the Keychain (Keychain Access),
 ## Related
 
 <Columns cols={2}>
+<Card title="Scam and look-alike warnings" icon="shield-alert" href="/scam-warnings">
+    What a warning means, and what to do about it.
+</Card>
 <Card title="S/MIME" icon="file-key" href="/smime">
     Sign and encrypt mail with your own certificate.
 </Card>

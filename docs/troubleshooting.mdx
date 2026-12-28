@@ -1,7 +1,7 @@
 ---
 title: "Troubleshooting"
 description: "Fixes for common problems, what Nimbra's messages mean, and how to get help."
-date: "2026-12-21"
+date: "2026-12-28"
 category: "Help"
 categoryOrder: 9
 order: 4
@@ -164,7 +164,7 @@ Nothing is needed from you. If a server stays slow for 20 minutes, Nimbra shows 
 
 </Accordion>
 
-<Accordion title="“Sync paused for … : mail service limit reached”">
+<Accordion title="“Sync paused” and “Mail service limit reached”">
 
 Your mail service (often Gmail) said Nimbra asked for too much at once. Nimbra waits, then retries by itself: 1, 2, 4, 8 and then 15 minutes when it happens again in a row. The card counts down to the next try. You may also get a **Sync paused** notification the first time. See [Sync and offline](/sync-and-offline).
 
@@ -217,6 +217,8 @@ Changes you made while offline are kept and sent when the connection is back. Cl
 | This account has no Sent folder, so Nimbra keeps a copy. Choose one in Settings › Accounts, and Nimbra files it there. | The message went out. Click **Choose Sent folder** and pick a folder for Sent; the kept copies are filed there at once. |
 | … It is in Drafts. / It is kept on this Mac. | Sending failed; the message is safe there. Open it and send again. |
 | … It could not be saved anywhere, so quitting loses it. | Keep Nimbra open and try sending again. |
+| "…" is not a valid email address. | Correct the address, then send. |
+| Sign in again to send. | The account's sign-in expired while you were writing. Sign in again from the composer. What you wrote is kept. |
 | Attachments can be 25 MB in total. | Remove some attachments, or share large files by link. |
 | That account is not connected. Try again in a moment. | Wait for the account to connect, then send. |
 | Sign in to Microsoft again to send this account's mail: its organization has turned off sending over SMTP. | Click **Sign in again**. Nimbra then sends through Microsoft instead. |

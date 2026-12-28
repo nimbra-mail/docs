@@ -1,7 +1,7 @@
 ---
 title: "Sync and offline"
 description: "How Nimbra checks for new mail, keeps your mail on your computer, and keeps working when you're offline."
-date: "2026-12-21"
+date: "2026-12-28"
 category: "Accounts and sync"
 categoryOrder: 2
 order: 2
@@ -22,7 +22,7 @@ If the server is slow, Nimbra keeps trying by itself and tells you why after abo
 
 Nothing is needed from you in either case. If a server stays unreachable for 20 minutes, Nimbra shows **Try again**.
 
-Older mail then fills in quietly in the background (see Mail kept on this computer, below). After the first time, Nimbra opens straight into your mail, read from your computer before the window even appears.
+Older mail then fills in quietly in the background (see Mail kept on this computer, below). How long that takes depends on how much mail you keep, your mail server and your connection. You can read and search what has arrived in the meantime. After the first time, Nimbra opens straight into your mail, read from your computer before the window even appears.
 
 ## Checking for new mail
 
@@ -89,7 +89,7 @@ Under the setting, Nimbra shows where it is:
 
 - "Counting mail", with the conversations counted so far
 - "Downloading mail", with how many conversations are left
-- "Kept through" a date, once it is done
+- "Kept since" a date, once it is done: that of the oldest mail kept
 
 A small card above **Settings** in the sidebar shows the same: **Counting mail**, then **Downloading mail** with a percentage, then **Mail downloaded** for a few seconds. Click it to open the account's page.
 
@@ -144,6 +144,8 @@ If some conversations couldn't be changed on the server, the action says how man
 
 When the connection is back, Nimbra sends the waiting changes in order, and tells you: "Back online.", or "Back online." with how many waiting messages were sent. It retries every 15 seconds while offline, and at once when the network returns or your computer wakes.
 
+If the server refuses a change outright, Nimbra names the conversation and says when it is back in the list, for example: "“Invoice” could not be changed and is back in the list", with the server's own reason.
+
 A change the server keeps refusing is set aside after four tries (about a minute), and Nimbra says "Back online. One change could not be made on the server."
 
 <Callout type="note">
@@ -168,7 +170,7 @@ A change the server keeps refusing is set aside after four tries (about a minute
 
 Providers limit how often an app can ask for mail. When an account hits that limit, Nimbra pauses its sync and retries by itself, waiting 1, 2, 4, 8 and then 15 minutes if it happens again and again.
 
-A card at the bottom of the window reads "Sync paused for" the account, "mail service limit reached", with a countdown, "Retrying in 2:00", then "Retrying…".
+A card at the bottom of the window reads **Sync paused**, then "Mail service limit reached:" with the account, and a countdown, "Retrying in 2:00", then "Retrying…".
 
 The first time in a session, Nimbra also sends a silent **Sync paused** notification (if notifications are on). Clicking it opens that account's inbox. Nothing is needed from you.
 

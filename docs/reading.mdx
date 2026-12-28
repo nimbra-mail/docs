@@ -1,7 +1,7 @@
 ---
 title: "Reading a conversation"
 description: "Everything in the reading pane: the toolbar and menus, folded messages, the details card, original and reader views, text size, marking as read and quoted text."
-date: "2026-12-27"
+date: "2026-12-28"
 category: "Reading"
 categoryOrder: 3
 order: 4
@@ -68,10 +68,13 @@ Every message in the conversation has a header with:
 
 - **The sender's picture**, name and time.
 - **Draft**, on a reply that was only saved in Drafts and never sent, for example by an assistant or another mail app. A screen reader calls it a draft too.
+- **Waiting**, on a reply you sent that hasn't left yet, for example while you're offline. It goes away once the reply is sent.
 - **Who it went to**, such as "to you", "to Ana, Ben and 3 more" or "to undisclosed recipients".
 - **Reply to this message**, **Reply all to this message** and **Forward this message**.
 - **Text size** (**Aa**). See [Text size](#text-size).
 - **More actions for this message** (⋯).
+
+In a narrow window, who wrote the message always stays in view. The sender's address goes first, then the date gets shorter, then **Reply**, **Reply all** and **Forward** move into the ⋯ menu.
 
 ### The details card
 
@@ -139,6 +142,7 @@ See [Done, Trash, Spam and Undo](/done-trash-spam) for more.
 
 Depending on the mail, you may also see:
 
+- A warning that the email may be a scam, with the reasons. See [Scam and look-alike warnings](/scam-warnings).
 - Your own note on the conversation, under the subject. See [Private notes](/notes).
 - **Unsubscribe** beside the subject of mailing list mail. See [Block and unsubscribe](/blocking-and-unsubscribe).
 - In [Gatekeeper](/gatekeeper), who the mail is from, with **Accept** and **Block**.
@@ -248,7 +252,7 @@ The subject, each message's sender name, and the text of a [Summary or Translati
 
 ## Links
 
-Web addresses written as plain text become links, in plain-text emails too: `https://` links, `www.` addresses, bare domains such as `example.com`, and email addresses, which open a new message. Point at a link to see where it goes before you click. Links open in your default browser, and email links (`mailto:`) open a new message in Nimbra.
+Web addresses written as plain text become links, in plain-text emails too: `https://` links, `www.` addresses, bare domains such as `example.com`, and email addresses, which open a new message. Point at a link to see where it goes before you click. A link that hides where it goes may [ask before it opens](/scam-warnings#links-that-go-somewhere-else). Links open in your default browser, and email links (`mailto:`) open a new message in Nimbra.
 
 ## Using the keyboard in a conversation
 

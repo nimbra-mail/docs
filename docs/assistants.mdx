@@ -1,10 +1,10 @@
 ---
 title: "Assistants (MCP)"
 description: "Let Claude, Cursor, Claude Code and other MCP apps search, sort and draft your mail, with the access you choose per account."
-date: "2026-12-28"
+date: "2026-12-29"
 category: "AI"
 categoryOrder: 6
-order: 2
+order: 3
 navIcon: "bot"
 ---
 # Assistants (MCP)
@@ -45,7 +45,7 @@ Each account has its own level, and each level includes the ones before it.
 | --- | --- |
 | **Off** | "Assistants can't see this account." |
 | **Read** | "Assistants can search and read its mail and attachments." They can also read your [private notes](/notes) on its conversations, see its [filters](/filters), and ask which email you have open (see [The email you have open](#the-email-you-have-open)). |
-| **Triage** | "Also archive, trash, star, label and mark mail read or unread." They can also write or remove your private notes, and ask to add or delete a filter, which only your yes does. |
+| **Triage** | "Also archive, trash, star, label and mark mail read or unread." They can also snooze mail, write or remove your private notes, and ask to add or delete a filter, which only your yes does. |
 | **Drafts** | "Also write drafts. They are only saved in Drafts." |
 | **Send** | "Also ask to send a draft. Nimbra shows you each message, and only your yes sends it." |
 
@@ -211,18 +211,55 @@ Click **Allow**. If you don't answer within 2 minutes, it counts as no, and Nimb
 
 ## Sending for an assistant
 
-An assistant can never send mail by itself. With an account at **Send**, it can only ask. Nimbra then shows the whole message:
+An assistant can never send mail by itself. With an account at **Send**, it can only ask. Nimbra then shows you the whole message: its subject, who it is to and from, the files and the text. If you have never written to someone it goes to, Nimbra says so.
 
-> **Send for Claude?** Claude wrote this message from you@example.com. Send it as it is, or edit it first. You can still undo for a few seconds after sending.
-
-The sheet shows **From**, **To**, **Cc**, **Bcc**, **Subject**, the text and **Files**. Anyone the account has never written to is marked **new**, so you notice an address you don't know.
-
-- **Send** sends it after your Undo send delay ("Sending for Claude…"). **Undo** or <Kbd>Z</Kbd> stops it and keeps it in Drafts. See [Undo send](/sending#undo-send).
+- **Send** sends it after your Undo send delay. See [Undo send](/sending#undo-send).
 - **Edit** opens it in the composer to change and send yourself. The assistant hears that it wasn't sent.
 - If you don't answer within 5 minutes, nothing is sent.
 - If sending fails: "Not sent. The draft is still in Drafts."
 
-Mail goes out with your name, like any message you send. The sheet is in Nimbra's window, which an assistant can't answer for you.
+<Tabs>
+<TabContent title="macOS">
+
+The question comes in a small window over the app you are in, and Nimbra's own window stays where it is. After you click **Send**, it counts down, and **Undo send** there, or <Kbd>Z</Kbd> in Nimbra, keeps the message in Drafts. <Kbd>Esc</Kbd> cancels.
+
+If you lose sight of the window, press <Kbd>Mod+K</Kbd> in Nimbra and choose **Answer the assistant's question**.
+
+</TabContent>
+<TabContent title="Windows and Linux">
+
+Nimbra comes forward and asks in its main window. **Undo** or <Kbd>Z</Kbd> stops the message and keeps it in Drafts.
+
+</TabContent>
+</Tabs>
+
+Mail goes out with your name, like any message you send. The question is always in Nimbra, which an assistant can't answer for you.
+
+## Mail and drafts in the conversation
+
+Assistants that show [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview) can show your mail right in their conversation. Other assistants tell you the same in words.
+
+### Emails
+
+Ask what matters in your inbox, or for this autumn's energy invoices, and the answer is a list of emails, in groups that suit what you asked.
+
+- Open an email to read it there.
+- **Archive** or **Snooze** it, each with an Undo. This needs the **Triage** level.
+- **Reply** asks the assistant for a draft.
+- With several accounts, **All** shows them together and a tab shows one alone.
+- On a Mac, you can also open an email's file, **Unsubscribe** from a list, and **Accept** or **Block** people who wait in [Gatekeeper](/gatekeeper). Unsubscribe, Accept and Block ask you in Nimbra's small window first. On Windows and Linux, do these in Nimbra.
+
+The senders, dates and file names come from the mail itself. The assistant chooses the emails and writes the titles, notes and figures, so check a figure that matters in the email.
+
+### Drafts
+
+A draft the assistant writes shows as a message you can edit there: its recipients, subject and text. Your changes stay in the conversation until you send or open it. If the draft also changed elsewhere, you choose which version to keep.
+
+- **Send**, on accounts at the **Send** level, shows the message in Nimbra, which asks you as for any send.
+- Nimbra's icon opens it in Nimbra's composer, with your changes.
+- **Discard draft** asks you in Nimbra first.
+
+On a phone, both only show the mail, with no buttons.
 
 ## Filters for an assistant
 
@@ -267,7 +304,7 @@ Every email is written by its sender, and can try to give an assistant instructi
 
 - **Mail is marked as untrusted.** Assistants get mail as plain text inside an "untrusted" marker, and are told to treat it as data. Links name only their site, never the full address; pictures are their description; hidden characters are removed.
 - **Only what you allow.** An assistant reaches only the accounts and levels you chose, and changes only its own drafts, never one you scheduled with Send later.
-- **You send.** Sending always waits for you, in Nimbra's window.
+- **You send.** Sending always waits for you, in Nimbra.
 - **You decide on filters.** So does adding or deleting a filter.
 - **Limits.** Calls are limited per account and minute, so your own mail keeps up (Gmail's quota is shared with the app). See [Rate limits](/assistant-tools#rate-limits).
 - **A record.** Activity shows every call, allowed or refused.

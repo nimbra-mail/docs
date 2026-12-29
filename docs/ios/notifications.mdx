@@ -1,7 +1,7 @@
 ---
 title: "Notifications"
 description: "Turn on notifications, choose sounds, badges and buttons, and learn how push delivers new mail without anyone else seeing it."
-date: "2026-12-27"
+date: "2026-12-29"
 category: "Settings"
 categoryOrder: 3
 categoryIcon: "settings"
@@ -10,7 +10,7 @@ navIcon: "bell"
 ---
 # Notifications
 
-Nimbra sends one quiet notification for each new conversation, with the sender and subject. You can mark it done or read right from the notification. Blocked senders never notify, and neither does mail your [filters](/ios/filters) mark as read, move or take out of the inbox.
+Nimbra sends one quiet notification for each new conversation, with the sender and subject. You can mark it done or read right from the notification. Blocked senders never notify, and neither does mail that waits in [Gatekeeper](/ios/gatekeeper) or that your [filters](/ios/filters) mark as read, move or take out of the inbox.
 
 ## Turning notifications on
 
@@ -84,7 +84,7 @@ How fast you hear about new mail depends on the account.
 | Gmail, signed in with Google | **Push wakes Nimbra** to check the inbox, then it shows the notification. |
 | IMAP, JMAP, Gmail with an app password | **Background checks.** iOS decides when Nimbra may check. |
 
-A Microsoft account set to **Notify only for important mail**, or one with [filters](/ios/filters), uses background checks too. That way a notification comes only once Nimbra knows it should.
+A Microsoft account set to **Notify only for important mail**, or one with [filters](/ios/filters) or [Gatekeeper](/ios/gatekeeper) on, uses background checks too. That way a notification comes only once Nimbra knows it should.
 
 While Nimbra is open, it checks as often as **Settings › Mail › Check for mail** says (every 30 seconds by default). When it's closed, iOS decides when to check, based on how you use your iPhone.
 
@@ -164,7 +164,7 @@ IMAP and JMAP accounts have no push, and neither does Gmail added with an app pa
 
 <Accordion title="Notifications for my Microsoft account come late">
 
-A Microsoft account loses push while it has [filters](/ios/filters) or **Notify only for important mail** is on, and is checked in the background instead. Delete its filters and turn that setting off to get push back.
+A Microsoft account loses push while it has [filters](/ios/filters), or while [Gatekeeper](/ios/gatekeeper) or **Notify only for important mail** is on, and is checked in the background instead. Delete its filters and turn those settings off to get push back.
 
 </Accordion>
 

@@ -1,15 +1,15 @@
 ---
 title: "Assistant tools reference"
 description: "Every tool Nimbra offers to MCP assistants, with its parameters, the level it needs, search operators and rate limits."
-date: "2026-12-27"
+date: "2026-12-29"
 category: "AI"
 categoryOrder: 6
-order: 3
+order: 4
 navIcon: "wrench"
 ---
 # Assistant tools reference
 
-This page lists the 23 tools Nimbra's MCP server offers to [assistants](/assistants), what each one does, the level an account needs for it, and its parameters. You don't call these tools yourself: your assistant does, when you ask it about your mail. Knowing them helps you choose levels and understand what an assistant can and can't do.
+This page lists the 26 tools Nimbra's MCP server offers to [assistants](/assistants), what each one does, the level an account needs for it, and its parameters. You don't call these tools yourself: your assistant does, when you ask it about your mail. Knowing them helps you choose levels and understand what an assistant can and can't do.
 
 The server is called `nimbra`, so an assistant shows its tools as, for example, `mcp__nimbra__search_threads`.
 
@@ -29,14 +29,17 @@ The server is called `nimbra`, so an assistant shows its tools as, for example, 
 | [`search_files`](#search_files) | Read | Files you've sent and received, by name, kind and sender. |
 | [`search_notes`](#search_notes) | Read | Your private notes on conversations, by words or all of them. |
 | [`list_filters`](#list_filters) | Read | The account's filters: what each matches, and what it does to new mail. |
+| [`show_mail`](#show_mail) | Read | Shows emails in the assistant's conversation, as a list. |
 | [`change_threads`](#change_threads) | Triage | Archive, trash, star or mark conversations read or unread. |
 | [`change_messages`](#change_messages) | Triage | Trash, star or mark single messages read or unread. |
 | [`label_threads`](#label_threads) | Triage | Add or remove one of the account's labels. |
+| [`snooze_threads`](#snooze_threads) | Triage | Snoozes conversations until a time, or cancels their snooze. |
 | [`set_sender_category`](#set_sender_category) | Triage | Puts a sender's mail in an inbox category from now on. |
 | [`set_note`](#set_note) | Triage | Writes your private note on a conversation, or removes it. |
 | [`create_filter`](#create_filter) | Triage | Asks you to add a filter for new mail. |
 | [`delete_filter`](#delete_filter) | Triage | Asks you to delete one of the account's filters. |
 | [`create_draft`](#create_draft) | Drafts | A new message, reply, reply all or forward, saved in Drafts. |
+| [`read_draft`](#read_draft) | Drafts | A draft the assistant wrote, as it is now. |
 | [`update_draft`](#update_draft) | Drafts | Changes a draft the assistant wrote. |
 | [`delete_draft`](#delete_draft) | Drafts | Deletes a draft the assistant wrote. |
 | [`send_draft`](#send_draft) | Send | Asks you to send a draft the assistant wrote. |
@@ -46,6 +49,8 @@ Each level includes the ones before it. A tool that no account's level allows is
 <Callout type="info">
   Accounts are always named by their email address, as `list_accounts` gives them. Each tool checks the level of the account it is used on.
 </Callout>
+
+Assistants that show [mail and drafts in the conversation](/assistants#mail-and-drafts-in-the-conversation) also get a few tools for the buttons there, such as opening a file or the draft in Nimbra. Nimbra marks those as the view's own and refuses them to other apps. They only show something, or open a question in Nimbra that you alone answer.
 
 ## Reading
 
@@ -229,6 +234,12 @@ The account's [filters](/filters), in order: the search each one matches and wha
   The account's email address.
 </Field>
 
+### show_mail
+
+Shows emails to you in the assistant's conversation, in groups that suit what you asked. In apps that can't show them, the assistant answers in words. See [Mail and drafts in the conversation](/assistants#mail-and-drafts-in-the-conversation).
+
+The assistant names the conversations and can give each a title, a short note, a figure and the file that matters. Nimbra fills in the senders, subjects and dates from the mail itself. For a look at the whole inbox, it adds people who wait in [Gatekeeper](/gatekeeper).
+
 ## Triage
 
 Every triage change to your mail can be undone with its opposite (archive and unarchive, trash and untrash, and so on). No mail is ever deleted for good.
@@ -301,6 +312,22 @@ What a label means depends on the account:
 | Servers that keep each message in one folder (such as Zoho, or Proton Mail Bridge's folders) | A move: the conversation leaves the inbox and its other folders. | It moves back to the inbox. |
 
 See [Labels and folders](/labels-and-folders).
+
+### snooze_threads
+
+Snoozes conversations as you do in Nimbra: out of the inbox now, and back in it, unread, at the time given. Nimbra brings them back, so it must be running then.
+
+<Field value="account" type="string" required>
+  The account's email address.
+</Field>
+
+<Field value="thread_ids" type="string[]" required>
+  The conversations to snooze, at most 50.
+</Field>
+
+<Field value="until" type="string">
+  When they come back: an exact time such as `2027-01-11T08:00:00+01:00`, at most a year ahead, or `later_today`, `in_three_hours`, `tomorrow_morning`, `this_weekend` or `next_week`. Left out, it cancels their snooze and puts them back in the inbox.
+</Field>
 
 ### set_sender_category
 
@@ -434,6 +461,18 @@ Writes a draft and saves it in Drafts. Returns the draft as it will go out: From
   Files to attach, at most 10. A forward already carries the forwarded message's files. See [Files for drafts](#files-for-drafts).
 </Field>
 
+### read_draft
+
+A draft this assistant wrote, as it is now, since you may have changed it. It also says when the draft is scheduled or gone.
+
+<Field value="account" type="string" required>
+  The account's email address.
+</Field>
+
+<Field value="draft_id" type="string" required>
+  A draft this assistant wrote.
+</Field>
+
 ### update_draft
 
 Changes a draft this assistant wrote. Each field given replaces the draft's; those left out stay. Nothing is sent.
@@ -549,7 +588,9 @@ To keep your own mail fast (Gmail's quota is shared between Nimbra and the assis
 | --- | --- | --- |
 | Listing and searching | `list_mailboxes`, `list_threads`, `search_threads` | 60 |
 | Reading | `read_thread`, `read_link`, `list_attachments`, `get_attachment` | 30 |
-| Changing | `change_threads`, `change_messages`, `label_threads`, `set_sender_category`, `set_note` | 30 |
+| Showing in the conversation | `show_mail` | 60 |
+| Reading a draft | `read_draft` | 30 |
+| Changing | `change_threads`, `change_messages`, `label_threads`, `snooze_threads`, `set_sender_category`, `set_note` | 30 |
 | Adding and deleting filters | `create_filter`, `delete_filter` | 10 |
 | Writing drafts | `create_draft`, `update_draft` | 20 |
 | Sending | `send_draft` | 10 |

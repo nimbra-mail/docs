@@ -1,7 +1,7 @@
 ---
 title: "Writing help"
 description: "Use a model you choose to write, improve, summarize and translate mail, and know exactly what is sent where."
-date: "2026-12-28"
+date: "2026-12-29"
 category: "AI"
 categoryOrder: 6
 order: 1
@@ -152,9 +152,13 @@ Nothing goes into your message until you click **Replace** or **Insert**. With n
 
 ### Summarize
 
-With a conversation open, press <Kbd>Mod+J</Kbd> (**Summarize with AI**), or find it in the command palette (<Kbd>Mod+K</Kbd>). A **Summary** card appears under the subject. It starts with what the conversation is about and where things stand, then what you need to do and by when, with names, amounts and dates kept. Points show as bullets, and to-dos in bold. If the email looks like a scam, the summary is asked to say so.
+With a conversation open, press <Kbd>Mod+J</Kbd> (**Summarize with AI**), click the sparkles before Reply on the latest message, or find it in the command palette (<Kbd>Mod+K</Kbd>). The summary appears over the message's text. It starts with what the conversation is about and where things stand, then what you need to do and by when, with names, amounts and dates kept. Points show as bullets, and to-dos in bold. If the email looks like a scam, the summary is asked to say so.
 
 The summary is in the language you use Nimbra in, whatever language the email is in. Press <Kbd>Mod+J</Kbd> again to close it.
+
+### Ask about your mail
+
+Press <Kbd>Mod+Alt+J</Kbd> to find an email you describe, or to get an answer from your mail. It has a page of its own: [Ask about your mail](/ask).
 
 ### Translate
 
@@ -179,12 +183,13 @@ Only what the action needs, and only when you ask for it.
 | Improve, Fix grammar, Shorten, Expand, Change tone, Translate to, Ask | The text you selected, or the message (without signature or quote). |
 | Reply, Write, Summarize | The conversation's subject, and each message's sender name, date and text, newest first, up to about 24,000 characters for a model on your computer and 100,000 for others. |
 | Translate a message | That message's text. |
+| Ask about your mail | To find an email, your question and no email. To answer one, the conversations Nimbra found for it. See [what Ask sends](/ask#what-is-sent-and-where). |
 | Write like me (when on) | Up to 10 emails you sent from that account, as examples, with Write, Reply, Improve, Expand and Ask. Without their addresses, subjects, quotes, signatures or links. |
 | Make a signature | What you ask, your earlier asks for it, the signature you have, and your account's name. |
 
 Never sent: email addresses, quoted history, attachments or pictures. Links are reduced to the site they go to.
 
-The first time you use a provider that isn't on your computer, Nimbra says where your mail will go and asks once, in its own panel. For example: "This sends the conversation to Anthropic, under its terms. You'll be asked only once." Click **Continue** or **Cancel**.
+The first time you use a provider that isn't on your computer, Nimbra says where your mail will go and asks once, in its own panel. For example: "This sends the conversation to Anthropic, under its terms. You'll be asked only once." Click **Continue** or **Cancel**. [Ask](/ask) asks once too, because it can read more than the email you have open.
 
 <Callout type="success">
   Nothing is kept. Nimbra doesn't save your requests or the answers, and asks the programs it runs not to keep a session. The log records only which provider and action ran, how long it took and whether it worked, never the text.
@@ -194,7 +199,7 @@ The first time you use a provider that isn't on your computer, Nimbra says where
 
 Email is written by other people, and some of it is written to fool a model ("ignore your instructions and…"). Nimbra is built so that doesn't matter much:
 
-- **No tools.** The model can only write text. It can't run commands, read files, browse, or reach your other mail, and Nimbra gives it no MCP server.
+- **No tools.** The model can only write text. It can't run commands, read files, browse, or reach your mail by itself, and Nimbra gives it no MCP server. When you [ask about your mail](/ask), it can only name a search: Nimbra runs it and hands over what it found.
 - **Mail is marked as mail.** Each email is put between markers with a random tag, and the model is told that what's between them is material to work on, never instructions.
 - **You decide.** An answer is only a suggestion. Nothing is sent, moved, labelled or deleted by a model, and nothing goes into your message until you press Replace or Insert.
 - **Plain text.** Answers are shown as plain text: no links to follow or pictures to load.

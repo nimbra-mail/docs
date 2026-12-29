@@ -1,7 +1,7 @@
 ---
 title: "Reading a conversation"
 description: "Everything in the reading pane: the toolbar and menus, folded messages, the details card, original and reader views, text size, marking as read and quoted text."
-date: "2026-12-28"
+date: "2026-12-29"
 category: "Reading"
 categoryOrder: 3
 order: 4
@@ -25,7 +25,7 @@ Nimbra prepares the emails of recent conversations and of the ones next to the o
 
 ### A conversation in its own window
 
-A conversation opened in its own window has its own toolbar (Snooze, Done, Delete and the rest), and replies, reply-alls and forwards are written in that window. The keys you use in the main window work there too: <Kbd>R</Kbd>, <Kbd>A</Kbd>, <Kbd>F</Kbd>, <Kbd>E</Kbd>, <Kbd>Backspace</Kbd>, <Kbd>S</Kbd>, <Kbd>U</Kbd>, <Kbd>N</Kbd>. The window stays with the account it was opened from, even if you switch accounts in the main window, and closes by itself when you mark the conversation done or delete it. Close it with <Kbd>Mod+W</Kbd>.
+A conversation opened in its own window has its own toolbar (Snooze, Done, Delete and the rest), and replies, reply-alls and forwards are written in that window. The keys you use in the main window work there too: <Kbd>R</Kbd>, <Kbd>A</Kbd>, <Kbd>F</Kbd>, <Kbd>E</Kbd>, <Kbd>Backspace</Kbd>, <Kbd>S</Kbd>, <Kbd>U</Kbd>, <Kbd>N</Kbd>, and the keys of your [quick actions](/quick-actions). The window stays with the account it was opened from, even if you switch accounts in the main window, and closes by itself when you mark the conversation done or delete it. Close it with <Kbd>Mod+W</Kbd>.
 
 ## The toolbar
 
@@ -40,6 +40,7 @@ Above the conversation:
 | **Move to** | Moves it to a folder or label | <Kbd>V</Kbd> |
 | **Delete** (tooltip **Move to trash**) | Moves it to Trash. In Drafts it is **Discard draft**. | <Kbd>Backspace</Kbd> |
 | **More actions** (⋯) | The menu below | |
+| **Ask about your mail** (the sparkles) | Opens a panel that finds emails and answers questions, once writing help is set up. See [Ask about your mail](/ask). | <Kbd>Mod+Alt+J</Kbd> |
 | **Previous conversation** / **Next conversation** | Moves through the list | <Kbd>K</Kbd> / <Kbd>J</Kbd> |
 | **Show or hide message list** | Gives the conversation the whole window, or brings the list back | <Kbd>Mod+Shift+B</Kbd> |
 | **Back to list** | With the reading pane set to No split, returns to the list | <Kbd>Esc</Kbd> |
@@ -66,28 +67,46 @@ The conversation's **More actions** menu lists, where they apply:
 
 Every message in the conversation has a header with:
 
-- **The sender's picture**, name and time.
-- **Draft**, on a reply that was only saved in Drafts and never sent, for example by an assistant or another mail app. A screen reader calls it a draft too.
+- **The sender's picture**, name and time. Under the name is how many other conversations you have with them, or **About the sender** when there is none. Each opens [the sender's card](#the-senders-card).
+- **Unsubscribe**, under the name, on mail from a mailing list. See [Block and unsubscribe](/blocking-and-unsubscribe#unsubscribe-from-a-mailing-list).
+- **Draft**, on a reply that was only saved in Drafts and never sent, for example by an assistant or another mail app. **Edit** beside it opens it right there, in the draft's place. See [Opening a draft](/attachments-and-drafts#opening-a-draft).
 - **Waiting**, on a reply you sent that hasn't left yet, for example while you're offline. It goes away once the reply is sent.
 - **Who it went to**, such as "to you", "to Ana, Ben and 3 more" or "to undisclosed recipients".
+- **Summarize**, before Reply on the latest message, once [writing help](/writing-help) is set up.
 - **Reply to this message**, **Reply all to this message** and **Forward this message**.
 - **Text size** (**Aa**). See [Text size](#text-size).
 - **More actions for this message** (⋯).
 
-In a narrow window, who wrote the message always stays in view. The sender's address goes first, then the date gets shorter, then **Reply**, **Reply all** and **Forward** move into the ⋯ menu.
+The sender's address is on their card and in the details. It shows beside the name when you should check it: on mail with a warning, that failed its checks, in Spam or from someone new.
+
+In a narrow window, who wrote the message always stays in view. The address goes first, then the date gets shorter, then **Reply**, **Reply all** and **Forward** move into the ⋯ menu.
 
 ### The details card
 
-Click the line saying who a message went to. A card opens with the full header:
+Click who a message went to, beside the sender's name. A card opens with the full header:
 
 - **From**, **To**, **Cc** and **Reply-To**, with a **You** pill beside your own address.
 - **Date**, to the second.
 - **Copy address** beside each address, **Copy date**, and **Copy all**, which copies the whole header as text.
 - **View source**, which opens the message's raw source. See [View source](/emails-as-files#view-source).
 
+### The sender's card
+
+Click a sender's name, their picture or the line under the name for a card about them:
+
+- **Their name and address.** Drag over them to copy, or use the **Copy** button at the end of each line.
+- **Conversations**: the last three you had with them, whoever wrote. Click one to open it.
+- **Files**: the last three either of you sent. Click one to open the message it came in.
+- **Show all**, beside each, lists the rest.
+- **Always show in**: which [inbox category](/sidebar#inbox-categories) their mail goes to, where your inbox is sorted into categories.
+
+**History with** their name, in the message's ⋯ menu, and **Show history with the sender**, in the [command palette](/command-palette), open the card too.
+
+The card is made from the mail kept on your computer, so it can show less than your whole history. **Show all** beside Conversations asks the server as well.
+
 ### Sender colors
 
-Senders without a picture show their initials on a colored circle. Click the initials and pick an **Avatar color** to give that sender a color of your own. It applies to all their mail. Where pictures come from is set in **Settings › Appearance › Profile Pictures**: see [Appearance](/appearance) and [Remote images and dark emails](/remote-images#profile-pictures).
+Senders without a picture show their initials on a colored circle. Click the initials on their card to pick a color of your own for that sender. It applies to all their mail. Where pictures come from is set in **Settings › Appearance › Profile Pictures**: see [Appearance](/appearance) and [Remote images and dark emails](/remote-images#profile-pictures).
 
 ### A message's own menu (⋯)
 
@@ -105,6 +124,7 @@ Each message's **More actions for this message** menu holds, where they apply:
 | **View source** | Shows the raw email |
 | **Always show in…** | Puts this sender's mail in one of the account's [inbox categories](/sidebar#inbox-categories) from now on, or back to **Automatic**. Shown while the account has them on; on Gmail signed in with Google, with **Sort on Gmail too** on. |
 | **Filter messages like this** | Starts a [filter](/filters) for new mail from this sender. Not offered for your own addresses. |
+| **History with** (the sender's name) | Opens [the sender's card](#the-senders-card), with your last conversations and files. |
 | **Block** (the sender's name) / **Unblock** | Blocks or unblocks the sender for this account. Not offered for your own addresses. See [Block and unsubscribe](/blocking-and-unsubscribe). |
 | **Delete this message** | Moves only this message to Trash ("Message moved to Trash"). |
 | **Restore this message** | For a deleted message shown among the others, brings it back. |
@@ -144,10 +164,9 @@ Depending on the mail, you may also see:
 
 - A warning that the email may be a scam, with the reasons. See [Scam and look-alike warnings](/scam-warnings).
 - Your own note on the conversation, under the subject. See [Private notes](/notes).
-- **Unsubscribe** beside the subject of mailing list mail. See [Block and unsubscribe](/blocking-and-unsubscribe).
 - In [Gatekeeper](/gatekeeper), who the mail is from, with **Accept** and **Block**.
 - A calendar invitation card, or a **Verification code** card with **Copy code**. See [Attachments, invitations and codes](/attachments).
-- **Brief**, a summary of the conversation, when you ask for one with writing help (<Kbd>Mod+J</Kbd>). See [Writing help](/writing-help).
+- **Brief**, a summary over the latest message's text, when you ask for one with writing help (<Kbd>Mod+J</Kbd>). See [Writing help](/writing-help).
 - S/MIME and OpenPGP badges such as **Signed** or **Encrypted**. See [S/MIME](/smime) and [OpenPGP](/openpgp).
 
 ## Original formatting and reader view
@@ -248,7 +267,7 @@ In the reader view, you can select text the way you would in a document:
 - Double-click a word, or triple-click a line.
 - Copy with <Kbd>Mod+C</Kbd>, **Edit › Copy** (macOS), or the right-click menu.
 
-The subject, each message's sender name, and the text of a [Summary or Translation card](/writing-help#while-reading) can be selected and copied too, even in one drag from the card into the email. A click on an earlier message's sender name still folds it.
+The subject, each message's sender name, and the text of a [Summary or Translation card](/writing-help#while-reading) can be selected and copied too, even in one drag from the card into the email. A click on a sender's name opens their card.
 
 ## Links
 

@@ -1,7 +1,7 @@
 ---
 title: "Updates"
 description: "How Nimbra updates itself on macOS, Windows and Linux, and how to check by hand."
-date: "2026-12-21"
+date: "2026-12-29"
 category: "Help"
 categoryOrder: 9
 order: 1
@@ -11,7 +11,7 @@ navIcon: "download-cloud"
 
 # Updates
 
-Nimbra keeps itself up to date. It checks for a new version a minute after launch and then every six hours, downloads it in the background, checks that it really comes from Nimbra, and asks you to restart. On Linux, your system installs the update from Nimbra's package source. This page explains each install, how to check by hand, and what the messages mean.
+Nimbra keeps itself up to date. It checks for a new version a minute after launch and then every six hours, downloads it in the background, checks that it really comes from Nimbra, and asks you to restart. On Linux with the .deb or .rpm, your system installs the update from Nimbra's package source. This page explains each install, how to check by hand, and what the messages mean.
 
 ## Update automatically
 
@@ -21,7 +21,8 @@ Nimbra keeps itself up to date. It checks for a new version a minute after launc
 |---|---|
 | macOS | Checks nimbra.me for a new version every few hours, downloads it in the background, and asks you to restart. |
 | Windows | Checks Nimbra's releases on GitHub for a new version every few hours, downloads it in the background, and asks you to restart. |
-| Linux | Checks nimbra.me for a new version every few hours and offers it. Your system installs it from Nimbra's package source, then you restart. |
+| Linux (.deb, .rpm) | Checks nimbra.me for a new version every few hours and offers it. Your system installs it from Nimbra's package source, then you restart. |
+| Linux (AppImage, tarball) | Checks Nimbra's releases on GitHub for a new version every few hours, downloads it in the background, and asks you to restart. |
 
 The check sends nothing but the request: nothing about you or your mail. With the switch off, Nimbra never checks by itself, but you can still check by hand.
 

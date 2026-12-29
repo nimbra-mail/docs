@@ -1,7 +1,7 @@
 ---
 title: "Keyboard shortcuts"
 description: "Every key in Nimbra for the desktop, grouped the way the in-app shortcuts window groups them."
-date: "2026-12-28"
+date: "2026-12-29"
 category: "Customise"
 categoryOrder: 7
 order: 2
@@ -103,8 +103,12 @@ Dealing with what you read.
 | Original formatting or reader | <Kbd>Shift+V</Kbd> | Switches one message. See [Reading a conversation](/reading) |
 | More actions | <Kbd>Shift+F10</Kbd> or the Menu key, or right-click | Called **Open the context menu** in Settings › Shortcuts and the palette. The menu of the conversation, sidebar row or Space the keys are on |
 | Summarize with AI | <Kbd>Mod+J</Kbd> | Only while [writing help](/writing-help) is set up. Press again to close the summary |
+| Ask about your mail | <Kbd>Mod+Alt+J</Kbd> | Opens or closes [the Ask panel](/ask). Only while writing help is set up |
 | Translate message | No key | Give it one in Settings › Shortcuts. Needs writing help |
 | Translate message to… | No key | Same as above |
+| Show your subscriptions | No key | Opens [Subscriptions](/subscriptions), which has keys of its own |
+| Show history with the sender | No key | Opens [the sender's card](/reading#the-senders-card) |
+| Color mail like this… | No key | Starts a [color rule](/color-rules) from the conversation |
 | Find mail from the sender | No key | |
 | Find all mail with the sender | No key | |
 | Find mail with the same subject | No key | |
@@ -220,22 +224,27 @@ Most shortcuts are the same with Mod standing for ⌘ or Ctrl. These are the one
 
 ## Text fields
 
-Every one-line field (search, the command palette, fields in Settings) knows the usual editing keys.
+Every text field (search, the command palette, addresses, private notes, fields in Settings) knows the usual editing keys.
 
-| Keys | What they do |
-|---|---|
-| <Kbd>Left</Kbd> / <Kbd>Right</Kbd> | Move one character |
-| <Kbd>Shift+Left</Kbd> / <Kbd>Shift+Right</Kbd> | Select one character |
-| <Kbd>Alt+Left</Kbd> / <Kbd>Alt+Right</Kbd> | Move one word |
-| <Kbd>Alt+Shift+Left</Kbd> / <Kbd>Alt+Shift+Right</Kbd> | Select one word |
-| <Kbd>Home</Kbd> / <Kbd>End</Kbd>, <Kbd>Mod+Left</Kbd> / <Kbd>Mod+Right</Kbd> | Go to the start or end |
-| <Kbd>Shift+Home</Kbd> / <Kbd>Shift+End</Kbd>, <Kbd>Mod+Shift+Left</Kbd> / <Kbd>Mod+Shift+Right</Kbd> | Select to the start or end |
-| <Kbd>Ctrl+E</Kbd> | Go to the end |
-| <Kbd>Backspace</Kbd> / <Kbd>Delete</Kbd> | Delete a character |
-| <Kbd>Alt+Backspace</Kbd> / <Kbd>Alt+Delete</Kbd> | Delete a word |
-| <Kbd>Mod+Backspace</Kbd> / <Kbd>Mod+Delete</Kbd> | Delete to the start or end |
-| <Kbd>Mod+A</Kbd>, <Kbd>Mod+C</Kbd>, <Kbd>Mod+X</Kbd>, <Kbd>Mod+V</Kbd> | Select all, copy, cut, paste |
-| <Kbd>Ctrl+Cmd+Space</Kbd> | Characters and emoji (Mac) |
+| What they do | Mac | Windows and Linux |
+|---|---|---|
+| Move one character | <Kbd>Left</Kbd> / <Kbd>Right</Kbd> | <Kbd>Left</Kbd> / <Kbd>Right</Kbd> |
+| Move one word | <Kbd>Alt+Left</Kbd> / <Kbd>Alt+Right</Kbd> | <Kbd>Ctrl+Left</Kbd> / <Kbd>Ctrl+Right</Kbd> |
+| Go to the start or end of the line | <Kbd>Home</Kbd> / <Kbd>End</Kbd>, <Kbd>Cmd+Left</Kbd> / <Kbd>Cmd+Right</Kbd> | <Kbd>Home</Kbd> / <Kbd>End</Kbd> |
+| Go to the start or end of the text | <Kbd>Cmd+Up</Kbd> / <Kbd>Cmd+Down</Kbd> | <Kbd>Ctrl+Home</Kbd> / <Kbd>Ctrl+End</Kbd> |
+| Select as you move | Add <Kbd>Shift</Kbd> | Add <Kbd>Shift</Kbd> |
+| Delete a character | <Kbd>Backspace</Kbd> / <Kbd>Delete</Kbd> | <Kbd>Backspace</Kbd> / <Kbd>Delete</Kbd> |
+| Delete a word | <Kbd>Alt+Backspace</Kbd> / <Kbd>Alt+Delete</Kbd> | <Kbd>Ctrl+Backspace</Kbd> / <Kbd>Ctrl+Delete</Kbd> |
+| Delete to the start or end | <Kbd>Cmd+Backspace</Kbd> / <Kbd>Cmd+Delete</Kbd> | |
+| Undo | <Kbd>Cmd+Z</Kbd> | <Kbd>Ctrl+Z</Kbd> |
+| Redo | <Kbd>Cmd+Shift+Z</Kbd> | <Kbd>Ctrl+Shift+Z</Kbd> or <Kbd>Ctrl+Y</Kbd> |
+| Select all | <Kbd>Cmd+A</Kbd> | <Kbd>Ctrl+A</Kbd> |
+| Copy | <Kbd>Cmd+C</Kbd> | <Kbd>Ctrl+C</Kbd> or <Kbd>Ctrl+Insert</Kbd> |
+| Cut | <Kbd>Cmd+X</Kbd> | <Kbd>Ctrl+X</Kbd> or <Kbd>Shift+Delete</Kbd> |
+| Paste | <Kbd>Cmd+V</Kbd> | <Kbd>Ctrl+V</Kbd> or <Kbd>Shift+Insert</Kbd> |
+| Characters and emoji | <Kbd>Ctrl+Cmd+Space</Kbd> | |
+
+Undo takes back what you typed, deleted or pasted, a word at a time. In a field you haven't typed in, it undoes the last thing you did to your mail. Password fields keep nothing to undo. <Kbd>Ctrl+Insert</Kbd> also copies text selected in an email.
 
 On a Mac, arrows, <Kbd>Home</Kbd>, <Kbd>End</Kbd> and the page keys go straight to the message editor while you write.
 

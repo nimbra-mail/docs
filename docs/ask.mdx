@@ -1,0 +1,78 @@
+---
+title: "Ask about your mail"
+description: "Describe an email to find it, or ask a question and get an answer from your mail, with the emails it comes from."
+date: "2026-12-29"
+category: "AI"
+categoryOrder: 6
+order: 2
+navIcon: "message-circle-question"
+---
+# Ask about your mail
+
+**Ask** is a panel beside your mail where you write in your own words. Describe an email and it finds it, or ask a question and it answers from your mail, with the emails each answer comes from a click away. The model you chose for [writing help](/writing-help) answers.
+
+<Callout type="info">
+  Ask works once writing help is turned on and set up in **Settings › AI**. Nimbra asks before your mail goes to a company, and never sends one your encrypted mail.
+</Callout>
+
+## Open the panel
+
+- Press <Kbd>Mod+Alt+J</Kbd>. Press it again to close the panel.
+- Click the sparkles over a conversation.
+- Press <Kbd>Mod+K</Kbd> and choose **Ask about your mail**.
+
+In a small window, the sidebar and then the list make room for the panel, and come back when you close it. You can change the key in **Settings › Shortcuts**.
+
+## What you can ask
+
+| Ask for | For example | What happens |
+| --- | --- | --- |
+| An email | "the invoice from Orange this autumn" | Your sentence becomes an ordinary search, and the list shows what it finds. |
+| An answer | "what notice did we agree on with Paul?" | Nimbra searches your mail, and the model answers from the conversations found. |
+| The open email | "what do I need to do?" | The model answers from the conversation you have open. |
+| A reply | "tell Mira the 9th is fine" | A draft opens on their newest email. Read it before you send it. |
+
+If it found the wrong thing, say more ("no, the whole year"), or change the search in its field. The buttons over the field are what you could ask next. Nothing is sent until you click one.
+
+It searches the accounts of the [Space](/spaces) you're in, and each Space has its own conversation.
+
+## Check an answer
+
+Each thing an answer says is followed by the email it comes from. Click it to open that email.
+
+The line under the answer says how many emails the AI read, out of how many were found. Click it for the list of them, and for what was searched.
+
+The model reads the newest conversations found: up to 8, or 4 for a model on your computer. If the answer isn't there, it may search twice more, for as many again. When more was found, a button such as **Read 7 more** asks again with those too, up to 32 conversations in all, or 12 for a model on your computer.
+
+<Callout type="warning">
+  A model can be wrong, and it may not have read everything. When a date or an amount matters, open the email it comes from.
+</Callout>
+
+## What it can't do
+
+Ask can't archive, delete, label or send anything. The model has no tools: it can name a search, which Nimbra runs, or write text.
+
+## What is sent, and where
+
+Everything goes to the provider you chose in **Settings › AI**. With a model on your computer, it stays there.
+
+- **To find an email:** your question, the questions before it with their searches, today's date, and whether an email is open. No email is sent.
+- **To answer a question:** that, the answers before it, and the conversations Nimbra found or the one you have open, with their subject, sender names, dates and text.
+- **To search:** the words of the search go to your mail's servers, as when you type one yourself.
+
+The first time, the panel says where your questions and emails will go, and asks once. It asks even if writing help already did, because it can read more than the email you have open.
+
+**Encrypted mail** is never sent to a provider that isn't on your computer. When some was found, the panel says it was left out and that the answer may be incomplete. A model on your computer can read it, and then can't search again from what it read.
+
+**Nothing you ask is kept** once Nimbra closes, not even among your recent searches. **New conversation** forgets it at once.
+
+## Related
+
+<Columns cols={2}>
+<Card title="Writing help" icon="wand-sparkles" href="/writing-help">
+    Choose a provider, and write, summarize and translate.
+</Card>
+<Card title="Search" icon="search" href="/search">
+    Find mail yourself, with every operator.
+</Card>
+</Columns>

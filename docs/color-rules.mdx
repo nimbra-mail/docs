@@ -1,0 +1,88 @@
+---
+title: "Color rules"
+description: "Give conversations in the list a background color by sender, domain, subject, label, attachments or any search."
+date: "2026-12-29"
+category: "Organise"
+categoryOrder: 4
+order: 11
+navIcon: "palette"
+---
+# Color rules
+
+A color rule gives conversations in the message list a background color, so you can tell at a glance who wrote or what it is about. Make one for a client, your team's domain or everything with "invoice" in the subject.
+
+## Color mail like a conversation
+
+<Steps>
+<Step title="Start from a conversation">
+
+Right-click it in the list and choose **Color mail like this…**. It is in the [command palette](/command-palette) too.
+
+</Step>
+<Step title="Choose which mail">
+
+Pick **From** the sender's address, **From anyone at** their domain, or **With this subject…**, where you can shorten or change the words.
+
+</Step>
+<Step title="Pick a color">
+
+There are eight: red, orange, yellow, green, teal, blue, purple and pink.
+
+</Step>
+<Step title="Add it">
+
+Click **Add rule**. If you already have a rule for the same mail, the button is **Update rule**.
+
+</Step>
+</Steps>
+
+## Make a rule with more conditions
+
+Click **More options…** there, or **New rule** in **Settings › Appearance › Color rules**. The form has two ways to choose the mail, and a preview from mail already in your list.
+
+**Form** takes one or more conditions, and mail has to match all of them:
+
+| Condition | Choices |
+| --- | --- |
+| **Sender domain** | is, is not |
+| **Sender** | is, is not |
+| **Subject** | contains, does not contain |
+| **Label** | is, is not |
+| **Attachment** | has, has none |
+| **Status** | unread, read |
+
+**Search syntax** takes the same words as [Search](/search), such as `from:dana`. Search text matches parts of names and addresses, so it can color more mail than the form. Plain words are looked for in people, subjects and previews, not in the whole message.
+
+## Order, edit and delete rules
+
+**Settings › Appearance › Color rules** lists your rules. When several match, the highest one wins. A new rule goes on top.
+
+- **Reorder:** drag a rule, press <Kbd>Up</Kbd> or <Kbd>Down</Kbd> on its handle, or choose **Move up** or **Move down** in its menu.
+- **Edit** opens the form.
+- Turn a rule off to keep it without using it.
+- **Delete…**, in its menu, asks first.
+
+## What a rule colors
+
+- **The sender is whoever wrote last**, not counting you. Your own replies don't change a color.
+- **Mail with a [scam warning](/scam-warnings) gets no color.** A message that failed the checks on its sender never gets a sender's color either.
+- **Every account.** Your rules cover all of them.
+
+Rules are kept on this computer, encrypted. A [settings backup](/backup) carries them, with the addresses and subject words you gave them, and importing one puts its rules in place of yours.
+
+<Callout type="note">
+
+[Account colors](/message-list#account-colors) are something else: a thin bar that shows which account an email came to.
+
+</Callout>
+
+## Related
+
+<Columns cols={2}>
+<Card title="The message list" icon="list" href="/message-list">
+    What each row shows, and how to change the list's look.
+</Card>
+<Card title="Filters" icon="funnel" href="/filters">
+    Label, move or archive mail as it arrives.
+</Card>
+</Columns>

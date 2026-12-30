@@ -6,7 +6,7 @@
 
   <h1>Nimbra Docs</h1>
 
-  <p><strong>Blazing fast mail. No bloat.</strong></p>
+  <p><strong>Mail, minus the wait.</strong></p>
 
   <p>
     The user guide for <a href="https://nimbra.me">Nimbra</a>, the calm, fast email client: every feature of the desktop app on Mac, Windows and Linux,<br />

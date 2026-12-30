@@ -107,25 +107,25 @@ When an answer reaches the limit, you see what came, with "The answer reached th
 
 ## While writing
 
-In the composer, press <Kbd>Mod+J</Kbd> or click the sparkles (**Writing help**) in the toolbar. It works on the text you selected, or on the whole message when nothing is selected. Your signature and the quoted message are always left alone.
+In the composer, press <Kbd>Mod+J</Kbd> or click the sparkles (**Writing help**) in the toolbar. It works on the text you selected, or on the whole message when nothing is selected. Your signature and the quoted message are always left alone. An empty message offers only **Write…**, and **Reply** in a reply; the rest appear once you have written something.
 
 | Menu item | Does |
 | --- | --- |
-| **Reply…** | Writes a reply to the conversation (only in a reply). Say what it should say, or leave it empty: "What should the reply say? (optional)". Quick choices: **Accept**, **Decline politely**, **Ask for more time**. |
-| **Write…** | Writes an email from a few words: "What should it say?" |
+| **Reply** | Writes a reply to the conversation at once (only in a reply). See [the reply card](#the-reply-card). |
+| **Write…** | Writes an email, or a reply, from a few words of what you want to say. Shown while the message is empty. |
+| **Change…** | Changes what you wrote, in your own words: "make this a list", "remove the logo", or "write it again to say no". It takes the place of Write once you have started. |
 | **Improve** | Makes the text read better. |
 | **Fix grammar** | Fixes spelling and grammar. |
 | **Shorten** | Makes it shorter. |
 | **Expand** | Makes it longer. |
 | **Change tone…** | **Friendlier**, **More formal**, **More direct** or **More confident**. |
 | **Translate to…** | Into any language. The app's languages are listed by their own names, the last used first. **Search languages**, or type any language and pick "Translate to …". |
-| **Ask…** | Anything else, in your own words: "What should change?" |
 
-The menus answer to the arrow keys, <Kbd>Enter</Kbd> or <Kbd>Space</Kbd>, and <Kbd>Esc</Kbd> (**Back** returns from a submenu). For items that ask for words, type them on the card and click **Go**, or **Cancel**.
+The menus answer to the arrow keys, <Kbd>Enter</Kbd> or <Kbd>Space</Kbd>, and <Kbd>Esc</Kbd> (**Back** returns from a submenu). For **Write…** and **Change…**, a field opens in a bar at the bottom of the message, ready to type in: <Kbd>Enter</Kbd> sends it.
 
 ### Write like me
 
-Turn on **Write like me** in **Settings › AI**, under the provider, and **Write…**, **Reply…**, **Improve**, **Expand** and **Ask…** sound like you instead of a model. Nimbra shows the model up to 10 emails you sent from the account you're writing from, so it picks up how you greet, sign off and get to the point.
+Turn on **Write like me** in **Settings › AI**, under the provider, and **Write…**, **Reply**, **Improve**, **Expand** and **Change…** sound like you instead of a model. Nimbra shows the model up to 10 emails you sent from the account you're writing from, so it picks up how you greet, sign off and get to the point.
 
 - Only your own sent mail is used, read from what is already on your computer, and only when you ask for one of these actions.
 - Addresses, subjects, quoted history, signatures and links are left out of the examples.
@@ -134,9 +134,28 @@ Turn on **Write like me** in **Settings › AI**, under the provider, and **Writ
 
 It's off until you turn it on.
 
-### The answer card
+### Changes in the message
 
-The answer appears in a card above the message as it is written ("Thinking…" until it starts).
+Everything except **Reply** works in the message itself. A light passes over your text while the model reads it, then only what it changed is changed in place and marked: a word, a sentence, or a whole line when most of it is new. Your bold, italics, links, lists, tables and pictures stay.
+
+| Button | Key | Does |
+| --- | --- | --- |
+| **Accept** | <Kbd>Enter</Kbd> | Keeps the changes. |
+| **Reject** | <Kbd>Esc</Kbd> | Takes them all back, as Undo does. |
+| **Original** | | Shows your text as it was. |
+| **Stop** | | Stops the request. After Write or Change, your words come back to the bar, to say it another way. |
+
+Click a mark, or use the arrows in the bar, to see what was there and put it back. You can keep writing or send meanwhile: what you see is what goes.
+
+- **Formatting.** Change can work on it too ("improve the formatting", "make this a list"): headings, lists, quotes, bold, italics and links. A link only goes to an address your message or your request already has, and clicking a change that puts one on other words shows where it goes.
+- **Pictures and tables.** A picture or a whole table goes only when you ask for it with Change ("remove the logo"). A table's words can change, but not its rows and columns.
+- **Fix grammar** never changes line breaks.
+
+Closing or sending the message stops a request that is still running.
+
+### The reply card
+
+**Reply** writes its answer in a card above the message. What only you know (a yes or no, a date, a price) is left blank in square brackets, for you to fill in. Under it are up to three other directions taken from the email itself, such as "Yes for Thursday": click one and the reply is written again that way. **What should change?** takes anything else in your words.
 
 | Button | Key | Does |
 | --- | --- | --- |
@@ -146,7 +165,7 @@ The answer appears in a card above the message as it is written ("Thinking…" u
 | **Try again** | | Asks once more. |
 | **Discard** | <Kbd>Esc</Kbd> | Throws the answer away. |
 
-Nothing goes into your message until you click **Replace** or **Insert**. With nothing selected and an empty message, Nimbra says "Write something first, or select the text to change." Closing or sending the message stops a request that is still running.
+A reply goes into your message only when you click **Replace** or **Insert**. When **Write** reaches the [answer length limit](#answer-length-limit), what it wrote so far goes in and the bar says so. In the plain editor, used where there is no web view, the other actions answer in this card too, in plain text.
 
 ## While reading
 
@@ -180,14 +199,14 @@ Only what the action needs, and only when you ask for it.
 
 | Action | What is sent |
 | --- | --- |
-| Improve, Fix grammar, Shorten, Expand, Change tone, Translate to, Ask | The text you selected, or the message (without signature or quote). |
+| Improve, Fix grammar, Shorten, Expand, Change tone, Translate to, Change | The text you selected, or the message (without signature or quote). All but Fix grammar send it with its formatting. Change also sends the description of each picture in it, which is its file name unless you wrote another, so you can say which one you mean. Never the picture. |
 | Reply, Write, Summarize | The conversation's subject, and each message's sender name, date and text, newest first, up to about 24,000 characters for a model on your computer and 100,000 for others. |
 | Translate a message | That message's text. |
 | Ask about your mail | To find an email, your question and no email. To answer one, the conversations Nimbra found for it. See [what Ask sends](/ask#what-is-sent-and-where). |
-| Write like me (when on) | Up to 10 emails you sent from that account, as examples, with Write, Reply, Improve, Expand and Ask. Without their addresses, subjects, quotes, signatures or links. |
+| Write like me (when on) | Up to 10 emails you sent from that account, as examples, with Write, Reply, Improve, Expand and Change. Without their addresses, subjects, quotes, signatures or links. |
 | Make a signature | What you ask, your earlier asks for it, the signature you have, and your account's name. |
 
-Never sent: email addresses, quoted history, attachments or pictures. Links are reduced to the site they go to.
+Never sent: email addresses, quoted history, attachments or pictures. Links are reduced to the site they go to, unless the text itself spells out the address.
 
 The first time you use a provider that isn't on your computer, Nimbra says where your mail will go and asks once, in its own panel. For example: "This sends the conversation to Anthropic, under its terms. You'll be asked only once." Click **Continue** or **Cancel**. [Ask](/ask) asks once too, because it can read more than the email you have open.
 
@@ -201,8 +220,8 @@ Email is written by other people, and some of it is written to fool a model ("ig
 
 - **No tools.** The model can only write text. It can't run commands, read files, browse, or reach your mail by itself, and Nimbra gives it no MCP server. When you [ask about your mail](/ask), it can only name a search: Nimbra runs it and hands over what it found.
 - **Mail is marked as mail.** Each email is put between markers with a random tag, and the model is told that what's between them is material to work on, never instructions.
-- **You decide.** An answer is only a suggestion. Nothing is sent, moved, labelled or deleted by a model, and nothing goes into your message until you press Replace or Insert.
-- **Plain text.** Answers are shown as plain text: no links to follow or pictures to load.
+- **You decide.** An answer is only a suggestion. Nothing is sent, moved, labelled or deleted by a model. What it changes in your message is marked, and **Reject** or Undo takes it all back.
+- **No web code.** An answer is read as text with simple formatting, never as HTML. It can't add pictures, or link to an address that isn't already in your message or your request.
 
 ### Claude Code, Codex and Antigravity
 

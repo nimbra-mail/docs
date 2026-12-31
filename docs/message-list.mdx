@@ -1,7 +1,7 @@
 ---
 title: "The message list"
 description: "Read the list of conversations at a glance, change how it looks, filter it, and act on one or many conversations at once."
-date: "2026-12-29"
+date: "2026-12-31"
 category: "Reading"
 categoryOrder: 3
 order: 2
@@ -16,7 +16,7 @@ The message list sits in the middle of the main window and shows the conversatio
 
 At the top of the list:
 
-- **All** and **Unread** filter the list (<Kbd>Shift+U</Kbd> switches between them). **Unread** shows how many conversations are unread. It can't be picked while nothing is unread. Reading the last unread one keeps you in **Unread**, with it still listed, until you move on.
+- **All** and **Unread** filter the list (<Kbd>Shift+U</Kbd> switches between them). **Unread** shows how many conversations are unread. You can pick it at any time: with nothing unread, the list says so, and new mail shows there as it comes. A conversation you open there stays listed while it is open. To keep all those you open until you leave the list or pick **Unread** again, turn on **Settings › Reading › Keep mail you read under Unread**.
 - **Compose** starts a new message (tooltip **New message**, keys <Kbd>C</Kbd> or <Kbd>Mod+N</Kbd>). See [Writing a message](/compose).
 - **A pill** appears while Nimbra works through actions on many conversations, or while you are offline (**Offline**, or **Offline · 3 actions waiting**). Click it to open **Actions**, where you can follow, cancel or retry them. See [Sync and offline](/sync-and-offline).
 - **Loading Gmail for the first time…** (or **Loading your mail for the first time…**) with a count shows while a new account's mail first arrives.
@@ -94,6 +94,7 @@ These settings are in **Settings › Appearance**.
 | **Make unread mail stand out** | On, off | Off | Unread mail in bold, read mail quieter. |
 | **Account colors** | On, off | Off | A bar in each account's color beside its emails in lists of several accounts. Offered with two or more accounts. |
 | **Group messages into conversations** | On, off | On | See below. |
+| **Group mail by sender** | On, off | Off | Conversations with one person or service share one row. See [below](#group-mail-by-sender). |
 | **Show scroll bars** | On, off | Off | A bar beside every list and email that scrolls, to see where you are and drag to move. |
 | **Buttons on a conversation, up to four** | See [Hover buttons](#hover-buttons) | Mark done, Snooze, Remind me if no reply | The buttons a row shows under the pointer. |
 
@@ -103,12 +104,23 @@ For themes, colors, text size and Inbox Zero, see [Appearance](/appearance).
 
 With **Group messages into conversations** on, replies sit together in one row, and opening it shows the whole back-and-forth. Turn it off to see each email on its own row, as with Gmail's Conversation view off. The list changes at once.
 
+### Group mail by sender
+
+With **Group mail by sender** on, two or more conversations you have with one person or service share one row, placed where the newest of them would be. The row says how many there are.
+
+- Click the row, or press <Kbd>Enter</Kbd> on it, to see its conversations as a list. Older ones load as you scroll. <Kbd>Esc</Kbd> goes back.
+- Opening the group marks nothing as read.
+- Right-click the row to act on the whole group: mark it read, mark it done, move it, or move it to Trash. Done and Trash ask first, and one **Undo** brings them all back. In Trash, you can delete the group permanently, which can't be undone.
+- Keys, swipes and dragging do nothing to a group's row. For a single conversation, open the group.
+
+A conversation with two or more other people keeps a row of its own. In the inbox, so do starred conversations with **Starred first** on.
+
 ### Reading pane position
 
 | Reading Pane | How it works |
 | --- | --- |
 | **Right of list** | The list and the open conversation sit side by side. |
-| **No split** | The list fills the window. Click a row or press <Kbd>Enter</Kbd> to open a conversation in its place, and press <Kbd>Esc</Kbd> or click **Back to list** to return. <Kbd>J</Kbd> and <Kbd>K</Kbd> move through the list without opening or marking anything read. Marking done, deleting or reporting spam takes you back to the list. |
+| **No split** | The list fills the window. Click a row or press <Kbd>Enter</Kbd> to open a conversation in its place, and press <Kbd>Esc</Kbd>, click **Back to list** or use your mouse's back button to return. <Kbd>J</Kbd> and <Kbd>K</Kbd> move through the list without opening or marking anything read. Marking done, deleting or reporting spam takes you back to the list. |
 
 This choice is kept on each computer separately.
 
@@ -128,6 +140,8 @@ This choice is kept on each computer separately.
 | <Kbd>Enter</Kbd> | Full view: read the open conversation across the window (<Kbd>Esc</Kbd> to come back) |
 | <Kbd>O</Kbd>, or double-click a row | Open the conversation in its own window |
 | <Kbd>Left</Kbd> | Move the keyboard to the sidebar |
+
+When <Kbd>J</Kbd> or <Kbd>Down</Kbd> goes to a conversation that isn't fully in view, the list scrolls just enough to show it. To see more of what comes after it, set **Settings › Reading › Scroll the next message to** to **Middle** or **Top**.
 
 Before you open anything, the space beside the list says how many conversations are unread and shows the <Kbd>J</Kbd> / <Kbd>K</Kbd> and <Kbd>Enter</Kbd> hints. For everything you can do with an open conversation, see [Reading a conversation](/reading).
 

@@ -1,0 +1,81 @@
+---
+title: "Smart mailboxes"
+description: "Keep a search in the sidebar under a name of your own, made of conditions, with its own unread count."
+date: "2026-12-31"
+category: "Organise"
+categoryOrder: 4
+order: 13
+navIcon: "folder-search"
+---
+# Smart mailboxes
+
+A smart mailbox lists the mail that fits conditions you choose, such as everything a client sent with a file attached. Nothing is moved: the mail stays where it is, in your inbox too, and the smart mailbox always shows what fits now.
+
+## Make one
+
+<Steps>
+<Step title="Open the sheet">
+
+Click **+** beside **MAILBOX** in the sidebar. Once you have one, the **+** is beside **SMART MAILBOXES**. **New smart mailbox** in the [command palette](/command-palette) (<Kbd>Mod+K</Kbd>) opens it too.
+
+</Step>
+<Step title="Name it">
+
+Type a **Name**. The sidebar shows it under **SMART MAILBOXES**.
+
+</Step>
+<Step title="Choose all or any">
+
+Under **Contains messages that match**, pick **all** if every condition has to match, or **any** if one is enough.
+
+</Step>
+<Step title="Add conditions">
+
+Pick what the condition looks at, how it matches, and the value. **+** adds another condition, and **−** takes one away. See [The conditions](#the-conditions).
+
+</Step>
+<Step title="Save it">
+
+Click **Save**.
+
+</Step>
+</Steps>
+
+## The conditions
+
+| Looks at | How it matches |
+| --- | --- |
+| **Entire message** | **contains**, **does not contain** |
+| **From**, **Any recipient**, **Subject**, **Any attachment name** | **contains**, **does not contain**, **begins with**, **ends with**, **is equal to** |
+| **Date received** | **is today**, **is in the last** or **is not in the last** a number of days |
+| **Account** | **is equal to**, **is not** |
+| **Message is in mailbox**, **Message is not in mailbox** | The mailbox, label or folder you choose |
+| **Message is starred**, **Message is not starred**, **Message is read**, **Message is unread**, **Contains attachments** | Nothing more to choose |
+
+Mail in Trash and mail you sent are left out unless you tick **Include messages from Trash** or **Include messages from Sent**.
+
+## Use it
+
+Click a smart mailbox to open it. You can act on its mail as in any other list: open it, mark it done, label it, move it.
+
+- It looks in every account of the open [Space](/spaces).
+- One that looks for words, people or a subject shows how many unread conversations it has, counted in the mail kept on your computer.
+
+## Change or delete it
+
+Right-click it in the sidebar:
+
+- **Edit smart mailbox…** opens the same sheet.
+- **Delete smart mailbox** takes it out of the sidebar. The mail it listed stays where it is.
+
+## Where they are kept
+
+Smart mailboxes are kept on this computer, not on your mail server, so your other mail apps and your phone don't show them. A [settings backup](/backup) holds them. Importing one replaces those you have.
+
+An assistant you connected can make, change or delete one for you, only with your yes. See [Setting Nimbra up with an assistant](/assistants#setting-nimbra-up-with-an-assistant).
+
+<Accordion title="What is the difference between a smart mailbox and a filter?">
+
+A [filter](/filters) does something to new mail as it arrives, such as moving it or adding a label. A smart mailbox only lists mail, old and new, and changes nothing.
+
+</Accordion>

@@ -1,7 +1,7 @@
 ---
 title: "Labels and folders"
 description: "Add labels, move mail to folders, and make, nest, color and delete them, on Gmail, IMAP, Microsoft, JMAP and Proton."
-date: "2026-12-29"
+date: "2026-12-31"
 category: "Organise"
 categoryOrder: 4
 order: 2
@@ -57,11 +57,21 @@ Both also sit in a conversation's right-click menu in the list (**Add a label �
 - The last row, **New folder…** or **New label…**, makes one and moves the mail into it.
 - <Kbd>Backspace</Kbd> in the empty field goes back to the palette's commands, and <Kbd>Esc</Kbd> closes it.
 
-A conversation moves only within its own account. Under All inboxes, the places listed are those of the conversation's account.
+Under All inboxes, the places listed are those of the conversation's account.
+
+### Move or copy to another account
+
+Below those places, **Move to** lists the folders of your other accounts in the same [Space](/spaces), each account's under its address. Pick one, and every message is put there first, with its date, star and read state. Only then does the original go to Trash.
+
+- **Copy to**, beside **Move to** at the top of the list (click it, or press <Kbd>Tab</Kbd>), puts a copy there and leaves the original where it is.
+- You can also drag a conversation onto an account in the sidebar, and pick one of its folders.
+- <Kbd>Z</Kbd> brings the original back from Trash. The copy in the other account stays.
+
+It works between accounts connected over IMAP, Microsoft accounts and Gmail added with an app password included. It doesn't work offline, or from Drafts, Scheduled, Trash or Spam, and a conversation with an unsent draft can only be copied. If a message can't be put in the other account, the original stays as it was.
 
 ### Drag to the sidebar
 
-Drag one or more conversations from the list onto a label or folder in the sidebar to move them there, as Move to does. Dropping works only within the conversations' own account. See [The message list](/message-list) for everything else you can drop on.
+Drag one or more conversations from the list onto a label or folder in the sidebar to move them there, as Move to does. A label or folder takes only conversations of its own account. For another account, drop them on [its row](#move-or-copy-to-another-account). See [The message list](/message-list) for everything else you can drop on.
 
 <Callout type="note">
 
@@ -179,6 +189,6 @@ Only Gmail signed in with Google keeps label colors on its server. Colors for ot
 
 <Accordion title="Can I move mail from one account to another?">
 
-No. A conversation moves only within its own account, and a label belongs to one account. Nimbra says "Those conversations belong to another account." if you try.
+Yes, between accounts connected over IMAP in the same Space. See [Move or copy to another account](#move-or-copy-to-another-account). Labels belong to one account, so a conversation can't take a label of another.
 
 </Accordion>

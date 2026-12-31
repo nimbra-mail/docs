@@ -45,6 +45,12 @@ Each row's time is written the shortest way that's still clear: the time for tod
 | **Default** | Every conversation by date |
 | **Starred first** | Starred conversations at the top under **STARRED**, then the rest under **EVERYTHING ELSE** |
 
+### Star or flag
+
+If you are used to flags, set **Settings › Appearance › Star or flag** to **Flag**. A flag then takes the star's place everywhere: on rows and buttons, in the sidebar (**Flagged**), in menus, filters and smart mailboxes, and in **Flagged first** in place of Starred first. The key stays <Kbd>S</Kbd>.
+
+It is one mark, shown either way. An email you flag here is starred or flagged in your other mail apps too, and what you starred before shows a flag. In search, `is:starred` and `is:flagged` find the same mail.
+
 ### New senders
 
 With [Gatekeeper](/gatekeeper) on, people you don't know who wrote to you are listed under **NEW SENDERS** at the top of the inbox, each with **Accept** and **Block**, and a warning when their mail looks like a scam. The section is there only while someone waits.
@@ -56,7 +62,7 @@ Each row shows:
 - **Who is in the conversation**: up to two names with their pictures stacked, and how many more (such as "Ana, Ben +2"). You appear as **Me**.
 - **The subject** and **the start of the latest email**.
 - **The time**: in the Inbox, of the last email you received, so replying doesn't move a conversation up. In Sent, Drafts and All Mail, of the latest email, yours included. For a snoozed conversation, when it comes back.
-- **A filled star** when it is starred.
+- **A filled star** when it is starred, or a flag with [**Star or flag**](#star-or-flag) set to **Flag**.
 - **A paperclip** when it has attachments, and **a small calendar** when it carries a calendar invitation. On Gmail accounts these marks can appear a moment after the rows, because Nimbra asks Gmail for them separately.
 - **Label chips** for the labels it has, as many as fit. The rest are counted, as in **+2**: point at the count to see their names. Click a chip's **×** to remove that label. A label's own chip isn't shown while you are looking at that label.
 - **Your note**, on one line under the row, when the conversation has one. Click it to edit it. See [Private notes](/notes).
@@ -82,7 +88,7 @@ A [color rule](/color-rules) gives conversations a background color by sender, s
 
 ## Change how the list looks
 
-These settings are in **Settings › Appearance**.
+These settings are in **Settings › Appearance**. To set most of them at once, start from a [preset](/appearance#presets): **Nimbra**, **Gmail**, **Apple Mail** or **Outlook**.
 
 | Setting | Choices | Default | What it does |
 | --- | --- | --- | --- |
@@ -91,6 +97,9 @@ These settings are in **Settings › Appearance**.
 | **Between messages** | **None**, **Lines**, **Stripes** | None | Separates rows with a thin line, or a faint background on every other row. |
 | **Subject on its own line** | On, off | On | In the message list, the start of the email goes under the subject. Not offered with Below list or No split at Comfortable or Compact. |
 | **Preview on two lines** | On, off | Off | Under the subject, the start of the email takes two lines, in the space of one. Offered at Default density with Subject on its own line on. |
+| **Column titles** | On, off | Off | **From**, **Subject** and **Received** over the list. Offered with Below list or No split at Comfortable or Compact. |
+| **Always show checkboxes** | On, off | Off | A checkbox in the place of each sender's picture, not only under the pointer. |
+| **Star or flag** | **Star**, **Flag** | Star | See [Star or flag](#star-or-flag). |
 | **Make unread mail stand out** | On, off | Off | Unread mail in bold, read mail quieter. |
 | **Account colors** | On, off | Off | A bar in each account's color beside its emails in lists of several accounts. Offered with two or more accounts. |
 | **Group messages into conversations** | On, off | On | See below. |
@@ -169,7 +178,7 @@ Pick conversations to act on many at once:
 
 | To | Do this |
 | --- | --- |
-| Pick a conversation | Point at its picture: it turns into a check box (**Select**). Click it. Or <Kbd>Mod</Kbd>-click the row. |
+| Pick a conversation | Point at its picture: it turns into a check box (**Select**). Click it. With **Always show checkboxes** on, the check boxes are always there. Or <Kbd>Mod</Kbd>-click the row. |
 | Pick a range | <Kbd>Shift</Kbd>-click another row. |
 | Pick the open conversation | Press <Kbd>X</Kbd>. Press it again to unpick it. |
 | Pick the next one or the one above too | <Kbd>Shift+Down</Kbd> or <Kbd>Shift+J</Kbd>, <Kbd>Shift+Up</Kbd> or <Kbd>Shift+K</Kbd> |

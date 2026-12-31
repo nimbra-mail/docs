@@ -1,7 +1,7 @@
 ---
 title: "Troubleshooting"
 description: "Fixes for sign-in, sync, notifications, sending and other problems in Nimbra for iPhone and iPad."
-date: "2026-12-27"
+date: "2026-12-31"
 category: "Settings"
 categoryOrder: 3
 order: 6
@@ -60,13 +60,13 @@ Nimbra couldn't show Google's or Microsoft's sign-in page. Check that the iPhone
 
 <Accordion title="An account says it was signed out">
 
-**This account was signed out. Sign in again to keep getting mail.** This happens when you change your password, or the provider ends Nimbra's access. Open **Settings**, tap the account and tap **Sign in again**. See [Settings reference](/ios/settings#account-page).
+**This account was signed out. Sign in again to keep getting mail.** This happens when you change your password, or the provider ends Nimbra's access. The Inbox shows it too, with **Sign in again**. You can also open **Settings**, where the account is on the first page. See [Settings reference](/ios/settings#account-page).
 
 </Accordion>
 
 <Accordion title="New mail doesn't show up while Nimbra is open">
 
-Pull down on the list to check now. If the top of the Inbox says **OFFLINE**, Nimbra can't reach your mail: check the connection. **Settings › Mail › Check for mail** sets how often Nimbra looks while open (30 seconds by default).
+Pull down on the list to check now. If the top of the Inbox says **OFFLINE**, Nimbra can't reach your mail: check the connection. **Settings › Notifications › Check for mail** sets how often Nimbra looks while open (30 seconds by default).
 
 </Accordion>
 
@@ -90,13 +90,13 @@ Nimbra's sign-ins and the key to your mail are in the iPhone's Keychain, which o
 
 <Accordion title="Nimbra takes a lot of space on my iPhone">
 
-Each account's page in Settings shows how much it takes under **STORAGE**. **Clear this account's mail** frees it; the mail stays on the server and downloads again as you need it. **Settings › Privacy & Security › Clear mail kept on this iPhone** does it for every account. Both also delete blocked senders and address suggestions, and keep your snoozes, reminders and messages waiting to be sent.
+Each account's page, in **Settings › Accounts and Spaces**, shows how much it takes under **STORAGE**. **Clear this account's mail** frees it; the mail stays on the server and downloads again as you need it. **Settings › Privacy & Security › Clear mail kept on this iPhone** does it for every account. Both also delete blocked senders and address suggestions, and keep your snoozes, reminders and messages waiting to be sent.
 
 </Accordion>
 
 <Accordion title="My inbox has no categories any more">
 
-Inbox categories are off until you choose them, on Gmail too. Turn them on in **Settings**, on the account's page, under **Inbox categories**. See [Inbox categories](/ios/inbox#inbox-categories).
+Inbox categories are off until you choose them, on Gmail too. Turn them on in **Settings › Accounts and Spaces**, on the account's page, under **Inbox categories**. See [Inbox categories](/ios/inbox#inbox-categories).
 
 </Accordion>
 
@@ -114,7 +114,7 @@ How fast you hear about new mail depends on the account: Microsoft (without filt
 
 Check, in order:
 
-1. **Settings › Mail › Notifications › Notify me about new mail** is on.
+1. **Settings › Notifications › Notify me about new mail** is on.
 2. The account's switch under **FROM** is on, and its [Space](/ios/spaces) isn't muted. If the account is set to **Notify only for important mail**, the rest stays quiet.
 3. **Notify about** is set the way you expect: **Inbox** doesn't notify for mail in your own folders. Mail your [filters](/ios/filters) mark as read, move or take out of the inbox doesn't notify either.
 4. iOS allows Nimbra's notifications: the iPhone's **Settings › Notifications › Nimbra**. A Focus can hold them back too.
@@ -130,7 +130,7 @@ These accounts have no push: while Nimbra is closed, iOS decides when it may che
 
 <Accordion title="Sign in to this account again to get its new mail the moment it arrives.">
 
-The account was signed in before push existed. Open its page in **Settings** and sign in again; from then on, its new mail arrives by push.
+The account was signed in before push existed. Open its page in **Settings › Accounts and Spaces** and sign in again; from then on, its new mail arrives by push.
 
 </Accordion>
 
@@ -200,7 +200,7 @@ Check that you have Full Access to it and that IMAP is on for it; your admin can
 
 <Accordion title="Images don't show in a message">
 
-Tap **Load images** in the message. Images wait for it when **Settings › Appearance › Load remote images** is off, and even with it on in Spam and Trash, in reader view, and in conversations encrypted with S/MIME. If a strip says **Images are hidden in reader mode.**, tap **Show images**. See [Reading mail](/ios/reading#remote-images).
+Tap **Load images** in the message. Images wait for it when **Settings › Reading › Load remote images** is off, and even with it on in Spam and Trash, in reader view, and in conversations encrypted with S/MIME. If a strip says **Images are hidden in reader mode.**, tap **Show images**. See [Reading mail](/ios/reading#remote-images).
 
 </Accordion>
 
@@ -246,4 +246,4 @@ A settings backup is never larger than 8 MB, so Nimbra doesn't open a bigger fil
 
 ## Still stuck?
 
-If something doesn't work as these pages say, report it in the [iOS repository's issues](https://github.com/nimbra-mail/ios/issues), with your iPhone or iPad model, its iOS version, and the version shown in **Settings › About**.
+If something doesn't work as these pages say, report it in the [iOS repository's issues](https://github.com/nimbra-mail/ios/issues), with your iPhone or iPad model, its iOS version, and the version shown in **Settings › Backup and About**.

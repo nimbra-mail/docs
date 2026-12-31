@@ -1,7 +1,7 @@
 ---
 title: "Writing and sending"
 description: "Write, reply and forward on iPhone and iPad: recipients, From addresses, formatting, attachments, signatures, encryption, drafts, Undo send and Send later."
-date: "2026-12-29"
+date: "2026-12-31"
 category: "Mail"
 categoryOrder: 2
 order: 3
@@ -15,9 +15,11 @@ Compose opens as a sheet over your mail. Write, format, attach photos and files,
 
 - **New message**: **Compose** in the bar at the bottom on iPhone, or <Kbd>Cmd+N</Kbd> on an iPad keyboard.
 - **Reply**, **Reply all**, **Forward** or **Forward as attachment** from a conversation (see [Reading mail](/ios/reading)).
-- A template in **Mailboxes › Templates** starts a message with it. See [Templates](/ios/templates).
+- A template in **Templates**, among your mailboxes, starts a message with it. See [Templates](/ios/templates).
 - A row in **Drafts** or **Scheduled** opens that message.
 - A `mailto:` link in mail you read, or an unsubscribe by mail.
+
+A reply opens with the cursor in the message. Tap anywhere in the message to write.
 
 ## The fields
 
@@ -32,9 +34,9 @@ Tap a field's label to jump into it.
 
 ### Recipients
 
-Each address becomes a chip with an **✕** to remove it. A comma, a semicolon, Return, or leaving the field finishes an address.
+Each address becomes a chip with an **✕** to remove it. A comma, a semicolon, Return, or leaving the field finishes an address. If what you typed isn't one, it turns red and Nimbra says so.
 
-As you type, **Suggestions** float under the field, best first. They come from people in your mail and, if you turned it on, Apple Contacts. Your own addresses and people already on the message are left out. Matching ignores accents, so "eva" finds "Éva".
+As you type, **Suggestions** float under the field, best first. Tap one, or **Next** on the keyboard for the highlighted one. They come from people in your mail and, if you turned it on, Apple Contacts. Your own addresses and people already on the message are left out. Matching ignores accents, so "eva" finds "Éva".
 
 ### From
 
@@ -99,6 +101,7 @@ With **Done after reply or forward** on (off by default), sending a reply or for
 - Swiping the sheet down saves it to Drafts.
 - Tapping **✕** on a new message with something in it asks **Save this draft?** with **Save draft**, **Delete draft** and **Keep writing**.
 - If you close a message while offline, Nimbra keeps it: "You're offline. Your draft is kept on this iPhone and saved to Drafts when you're back." **Undo** opens it again.
+- If iOS closes Nimbra while you write, your message isn't lost. The next time you open Nimbra it says "Your unsent message was kept." Tap **Open** to go on.
 
 If you change the same draft on another device, Nimbra tells you while you write. For example: "This draft was deleted from another device. Keep writing to save it as a new draft." or "This message was already sent from another device. Keep writing to save your changes as a new draft."
 
@@ -144,7 +147,7 @@ In the formatting bar, tap **Send later**. The sheet shows the message's subject
 </Step>
 <Step title="Done">
 
-Nimbra says "Scheduled for" the time you chose. The message waits in Drafts until then, and in [Scheduled](/ios/mailboxes#scheduled) in the Mailboxes tab.
+Nimbra says "Scheduled for" the time you chose. The message waits in Drafts until then, and in [Scheduled](/ios/mailboxes#scheduled), among your mailboxes.
 
 </Step>
 </Steps>
@@ -164,7 +167,7 @@ Nimbra sends it from this iPhone at that time, or as soon as iOS lets it run aft
 
 ### Change or cancel a scheduled message
 
-Open **Mailboxes › Scheduled** and touch and hold the message:
+Open **Scheduled** and touch and hold the message:
 
 | Item | What it does |
 |---|---|

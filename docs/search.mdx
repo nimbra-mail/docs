@@ -1,7 +1,7 @@
 ---
 title: "Search"
 description: "Find any email fast, with people, places, search words and dates, on every kind of account."
-date: "2026-12-29"
+date: "2026-12-31"
 category: "Organise"
 categoryOrder: 4
 order: 12
@@ -39,9 +39,22 @@ The panel fills in sections while you type:
 | **FOLDERS AND LABELS** | Mailboxes, folders and labels whose name matches. Pick one to open it. |
 | **See all N results for "…"** | The last row, when there are more results than the panel shows. It reads "about N" when a server can only estimate. |
 
+While Nimbra is still looking and has nothing to list yet, it says **Searching mail**.
+
 A conversation found by its [private note](/notes) shows the note in place of the start of the email.
 
 The full list opens in the message list under the heading **Results for "…"**, with a count. Each result shows which mailbox it's in when that isn't obvious (Inbox, Sent, Drafts, Done, Trash, Spam or Scheduled), and you can act on results as on any list: open, mark done, label, move, and so on. **Create filter**, beside the heading, starts a [filter](/filters) for new mail that matches what you searched for.
+
+### Close matches
+
+Search also finds words close to those you type:
+
+- **invoices** finds "invoice" too, and **super nova** finds "supernova".
+- Files are found by their names.
+- When little is found, words that contain yours count too.
+- When nothing is found, words a letter or two away do, so a small typo still finds your mail.
+
+To search for words exactly as you type them, put them in quotes: `"invoices"`.
 
 ### Completing search words
 
@@ -80,7 +93,7 @@ Trash and Spam are left out unless you ask. Turn on the **Trash and Spam** switc
 
 ### Offline
 
-Mail kept on this computer is searched with a local index, so search works offline and finds what Nimbra has downloaded. When you're back online, the server's results join in. How much mail is kept is set in **Settings › Privacy & Security › Keep mail on this computer for**. See [Sync and offline](/sync-and-offline).
+Mail kept on this computer is searched with a local index, so search works offline and finds everything Nimbra has downloaded, with more results loading as you scroll. When you're back online, the server's results join in. How much mail is kept is set in **Settings › Privacy & Security › Keep mail on this computer for**. See [Sync and offline](/sync-and-offline).
 
 ## Search words
 
@@ -89,7 +102,7 @@ Search words narrow a search. Type them before or after your plain words, in any
 | Search word | Finds | Example |
 | --- | --- | --- |
 | *plain words* | Mail with those words anywhere, and conversations whose [private note](/notes) has them | `invoice march` |
-| `"exact phrase"` | Mail with those words together, in that order | `"quarterly report"` |
+| `"exact phrase"` | Mail with exactly those words together, in that order | `"quarterly report"` |
 | `from:` | Mail from someone (name or address) | `from:ana@example.com` |
 | `to:` | Mail sent to someone | `to:ben` |
 | `cc:` | Mail with someone in Cc | `cc:team@example.com` |
@@ -162,6 +175,8 @@ A search can be up to 500 characters long.
 | `"board meeting" OR "board call"` | Either phrase |
 | `is:unread in:Receipts` | Unread mail in your Receipts folder or label |
 | `filename:pdf before:2025` | PDFs from before 2025 |
+
+To keep a search you use often in the sidebar, make a [smart mailbox](/smart-mailboxes).
 
 ## Find related mail
 

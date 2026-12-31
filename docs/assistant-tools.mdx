@@ -1,7 +1,7 @@
 ---
 title: "Assistant tools reference"
 description: "Every tool Nimbra offers to MCP assistants, with its parameters, the level it needs, search operators and rate limits."
-date: "2026-12-29"
+date: "2026-12-31"
 category: "AI"
 categoryOrder: 6
 order: 4
@@ -29,8 +29,10 @@ The server is called `nimbra`, so an assistant shows its tools as, for example, 
 | [`search_files`](#search_files) | Read | Files you've sent and received, by name, kind and sender. |
 | [`search_notes`](#search_notes) | Read | Your private notes on conversations, by words or all of them. |
 | [`list_filters`](#list_filters) | Read | The account's filters: what each matches, and what it does to new mail. |
+| [`list_smart_mailboxes`](#list_smart_mailboxes) | Read | Your smart mailboxes and their conditions. |
+| [`list_settings`](#list_settings) | Read | The settings `change_setting` can change, and their values. |
 | [`show_mail`](#show_mail) | Read | Shows emails in the assistant's conversation, as a list. |
-| [`change_threads`](#change_threads) | Triage | Archive, trash, star or mark conversations read or unread. |
+| [`change_threads`](#change_threads) | Triage | Archive, trash, star, report as spam (or not spam) or mark conversations read or unread. |
 | [`change_messages`](#change_messages) | Triage | Trash, star or mark single messages read or unread. |
 | [`label_threads`](#label_threads) | Triage | Add or remove one of the account's labels. |
 | [`snooze_threads`](#snooze_threads) | Triage | Snoozes conversations until a time, or cancels their snooze. |
@@ -38,6 +40,10 @@ The server is called `nimbra`, so an assistant shows its tools as, for example, 
 | [`set_note`](#set_note) | Triage | Writes your private note on a conversation, or removes it. |
 | [`create_filter`](#create_filter) | Triage | Asks you to add a filter for new mail. |
 | [`delete_filter`](#delete_filter) | Triage | Asks you to delete one of the account's filters. |
+| [`create_smart_mailbox`](#create_smart_mailbox) | Triage | Asks you to add a smart mailbox. |
+| [`update_smart_mailbox`](#update_smart_mailbox) | Triage | Asks you to change a smart mailbox. |
+| [`delete_smart_mailbox`](#delete_smart_mailbox) | Triage | Asks you to delete a smart mailbox. |
+| [`change_setting`](#change_setting) | Triage | Asks you to change a setting of how mail looks or reads. |
 | [`create_draft`](#create_draft) | Drafts | A new message, reply, reply all or forward, saved in Drafts. |
 | [`read_draft`](#read_draft) | Drafts | A draft the assistant wrote, as it is now. |
 | [`update_draft`](#update_draft) | Drafts | Changes a draft the assistant wrote. |
@@ -234,6 +240,14 @@ The account's [filters](/filters), in order: the search each one matches and wha
   The account's email address.
 </Field>
 
+### list_smart_mailboxes
+
+Your [smart mailboxes](/smart-mailboxes), in the sidebar's order: each one's id, name and conditions. One that names an account assistants can't see is left out. Needs any account at **Read**.
+
+### list_settings
+
+The settings [`change_setting`](#change_setting) can change, with their value now and the values they take. Needs any account at **Read**.
+
 ### show_mail
 
 Shows emails to you in the assistant's conversation, in groups that suit what you asked. In apps that can't show them, the assistant answers in words. See [Mail and drafts in the conversation](/assistants#mail-and-drafts-in-the-conversation).
@@ -246,7 +260,7 @@ Every triage change to your mail can be undone with its opposite (archive and un
 
 ### change_threads
 
-Archives, trashes, stars or marks whole conversations read or unread.
+Archives, trashes, stars, reports as spam (or not spam) or marks whole conversations read or unread.
 
 <Field value="account" type="string" required>
   The account's email address.
@@ -257,7 +271,7 @@ Archives, trashes, stars or marks whole conversations read or unread.
 </Field>
 
 <Field value="change" type="string" required>
-  `archive`, `unarchive` (back to the inbox), `trash`, `untrash`, `star`, `unstar`, `mark_read` or `mark_unread`.
+  `archive`, `unarchive` (back to the inbox), `trash`, `untrash`, `spam`, `not_spam` (back to the inbox), `star`, `unstar`, `mark_read` or `mark_unread`.
 </Field>
 
 The answer lists the conversations changed, and any that couldn't be, with the reason.
@@ -279,7 +293,7 @@ Trashes, stars or marks single messages of a conversation read or unread, leavin
 </Field>
 
 <Field value="change" type="string" required>
-  `trash`, `untrash`, `star`, `unstar`, `mark_read` or `mark_unread`. Single messages can't be archived.
+  `trash`, `untrash`, `star`, `unstar`, `mark_read` or `mark_unread`. Single messages can't be archived or reported as spam.
 </Field>
 
 ### label_threads
@@ -409,6 +423,67 @@ Asks you to delete one of the account's filters. Nimbra shows you the filter and
 
 <Field value="id" type="string" required>
   The filter, from `list_filters`.
+</Field>
+
+### create_smart_mailbox
+
+Asks you to add a [smart mailbox](/smart-mailboxes). Nimbra shows it to you and waits up to 5 minutes for your yes. It only lists mail, and moves nothing. Needs any account at **Triage**.
+
+<Field value="name" type="string" required>
+  Its name in the sidebar.
+</Field>
+
+<Field value="match" type="string" required>
+  `all` when every condition has to match, or `any` when one is enough.
+</Field>
+
+<Field value="conditions" type="object[]" required>
+  At most 20, each with a `field`, how it matches (`how`) and a `value`. See the table below.
+</Field>
+
+<Field value="include_trash" type="boolean">
+  List mail in Trash too.
+</Field>
+
+<Field value="include_sent" type="boolean">
+  List mail you sent too.
+</Field>
+
+| `field` | `how` | `value` |
+| --- | --- | --- |
+| `from`, `recipient`, `subject`, `attachment_name` | `contains` (when left out), `contains_not`, `begins`, `ends` or `is` | The words |
+| `message` | `contains` or `contains_not` | The words |
+| `received` | `today`, `within` or `not_within` | The number of days, except for `today` |
+| `account` | `is` or `is_not` | The account's email address |
+| `in_mailbox`, `not_in_mailbox` | None | `inbox`, `sent`, `drafts`, `trash`, `spam`, or the name of a label or folder |
+| `flagged`, `unflagged`, `read`, `unread`, `attachments` | None | None |
+
+### update_smart_mailbox
+
+Asks you to change a smart mailbox. Nimbra shows it to you as it would be and waits up to 5 minutes for your yes. It takes the same fields as `create_smart_mailbox`, all of them as they should be: what is left out is no longer in it.
+
+<Field value="id" type="string" required>
+  The smart mailbox, from `list_smart_mailboxes`.
+</Field>
+
+### delete_smart_mailbox
+
+Asks you to delete a smart mailbox. The mail it listed stays where it is.
+
+<Field value="id" type="string" required>
+  The smart mailbox, from `list_smart_mailboxes`.
+</Field>
+
+### change_setting
+
+Asks you to change one of the settings `list_settings` gives. Nimbra shows you the change and waits up to 5 minutes for your yes. See [Setting Nimbra up with an assistant](/assistants#setting-nimbra-up-with-an-assistant). Needs any account at **Triage**.
+
+<Field value="setting" type="string" required>
+  The setting, from `list_settings`.
+</Field>
+
+<Field value="value" type="string" required>
+  One of the values `list_settings` gives for it.
 </Field>
 
 ## Drafts
@@ -592,6 +667,7 @@ To keep your own mail fast (Gmail's quota is shared between Nimbra and the assis
 | Reading a draft | `read_draft` | 30 |
 | Changing | `change_threads`, `change_messages`, `label_threads`, `snooze_threads`, `set_sender_category`, `set_note` | 30 |
 | Adding and deleting filters | `create_filter`, `delete_filter` | 10 |
+| Setting Nimbra up | `create_smart_mailbox`, `update_smart_mailbox`, `delete_smart_mailbox`, `change_setting` | 10 in all, not per account |
 | Writing drafts | `create_draft`, `update_draft` | 20 |
 | Sending | `send_draft` | 10 |
 
@@ -613,8 +689,8 @@ Whatever the level:
 
 - delete mail for good;
 - create, rename or delete labels;
-- change settings;
-- add or delete a filter without your yes in Nimbra;
+- change accounts, signatures, what they may do, or any setting `list_settings` doesn't give;
+- add or delete a filter, or change a smart mailbox or a setting, without your yes in Nimbra;
 - see your passwords or sign-ins;
 - change or delete drafts they didn't write;
 - send without your yes in Nimbra.

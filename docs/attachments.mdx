@@ -16,7 +16,7 @@ Files attached to an email show as cards under the message, ready to preview or 
 
 Every attached file shows as a card under its message, with:
 
-- **A colored tile** for the kind of file: red for PDFs, green for spreadsheets, blue for documents, and so on.
+- **A thumbnail** of a picture, or on a Mac of a PDF's first page. Other files have **a colored tile** for their kind: green for spreadsheets, blue for documents, and so on. See [Thumbnails](#thumbnails).
 - **The file's name** (point at it to see the whole name when it is cut short), its kind (such as **PDF**, or **FILE** when the name has no extension) and its size.
 - **A preview button** and **a save button**, described below.
 
@@ -24,9 +24,20 @@ In the message list, a conversation with attachments shows a paperclip. Folded m
 
 Pictures placed inside the text of an email are part of the email, not attachments, so they aren't listed as cards.
 
+### Thumbnails
+
+Pictures show a small preview in place of their tile, and so do PDFs on a Mac. Nimbra downloads them from your mail provider when you open the message, and forgets the previews when it quits.
+
+A file keeps its tile:
+
+- in **Spam**,
+- in a message whose attachments come to more than 5 MB together.
+
+To have tiles only, and nothing downloaded until you ask for it, turn off **Settings › Reading › Show thumbnails of attachments**.
+
 ### Pick several
 
-When a message has two or more attachments, point at one and tick the box its icon turns into. <Kbd>Shift</Kbd>-click ticks every one up to it, and **Select all** ticks them all. Then save just those with **Save 3** (or however many), or drag one of them to take them all. <Kbd>Esc</Kbd> lets them go.
+When a message has two or more attachments, point at one and tick the box its icon or thumbnail turns into. <Kbd>Shift</Kbd>-click ticks every one up to it, and **Select all** ticks them all. Then save just those with **Save 3** (or however many), or drag one of them to take them all. <Kbd>Esc</Kbd> lets them go.
 
 ### Drag out
 
@@ -85,7 +96,7 @@ The save button says where the file goes: **Save to Downloads**, then **Saved to
 </Callout>
 
 <Callout type="note">
-  Attachments are fetched from your mail server when you preview or save them, so they need the account to be connected: "Attachments need a connected account."
+  Except for [thumbnails](#thumbnails), attachments are fetched from your mail server when you preview or save them, so they need the account to be connected: "Attachments need a connected account."
 </Callout>
 
 ### Forward with attachments

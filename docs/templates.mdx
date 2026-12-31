@@ -1,7 +1,7 @@
 ---
 title: "Templates"
-description: "Save a message you write often, with its formatting and pictures, and start others from it."
-date: "2026-12-29"
+description: "Save a message you write often, let Nimbra fill in names and dates, and answer with it in two keys."
+date: "2026-12-31"
 category: "Write"
 categoryOrder: 5
 order: 7
@@ -15,7 +15,11 @@ A template is a message you saved to use again, such as directions to your offic
 Each device keeps its own templates. The [iPhone](/ios/templates) and [Android](/android/templates) apps have them too.
 </Callout>
 
-## Save a template
+## Make a template
+
+Save one from a message you wrote, or write it in Settings.
+
+### From a message
 
 <Steps>
 <Step title="Write the message">
@@ -37,6 +41,10 @@ Nimbra suggests the subject, or the first line if there is none. Type another na
 
 Recipients, attachments, your signature and quoted text aren't included.
 
+### In Settings
+
+Open **Settings › Composing › Templates** and click **New template**. Type its name, its subject and its text, with the same formatting as in the composer. It is saved as you type, from the first text you write. Without a name, it is called "Untitled".
+
 ## Use a template
 
 Click **Templates** in any message, reply or forward, and pick one. With many, type part of its name or subject in **Search templates**.
@@ -44,15 +52,68 @@ Click **Templates** in any message, reply or forward, and pick one. With many, t
 - The text goes in where the cursor is.
 - The template's subject is used only if yours is empty, so a reply keeps its own.
 - Your recipients, files and signature stay as they are.
+- [Variables](#variables), such as today's date or the person's name, are filled in.
+
+### Reply with a template
+
+Press <Kbd>T</Kbd> on a conversation, then the template's number, <Kbd>1</Kbd> to <Kbd>9</Kbd>. Nimbra writes the reply, ready for you to read over and send. It is never sent by itself.
+
+- The reply goes to the sender, as **Reply** does, not to everyone.
+- If you already have a reply or forward open to that message, the template goes in there, and its recipients stay.
+- <Kbd>T</Kbd> works in a conversation's own window too. The [command palette](/command-palette) has it as **Reply with a template**.
+- The numbers show in the composer's **Templates** menu too, and work there until you type in its search.
+- On a French or Belgian keyboard, press the number keys without <Kbd>Shift</Kbd>.
+
+## Variables
+
+Write a variable in a template, in its subject or its text, and Nimbra puts in the value when you use the template. So `Hi {{to_first_name}}` becomes "Hi Ana". Settings lists them under a template.
+
+| Variable | What it becomes, for example |
+| --- | --- |
+| `{{to_name}}` | Ana Lima |
+| `{{to_first_name}}` | Ana |
+| `{{to_email}}` | ana@example.com |
+| `{{my_name}}` | John Smith |
+| `{{my_email}}` | john@example.com |
+| `{{date}}` | Dec 31, 2026 |
+| `{{date_iso}}` | 2026-12-31 |
+| `{{time}}` | 9:41 AM |
+| `{{weekday}}` | Thursday |
+| `{{day}}` | 31 |
+| `{{month}}` | December |
+| `{{month_number}}` | 12 |
+| `{{prev_month}}` | November 2026 |
+| `{{next_month}}` | January 2027 |
+| `{{year}}` | 2026 |
+| `{{week}}` | 53, the week of the year |
+| `{{tomorrow}}` | Jan 1, 2027 |
+
+- **The person** is the first one in **To**, so add them before you pick the template. Their name is the one in your mail. The first name is the first word of it, so a name written family name first gives the family name.
+- **Your name** is the one your mail goes out with. If Nimbra doesn't know it, type it under **Settings › Composing › Addresses**. See [Addresses and aliases](/addresses).
+- **Dates** are written in Nimbra's language.
+
+### A backup for a missing name
+
+After a `|`, write what to use when Nimbra doesn't know the value. `Hi {{to_first_name|there}}` becomes "Hi there" when the person has no name in your mail.
+
+Without a backup, the variable stays in the message as you typed it, and Nimbra tells you which ones it could not fill in.
+
+### Your own variables
+
+Use any other name for what you fill in yourself, such as `{{amount}}` or `{{due date}}`. If one is still in the message when you press **Send** or **Send later**, Nimbra names it and asks first. Fill it in, or click **Send anyway** to send the message as it is.
 
 ## Change, rename or delete a template
 
-To change what a template says, put it in a message, edit it, and save it again under the same name. Nimbra asks "A template with this name already exists. Replace it?" Click **Replace**.
+Open **Settings › Composing › Templates**, or choose **Manage templates…** in the Templates menu:
 
-To rename or delete one, open **Settings › Composing › Templates**, or choose **Manage templates…** in the Templates menu:
+- **Edit template** (the pencil) opens the template's page. Change its name, subject or text, and it is saved as you type. Two templates can't have the same name.
+- **Delete template** (the trash button) deletes it at once. **Undo** brings it back.
 
-- **Rename** (the pencil): type the new name and press <Kbd>Enter</Kbd>. Two templates can't have the same name.
-- **Delete template** (the trash button): deletes it at once. **Undo** brings it back.
+You can also replace a template from the composer: save a message under the same name. Nimbra asks "A template with this name already exists. Replace it?" Click **Replace**.
+
+<Callout type="note">
+Change a template that has variables in Settings, where they show as you typed them. In a message they are already filled in, so saving it over the template would lose them. Nimbra names those it would lose before you click **Replace**.
+</Callout>
 
 ## Backups and new computers
 

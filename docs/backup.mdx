@@ -99,6 +99,33 @@ Nimbra says "Imported from" the file, and asks you to sign in to the accounts it
 
 Some older files don't say how an account connects. For those, Nimbra asks you to add the account yourself, then import again to bring back its signatures.
 
+## The settings file
+
+If you like to keep your settings in a file you can edit, or beside your other configuration files, open **Settings › General › Backup** and click **Open file** beside **Settings file**. Nimbra makes `preferences.json` the first time, and opens it in your computer's editor for such files.
+
+- What you change in the file takes effect when you come back to Nimbra. What you change in Settings is written to the file.
+- A setting the file doesn't have stays as it is, and so does one with a mistake in it.
+- If the file isn't valid JSON, Nimbra says "The settings file could not be read, and nothing was changed: …" with the reason, and leaves the file alone until you fix it.
+- If Nimbra can't write to the file, it says so once: "The settings file could not be saved, so what you changed in Settings is not in it: …" Your change stays in effect until you quit.
+- To keep the real file somewhere else, such as a folder you sync, put a link to it in its place.
+- To stop using it, delete it. Your settings stay as they are.
+
+It holds your preferences, shortcuts, swipe actions and quick actions, how the list, the sidebar and the tray are set up, where attachments are saved, and which writing help provider and model you chose.
+
+It leaves out what belongs to an account or can name people or servers: accounts, Spaces, signatures, templates, filters, private notes, color rules, smart mailboxes, the senders whose images always load, which sidebar sections are folded, the order of the labels under All inboxes, and the address of an AI service of your own. If you write any of these in the file, Nimbra passes over them. To carry them, use a backup.
+
+| System | Where it is |
+|---|---|
+| macOS | `~/Library/Application Support/Nimbra/preferences.json` |
+| Windows | `%APPDATA%\Nimbra\preferences.json`, or in the `Data` folder of a [portable copy](/install) |
+| Linux | `~/.local/share/nimbra/preferences.json` (or in your `XDG_DATA_HOME`) |
+
+You can copy the file to the same place on another computer, a portable copy's `Data` folder included. Nimbra reads it there when it opens. Your accounts, and everything else the file leaves out, don't come with it.
+
+<Callout type="note">
+The settings file is not encrypted. It never has passwords, API keys or mail in it, but your quick actions name the folders and labels they use. Look at it before you share it.
+</Callout>
+
 ## Move to a new computer
 
 <Steps>

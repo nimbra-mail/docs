@@ -101,6 +101,10 @@ If the secret store can't be read (it is locked, or it asks for permission behin
 </TabContent>
 </Tabs>
 
+A [portable copy](/install) on Windows keeps both in its own folder, as `Data` and `Cache`.
+
+If you open the [settings file](/backup#the-settings-file), `preferences.json` is kept with your mail and settings. It isn't encrypted, and never holds accounts, passwords, API keys or mail.
+
 ### How much mail is kept
 
 **Settings › Privacy & Security › Keep mail on this Mac for** (PC or computer on Windows and Linux) sets how far back Nimbra keeps mail: 1 week, 1 month, 3 months, 6 months, **1 year** (the default), 2 years, 5 years or Everything. Mail older than that is removed from your computer and stays on the server. Each account can have its own choice on its page in **Settings › Accounts**. The details, and the download progress, are on [Sync and offline](/sync-and-offline).
@@ -138,10 +142,12 @@ Nimbra connects to the places below, and only for the reason given.
 | What | Goes to | When |
 |---|---|---|
 | Your mail, sign-in and changes | Your own mail provider | While Nimbra runs, over TLS |
+| Attachments, for their [thumbnails](/attachments#thumbnails) | Downloaded from your own mail provider | When you open a message with up to 5 MB of attachments, with **Show thumbnails of attachments** on. Never in Spam |
 | Server lookup for a new address | The address's own domain, its DNS records, and Thunderbird's public list of providers | When you add an account under **Another address** |
 | Remote images in emails | The sender's image servers | When an email with remote images is shown and images load. In Spam and Trash, only when you click **Load images** |
 | Sender picture lookups | 1.1.1.1 (encrypted DNS), and the picture sources you turned on | When a sender's picture is looked up |
 | Your account's photo | Google or Microsoft | To show the provider's photo for your account |
+| Your company's website icon | The website of your address's own domain, which sees your IP address, never your email address | Only when you click **Use site icon** on an account's page |
 | Update check | nimbra.me (Mac and Linux) or Nimbra's releases on GitHub (Windows) | A minute after launch, then every few hours, with **Update automatically** on. The check sends nothing but the request. See [Updates](/updates). |
 | One anonymous usage count | PostHog, in the EU | Once per launch, with **Anonymous usage counts** on (below) |
 | Your email address, for news | nimbra.me | Only if you choose **Keep me posted** (below) |
@@ -172,7 +178,7 @@ A minute into your third launch, Nimbra asks once: **Want news about new feature
 Both are off until you turn them on.
 
 - **Writing help** sends the text you ask it to work on to the model provider you choose in **Settings › AI**, or keeps it on your computer with a local model. For a summary or a reply, it sends the subject and each message's sender name, date and text, never addresses, attachments or pictures. The first time you use a provider that isn't on your computer, Nimbra tells you what it sends and asks once. Nothing is kept. When you [ask about your mail](/ask), it sends the conversations Nimbra found for your question, asks you once before the first, and never sends encrypted mail to a company. See [Writing help](/writing-help).
-- **Assistants** (MCP) let an app such as Claude Desktop, Claude Code or Cursor work with your mail. Each account shares nothing until you give it a level, Nimbra asks you before anything is sent and before a filter, a smart mailbox or a setting is changed, and mail an assistant reads goes to that assistant's provider. See [Assistants (MCP)](/assistants).
+- **Assistants** (MCP) let an app such as Claude Desktop, Claude Code or Cursor work with your mail. Each account shares nothing until you give it a level, Nimbra asks you before anything is sent, before a filter, a smart mailbox or a setting is changed, and before it suggests changes to a draft you wrote, and mail an assistant reads goes to that assistant's provider. See [Assistants (MCP)](/assistants).
 
 ## Apple Contacts
 

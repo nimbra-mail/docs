@@ -16,7 +16,9 @@ A smart mailbox lists the mail that fits conditions you choose, such as everythi
 <Steps>
 <Step title="Open the sheet">
 
-Click **+** beside **MAILBOX** in the sidebar. Once you have one, the **+** is beside **SMART MAILBOXES**. **New smart mailbox** in the [command palette](/command-palette) (<Kbd>Mod+K</Kbd>) opens it too.
+Click **+** beside **MAILBOX** in the sidebar. Once you have one, the **+** is beside **SMART MAILBOXES**. **New smart mailbox** in the [command palette](/command-palette) (<Kbd>Mod+K</Kbd>) and in **Settings › Smart mailboxes** opens it too.
+
+With a conversation selected, the sheet starts from its sender: named after them, with **From contains** their address. For mail you sent, it starts from the person it went to. Keep it or change it. From Settings, it starts empty.
 
 </Step>
 <Step title="Name it">
@@ -67,6 +69,20 @@ Right-click it in the sidebar:
 
 - **Edit smart mailbox…** opens the same sheet.
 - **Delete smart mailbox** takes it out of the sidebar. The mail it listed stays where it is.
+
+Or open **Settings › Smart mailboxes**, which lists them all with their conditions, each with **Edit** and **Delete**.
+
+## Import from Apple Mail
+
+<Badge color="purple" size="sm">macOS</Badge>
+
+On a Mac, Nimbra can bring over the smart mailboxes you have in Mail. Open **Settings › Smart mailboxes** and click **Import…** beside **Import from Apple Mail**.
+
+- Nimbra reads Mail's own list. macOS may keep that from Nimbra, which then reads the copy iCloud keeps. That one can be a little behind, so **Choose file…** lets you use Mail's own file instead.
+- With no copy either, Nimbra asks you for the file: `SyncedSmartMailboxes.plist` in `~/Library/Mail/V10/MailData`. The Library folder is hidden, so press <Kbd>Cmd+Shift+G</Kbd> in the file window and type the path.
+- Smart mailboxes inside a folder come too. One you already have isn't added again.
+- One with a condition Nimbra doesn't have is left out, and Nimbra names it.
+- **Undo** takes back the import. Nothing changes in Mail, and nothing is sent anywhere.
 
 ## Where they are kept
 

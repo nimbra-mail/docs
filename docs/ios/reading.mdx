@@ -1,7 +1,7 @@
 ---
 title: "Reading mail"
-description: "Read conversations on iPhone and iPad: folding, message details, images, links, attachments, encrypted mail, invitations and unsubscribing."
-date: "2026-12-27"
+description: "Read conversations on iPhone and iPad: folding, message details, images, links, phone numbers, attachments, encrypted mail, invitations and unsubscribing."
+date: "2026-12-31"
 category: "Mail"
 categoryOrder: 2
 order: 2
@@ -24,7 +24,7 @@ At the top are the conversation's label pills, the subject, and who is in it (fo
 
 ### Order
 
-Messages run oldest first. To see the newest at the top, turn on **Settings › Appearance › Newest message first**.
+Messages run oldest first. To see the newest at the top, turn on **Settings › Reading › Newest message first**.
 
 ### Message details
 
@@ -44,23 +44,29 @@ On iPhone, a glass bar floats at the bottom of the conversation:
 |---|---|
 | **Done** | Marks the conversation done and takes it out of the inbox. |
 | **Snooze** | Opens the Snooze sheet. See [Snooze and reminders](/ios/snooze-and-reminders). |
-| **Move to trash** | Moves it to Trash. Inside Trash it becomes **Delete forever**, which asks first. See [Delete forever](/ios/mailboxes#delete-forever). |
-| **Reply** | Replies to the sender. |
-| **Forward** | Forwards the latest message. |
+| **Trash** | Moves it to Trash. Inside Trash it deletes forever, which asks first. See [Delete forever](/ios/mailboxes#delete-forever). |
+| **Reply** | Replies to the sender. When the message went to several people, it asks: **Reply to** the sender, or **Reply all** with how many people that is. |
+| **More** | Everything else, such as **Forward**. See below. |
 
-After **Done**, **Move to trash** or **Snooze**, you're back at the list with **Undo**. The top bar has **Back**, **Star** (amber when starred) and **More**.
+The top bar has **Back**, two arrows and **Star** (amber when starred). On iPad, all the actions are in the bar at the top. See [Getting around](/ios/getting-around#on-ipad).
+
+### Going to the next conversation
+
+The arrows at the top, **Previous thread** and **Next thread**, open the conversation above or below without going back to the list. They follow the order of the list you came from, search results included, and dim at its ends.
+
+On iPhone, after **Done**, **Snooze**, **Move to trash** or **Report spam** you're back at the list, with **Undo**. To go straight to the next conversation instead, set **Settings › Reading › After handling an email** to **Open the next one**. After the last one, you're back at the list. On iPad, the next conversation always takes its place.
 
 ## The More menu
 
 | Item | When |
 |---|---|
-| **Reply all** | When it reaches someone **Reply** would not. |
+| **Forward** | On iPhone. Forwards the latest message. |
 | **Forward as attachment** | Always. Attaches the latest message as an `.eml` file, exactly as received. |
 | **Mark as unread** | Always. Keeps it unread while you have it open. |
 | **Label** | Accounts with labels. See [Mailboxes, labels and folders](/ios/mailboxes#labels-and-folders). |
 | **Move to** | Always. |
 | **Always show in…** | When Nimbra sorts the account's inbox. See [Inbox categories](/ios/inbox#inbox-categories). |
-| **Star** / **Remove star** | Always. |
+| **Star** / **Remove star** | On iPad. On iPhone, it's at the top. |
 | **Filter messages like this** | When someone else wrote in it, and not in a shared mailbox. Starts a [filter](/ios/filters) with their address. |
 | **Block sender** / **Unblock sender** | See [Blocking senders](/ios/blocking). |
 | **Switch to reader view** / **Switch to original** | For mail with its own formatting. |
@@ -69,12 +75,12 @@ After **Done**, **Move to trash** or **Snooze**, you're back at the list with **
 | **Move to Inbox** | When it is outside the inbox. |
 | **Copy Nimbra link** | Always. See [Links to an email](#links-to-an-email). |
 | **Open in Gmail** | Gmail accounts signed in with Google. |
-| **Move to trash** / **Delete forever** | **Delete forever** inside Trash. |
+| **Move to trash** / **Delete forever** | On iPad. **Delete forever** inside Trash. |
 | **Report spam** | Outside Spam and Trash. |
 
 ## Mark as read
 
-**Settings › Appearance › Mark as read** decides when an opened conversation counts as read:
+**Settings › Reading › Mark as read** decides when an opened conversation counts as read:
 
 | Choice | What happens |
 |---|---|
@@ -84,10 +90,10 @@ After **Done**, **Move to trash** or **Snooze**, you're back at the list with **
 
 ## Original formatting and reader view
 
-Mail designed with its own layout shows in its original formatting by default (**Settings › Appearance › Show original formatting**). Pinch to zoom; Nimbra keeps your place. **More › Switch to reader view** shows one message as plain, readable text, and **Switch to original** brings the design back.
+Mail designed with its own layout shows in its original formatting by default (**Settings › Reading › Show original formatting**). Pinch to zoom; Nimbra keeps your place. **More › Switch to reader view** shows one message as plain, readable text, and **Switch to original** brings the design back.
 
 - **Darken emails in dark theme** (on by default) gives light emails a dark page when the app is dark.
-- **Mail text size** sets the size of email text: **Small**, **Default**, **Large** or **Extra large**. It scales with your iPhone's text size too.
+- **Mail text size** (**Settings › Appearance**) sets the size of email text: **Small**, **Default**, **Large** or **Extra large**. It scales with your iPhone's text size too.
 
 ## Remote images
 
@@ -105,7 +111,7 @@ When images wait, a strip says "Remote images are hidden to protect your privacy
 - **Always from** the sender's address
 - **Always from** the sender's domain
 
-Senders you chose are listed in **Settings › Appearance › Always load images from**. Swipe one to remove it. Only mail that proves it comes from them loads its images.
+Senders you chose are listed in **Settings › Reading › Always load images from**. Swipe one to remove it. Only mail that proves it comes from them loads its images.
 
 **Show images in reader mode** (on by default) decides whether reader view shows images. With it on, images from the web still wait for **Load images**. With it off, a strip says "Images are hidden in reader mode." with **Show images**, which shows and loads the images of that conversation.
 
@@ -117,11 +123,15 @@ Mail is shown safely: its scripts never run, and the page that shows it loads no
 
 ## Links
 
-Tapping a web link shows a confirmation with the site's name and its address, so a link can't hide where it goes. Look-alike domains made of unusual letters are shown in their `xn--` form. Choose **Open Link** (your default browser, or the app that owns the link), **Copy Link** or **Cancel**.
+Tapping a web link opens a small panel beside it with the site's name and its address, so a link can't hide where it goes. Look-alike domains made of unusual letters are shown in their `xn--` form. Choose **Open Link** (your default browser, or the app that owns the link), **Copy Link** or **Cancel**.
 
 A long address is shortened to fit: a long site name keeps its end, where the real domain is, and drops parts from the front. When the address is shortened, **Full Link** shows the whole of it, which you can select, with **Copy Link** and **Open Link**. At the largest text sizes on a smaller screen, **Full Link** opens straight away.
 
 A `mailto:` link opens a new message from the conversation's account.
+
+### Phone numbers
+
+Tap a phone number that is a link to see it in full, then choose **Call** with the number, **Copy Number** or **Cancel**. A link that starts a text message offers **Message** with the number instead of **Call**. Nimbra never calls by itself. Numbers with codes such as `*` or `#`, which can change your phone's settings, don't open.
 
 ### Links to an email
 
@@ -144,7 +154,7 @@ A message that was signed or encrypted has a seal under its sender. Tap it to se
 
 ## Attachments
 
-Each file shows as a tile with its name, kind and size, below the message. To put files above it, set **Settings › Appearance › Show attachments** to **Above message**: the first two show, and a tap on, for example, **+3 more** shows the rest.
+Each file shows as a tile with its name, kind and size, below the message. To put files above it, set **Settings › Reading › Show attachments** to **Above message**: the first two show, and a tap on, for example, **+3 more** shows the rest.
 
 - **Tap** to open it in Quick Look, where you can also share it.
 - **Touch and hold** for **Quick Look** and **Share**.

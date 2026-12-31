@@ -1,7 +1,7 @@
 ---
 title: "Inbox, swipes and selecting"
 description: "Read the Inbox and All inboxes, use inbox categories, swipe rows, long-press for every action, and act on many conversations at once."
-date: "2026-12-29"
+date: "2026-12-31"
 category: "Mail"
 categoryOrder: 2
 categoryIcon: "mail"
@@ -14,45 +14,62 @@ The Inbox is where your day starts. It lists your newest conversations, grouped 
 
 ## All inboxes or one account
 
-Tap your account picture at the top left of the Inbox to choose what it shows:
+With more than one account, choose what the Inbox shows from the round button beside the bar: touch and hold it, or slide up from it, then lift on one.
 
-- **All inboxes**: every account's inbox merged, newest first. It shows when you have more than one account (in the Space shown, see [Spaces](/ios/spaces)).
-- **One account**: pick its address to see its inbox alone.
+- **All accounts**: every account's inbox merged, newest first. With [Spaces](/ios/spaces), the accounts of the Space you're in.
+- **One account**: its inbox alone.
 
-With **Account colors** on (**Settings › Appearance**), rows in **All inboxes**, and in mailboxes that list every account together, get a thin bar in their account's color so you can tell them apart.
+The top of the page says whose mail it is. On iPad, choose **All inboxes** or an account in the sidebar. See [Getting around](/ios/getting-around#choosing-an-account).
+
+In a list of several accounts, each email starts with its account's name and color, across from the time. This goes for the merged inbox, mailboxes that list every account together, and Search. To hide the names, turn off **Settings › Lists and swipes › Account names**.
 
 With [Gatekeeper](/ios/gatekeeper) on, a **Gatekeeper** line at the top of the list says when people you don't know wait for your answer.
+
+### When an account is signed out
+
+An account that was signed out gets no new mail until you sign in again. A card above the list says so, such as "Work is signed out" and "New mail isn't arriving." Tap **Sign in again**. If every account you're looking at is signed out and has no mail to show, the page lists them with **Sign in** beside each.
 
 ## How the list is grouped
 
 | List | Groups |
 |---|---|
-| Inbox | **TODAY**, **EARLIER** |
-| Inbox with **Inbox type** set to **Starred first** | **STARRED**, **EVERYTHING ELSE** |
-| Other mailboxes | **THIS WEEK**, **THIS MONTH**, **EARLIER** |
+| Inbox and most mailboxes | **TODAY**, **YESTERDAY**, **THIS WEEK**, **LAST WEEK**, then each month of this year, such as **NOVEMBER**, then each year, such as **2025** |
+| Inbox with **Starred first** on | **STARRED**, **EVERYTHING ELSE** |
 | Snoozed, Scheduled and Reminders | **TODAY**, **TOMORROW**, **THIS WEEK**, **NEXT WEEK**, **LATER** (by when they come back or go out) |
 
-**Inbox type** is in **Settings › Appearance › Layout**.
+**Starred first** is in **Settings › Lists and swipes**, off until you turn it on.
 
 Conversations are in order of the last message you received. Your own reply doesn't move one to the top.
 
 ## What a row shows
 
+- In a list of several accounts, the account's name in its color, on a line of its own.
 - The picture of who wrote, or their initials. When two people write, both show. See [profile pictures](/ios/settings#profile-pictures).
 - Who wrote in the conversation (an address if there is no name), how many more people there are, and the number of messages. In Sent and Drafts, the row names who the mail goes to.
 - The first label, as a colored pill.
 - The time (with the year for earlier years).
-- The subject, a paperclip when the conversation has attachments, and two lines of preview.
+- The subject, a paperclip when the conversation has attachments, and two lines of preview (one when the account's name shows).
 
-With **Subject on its own line** on (the default), the subject sits on its own line above two lines of preview. Turn it off to show the subject and preview side by side.
+With **Subject on its own line** on (the default), the subject sits on its own line above the preview. Turn it off to show the subject and preview side by side.
 
 A conversation with a draft waiting shows a **Draft** chip, in every list. In search results, the pill says where a conversation is: Trash, Spam, Sent, Drafts or Done.
 
-With **Group messages into conversations** off (**Settings › Appearance › Layout**), each row is one email instead of a conversation. See [Settings reference](/ios/settings#layout).
+With **Group messages into conversations** off (**Settings › Lists and swipes**), each row is one email instead of a conversation. See [Settings reference](/ios/settings#layout).
+
+## Group mail by sender
+
+Turn on **Settings › Lists and swipes › Group mail by sender** and the conversations with one person or service share one row in your inbox, folders and labels. It's off until you turn it on, and each device has its own setting.
+
+The row has their name, how many conversations there are, and the newest two subjects. The count ends in "+" while there may be more.
+
+- **Tap** the row to see the conversations. Older ones load as you scroll.
+- **Touch and hold** it for **Mark as read**, **Mark done** (in an inbox), **Move to…** and **Move to trash**, for all of them at once. In Trash it has **Delete forever**.
+
+Marking them done or moving them to trash asks first, and one **Undo** brings them all back. Older conversations that aren't in the group yet stay where they are. **Delete forever** can't be undone. A group's row has no swipes; the conversations in it do.
 
 ## Inbox categories
 
-An inbox can be divided into categories. Chips above the list show **Inbox** (everything) and each category, with its unread count. You choose how for each account, in **Settings**, on the account's page, under **Inbox categories**:
+An inbox can be divided into categories. Boxes above the list show **All** (the whole inbox) and each category, with its unread count. You choose how for each account, in **Settings › Accounts and Spaces**, on the account's page, under **Inbox categories**:
 
 | Choice | Categories |
 |---|---|
@@ -63,7 +80,11 @@ An inbox can be divided into categories. Chips above the list show **Inbox** (ev
 - Categories are off for every account until you choose them.
 - **Gmail signed in with Google** uses the categories Gmail gives your mail: Primary is **People**, Promotions is **Newsletters**, and Updates, Social and Forums are **Notifications**.
 - **Every other account**, Gmail with an app password included, is sorted by Nimbra on your iPhone.
-- In **All inboxes**, the chips gather each category from every account that has it.
+- In **All inboxes**, the boxes gather each category from every account that has it.
+
+While you scroll, the boxes fold to one line of icons and counts and stay in sight.
+
+Above the first conversations, **See N unread** lists only the unread ones, and **Show all** brings the rest back. When a category has nothing unread, the same place offers the next one that does, such as **Next: Newsletters 3**.
 
 ### Always show in…
 
@@ -85,13 +106,15 @@ Tap the three dots at the top right:
 |---|---|
 | **Show** › **All** or **Unread** | Filters the list to unread conversations. With nothing unread, the list says "No unread mail". |
 | **Select** | Starts selecting conversations (see below). |
-| **Mark all as read** | Marks every conversation in the list as read. |
+| **Mark all as read** | Marks the whole list as read, also the part that isn't loaded yet. In a category it names it, such as **Mark People as read**. Shown while something is unread. |
+
+**Undo** is there from the start and makes everything unread again. In a very long list, Nimbra may mark only the newest part, and says so: "Marked the first N as read".
 
 ## Checking for mail
 
-Pull the list down. A glass circle fills with a colored ring: "Pull to check mail", then "Release to check mail" with a light tap, then "Checking mail", and finally "Up to date" or the number of new messages. This works in the Inbox, the Mailboxes tab, every mailbox, and at Inbox zero.
+Pull the list down. A glass circle fills with a colored ring: "Pull to check mail", then "Release to check mail" with a light tap, then "Checking mail", and finally "Up to date" or the number of new messages. This works in the Inbox, every mailbox, and at Inbox zero.
 
-Nimbra also checks by itself while open (every 30 seconds by default, see [Settings reference](/ios/settings#mail)) and in the background when iOS allows it.
+Nimbra also checks by itself while open (every 30 seconds by default, see [Settings reference](/ios/settings#notifications)) and in the background when iOS allows it.
 
 The first time an account loads, a card above the bar says "Loading Gmail for the first time…" (or Outlook, or "your mail") with a sliding bar. Lists you have seen before show at once from the device.
 
@@ -105,7 +128,7 @@ Swipe a row to act on it without opening it. There are three places for an actio
 | **Swipe left** | The button beside the row. | **Snooze** |
 | **Full swipe left** | The button at the edge. A full swipe runs it. | **Trash** |
 
-Each can be **Done**, **Snooze**, **Trash**, **Read**, **Star** or **None**. Change them in **Settings › Swipe actions**. They are kept on this device.
+Each can be **Done**, **Snooze**, **Trash**, **Read**, **Star** or **None**. Change them in **Settings › Lists and swipes**. They are kept on this device.
 
 Actions adapt to where you are:
 
@@ -165,11 +188,11 @@ On iPad with a keyboard, Shift-click selects a range, <Kbd>Cmd+A</Kbd> selects a
 
 **Move to** works when all the selected conversations are from one account. Deleting forever asks first: "Delete N forever? They are deleted from the server for good. This can't be undone."
 
-### Progress, Cancel and Undo
+### Progress, Stop and Undo
 
 The rows change at once while Nimbra does the work in batches. A toast shows a progress ring, such as "Marking N done…" or "Moving N to trash…".
 
-- **Cancel** stops what has not gone out yet ("N stopped before they went out").
+- **Stop** stops what has not gone out yet ("N stopped before they went out").
 - **Undo** reverses everything ("Undone").
 - If the server refuses some, they come back to the list and Nimbra says why: "N couldn't be changed".
 

@@ -20,7 +20,7 @@ This page lists every setting in Nimbra for the desktop, in the order Settings s
 
 Settings opens in a window of its own, with the list of sections on the left and a **Search settings** field above it. In a narrow window, Settings shows one column: the list of sections, then the page you pick, with a **Settings** link to go back.
 
-The 14 sections, in order: [General](#general), [Accounts](#accounts), [Spaces](#spaces), [Appearance](#appearance), [Reading](#reading), [Composing](#composing), [Filters](#filters), [Notifications](#notifications), [Privacy & Security](#privacy--security), [Assistants MCP](#assistants-mcp), [Shortcuts](#shortcuts), [AI](#ai), [About](#about) and [Diagnostics](#diagnostics).
+The 15 sections, in order: [General](#general), [Accounts](#accounts), [Spaces](#spaces), [Appearance](#appearance), [Reading](#reading), [Composing](#composing), [Filters](#filters), [Smart mailboxes](#smart-mailboxes), [Notifications](#notifications), [Privacy & Security](#privacy--security), [Assistants MCP](#assistants-mcp), [Shortcuts](#shortcuts), [AI](#ai), [About](#about) and [Diagnostics](#diagnostics).
 
 <Callout type="info">
 
@@ -49,11 +49,11 @@ Settings works fully from the keyboard. The focus ring shows only once you use t
 | <Kbd>Left</Kbd> / <Kbd>Right</Kbd> | Change a choice of side-by-side options |
 | <Kbd>Up</Kbd> / <Kbd>Down</Kbd> on a drag handle | Move the row up or down |
 | <Kbd>Up</Kbd> / <Kbd>Down</Kbd>, then <Kbd>Enter</Kbd> or <Kbd>Space</Kbd> | Pick from an open list |
-| <Kbd>Mod+1</Kbd> to <Kbd>Mod+9</Kbd> | Go to General, Accounts, Appearance, Reading, Composing, Notifications, Privacy & Security, Assistants MCP or Shortcuts (Spaces, Filters, AI, About and Diagnostics have no number key) |
+| <Kbd>Mod+1</Kbd> to <Kbd>Mod+9</Kbd> | Go to General, Accounts, Appearance, Reading, Composing, Notifications, Privacy & Security, Assistants MCP or Shortcuts (Spaces, Filters, Smart mailboxes, AI, About and Diagnostics have no number key) |
 | <Kbd>Cmd+]</Kbd> / <Kbd>Cmd+[</Kbd> (Mac) | Next or previous section |
 | <Kbd>Ctrl+Tab</Kbd> / <Kbd>Ctrl+Shift+Tab</Kbd>, or <Kbd>Ctrl+Page Down</Kbd> / <Kbd>Ctrl+Page Up</Kbd> (Windows and Linux) | Next or previous section |
 | <Kbd>Mod+F</Kbd> | Search settings |
-| <Kbd>Esc</Kbd> | Clear the search, go back from a page inside a section (an account, a filter, Blocked senders, All activity) or to the section list in a narrow window, or else close Settings |
+| <Kbd>Esc</Kbd> | Clear the search, go back from a page inside a section (an account, a filter, a template, Blocked senders, All activity) or to the section list in a narrow window, or else close Settings |
 | <Kbd>Mod+W</Kbd> | Close Settings |
 
 ## General
@@ -86,6 +86,7 @@ Details: [Swipe actions](/swipe-actions).
 | Setting | What it does | Choices | Default |
 |---|---|---|---|
 | **Back up settings** | Saves preferences, accounts, signatures, templates, filters, addresses, notes, label colours, colour rules, smart mailboxes, shortcuts, quick actions and swipe actions in one file, or brings them back from one. Passwords, sign-ins and mail stay out, and the file is not encrypted | **Export…**, **Import…** | |
+| **Settings file** | Opens your preferences and shortcuts as a file you can edit, `preferences.json`. What you change in it takes effect when you come back to Nimbra. See [The settings file](/backup#the-settings-file) | **Open file** | |
 
 Details: [Backup and moving computers](/backup).
 
@@ -110,6 +111,7 @@ The list of your accounts, and a page for each.
 | **Name** | Shown in the sidebar instead of the address. Never sent | Text, up to 100 characters | The address |
 | **Color** | Tints what is selected in the sidebar while this account is shown | Swatches, or none | None |
 | **Avatar color** | Behind your initials wherever there is no photo, on your mail too | Swatches | |
+| **Picture** | Takes the icon of your company's website as the account's picture. The site sees your IP address, never your email address. Shown for an address at a company's own domain | **Use site icon** | |
 | **Mute new mail notifications** | No notifications for this account, and it is left off the badge | On or off | Off |
 | **Inbox categories** | Sorts the inbox into views of their own in the sidebar. See [Inbox categories](/sidebar#inbox-categories) | **Off**, **Categories**, **Important & Other** | Off |
 | **Sort on Gmail too** | Moves automated mail out of Primary in Gmail itself, and lets you pick where a sender's mail goes. Gmail signed in with Google only, while Inbox categories are on | On or off | Off |
@@ -154,7 +156,7 @@ Details: [Spaces](/spaces).
 | **Show scroll bars** | A bar beside every list and email that scrolls | On or off | Off |
 | **App Icon** (Mac) | The icon in the Dock, also while Nimbra is closed, and in Finder, Launchpad and Spotlight | **Automatic** and 16 others | Automatic |
 | **Inbox Type** | Starred conversations in a section of their own above the rest | **Default**, **Starred first** | Default |
-| **Reading Pane** | Where the conversation opens | **Right of list**, **No split** | Right of list |
+| **Reading Pane** | Where the conversation opens | **Right of list**, **Below list**, **No split** | Right of list |
 | **Density** | How tall rows are | **Default**, **Comfortable**, **Compact** | Default |
 | **Between messages** | What separates rows | **None**, **Lines**, **Stripes** | None |
 | **Subject on its own line** | The start of the email goes under the subject | On or off | On |
@@ -189,6 +191,7 @@ Details: [Appearance](/appearance), [Accessibility](/accessibility), [The messag
 | **Show images in reader mode** | Turn off for plain reading. An email with images can still show them | On or off | On |
 | **Always load images from** | Senders and domains whose remote images load even with Load remote images off, when the email proves it comes from them. Never in Spam or Trash. Add one with **Always** under **Load images** in one of their emails | **Remove** | No one yet |
 | **Show attachments** | Where a message's attached files show. Above, more than two rows fold behind a button | **Below message**, **Above message** | Below message |
+| **Show thumbnails of attachments** | Small previews of attached images, and of PDFs on a Mac, downloaded when you open their message. Not where a message's attachments come to more than 5 MB together, and never in Spam. See [Thumbnails](/attachments#thumbnails) | On or off | On |
 | **Combine duplicate emails** | When the same email reaches several of your accounts, All inboxes shows it as one row and you're alerted once. What you do to it applies to every copy. Shown with two or more accounts | On or off | Off |
 
 Details: [Reading a conversation](/reading), [The message list](/message-list), [Remote images and dark emails](/remote-images).
@@ -206,7 +209,7 @@ Details: [Reading a conversation](/reading), [The message list](/message-list), 
 | **Addresses** | Other addresses each account sends from, which one new messages start from, **Your name** for each, and the account's **Always Bcc** | **Add**, **Make default**, **Remove address** | The account's own address |
 | **Signatures** | Each account's signatures: **New signature**, **Make default**, **Use in every account**, **Delete signature**, a **Picture**, and **Text**, **HTML** and **Preview** | | A new account gets **Sent with Nimbra** |
 | **Signatures by address** | The signature each of an account's other addresses starts with. Shown when an account has other addresses | **Account default**, a signature, or **No signature** | Account default |
-| **Templates** | The messages you saved to use again, with **Rename** and **Delete template**. Make one from the **Templates** button in the composer | | None |
+| **Templates** | The messages you saved to use again. You can also make one from the **Templates** button in the composer | **New template**, **Edit template**, **Delete template** | None |
 
 Details: [Sending, Undo send and Send later](/sending), [Addresses and aliases](/addresses), [Signatures](/signatures), [Templates](/templates), [Attachments and drafts](/attachments-and-drafts).
 
@@ -220,6 +223,18 @@ Filters sort an account's new mail as it arrives, while Nimbra is open.
 | **Edit**, **Delete** | Beside each filter. With several accounts, filters are listed by account |
 
 Details: [Filters](/filters).
+
+## Smart mailboxes
+
+A smart mailbox lists the mail that fits its conditions, wherever that mail is. Nothing is moved.
+
+| Control | What it does |
+|---|---|
+| **New smart mailbox** | Makes one: its name and its conditions |
+| **Edit**, **Delete** | Beside each smart mailbox. Deleting asks first, and the mail it lists stays where it is |
+| **Import from Apple Mail** (Mac) | **Import…** brings over the smart mailboxes you have in Mail |
+
+Details: [Smart mailboxes](/smart-mailboxes).
 
 ## Notifications
 

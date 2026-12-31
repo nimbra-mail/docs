@@ -86,10 +86,10 @@ These settings are in **Settings › Appearance**.
 
 | Setting | Choices | Default | What it does |
 | --- | --- | --- | --- |
-| **Reading Pane** | **Right of list**, **No split** | Right of list | Where conversations open. See below. |
-| **Density** | **Default**, **Comfortable**, **Compact** | Default | How much room each row takes. Beside the reading pane, Comfortable and Compact tighten the rows. With **No split**, they put each conversation on one line, with a column for the sender. |
+| **Reading Pane** | **Right of list**, **Below list**, **No split** | Right of list | Where conversations open. See below. |
+| **Density** | **Default**, **Comfortable**, **Compact** | Default | How much room each row takes. With the reading pane right of the list, Comfortable and Compact tighten the rows. With **Below list** or **No split**, they put each conversation on one line, with a column for the sender. |
 | **Between messages** | **None**, **Lines**, **Stripes** | None | Separates rows with a thin line, or a faint background on every other row. |
-| **Subject on its own line** | On, off | On | In the message list, the start of the email goes under the subject. Not offered with No split at Comfortable or Compact. |
+| **Subject on its own line** | On, off | On | In the message list, the start of the email goes under the subject. Not offered with Below list or No split at Comfortable or Compact. |
 | **Preview on two lines** | On, off | Off | Under the subject, the start of the email takes two lines, in the space of one. Offered at Default density with Subject on its own line on. |
 | **Make unread mail stand out** | On, off | Off | Unread mail in bold, read mail quieter. |
 | **Account colors** | On, off | Off | A bar in each account's color beside its emails in lists of several accounts. Offered with two or more accounts. |
@@ -120,6 +120,7 @@ A conversation with two or more other people keeps a row of its own. In the inbo
 | Reading Pane | How it works |
 | --- | --- |
 | **Right of list** | The list and the open conversation sit side by side. |
+| **Below list** | The list spans the window, with the open conversation under it. |
 | **No split** | The list fills the window. Click a row or press <Kbd>Enter</Kbd> to open a conversation in its place, and press <Kbd>Esc</Kbd>, click **Back to list** or use your mouse's back button to return. <Kbd>J</Kbd> and <Kbd>K</Kbd> move through the list without opening or marking anything read. Marking done, deleting or reporting spam takes you back to the list. |
 
 This choice is kept on each computer separately.
@@ -127,6 +128,7 @@ This choice is kept on each computer separately.
 ### Resize or hide the list
 
 - Drag the list's right edge to make it wider or narrower. Double-click that edge to put it back to its first width.
+- With **Below list**, drag the line between the list and the conversation to share the height. Double-click it to put it back.
 - Press <Kbd>Mod+Shift+B</Kbd> (or **View › Show or Hide List** on macOS) to hide the list and read across the window. With No split, it switches between the list and the open conversation.
 
 ## Moving through the list
@@ -143,7 +145,7 @@ This choice is kept on each computer separately.
 
 When <Kbd>J</Kbd> or <Kbd>Down</Kbd> goes to a conversation that isn't fully in view, the list scrolls just enough to show it. To see more of what comes after it, set **Settings › Reading › Scroll the next message to** to **Middle** or **Top**.
 
-Before you open anything, the space beside the list says how many conversations are unread and shows the <Kbd>J</Kbd> / <Kbd>K</Kbd> and <Kbd>Enter</Kbd> hints. For everything you can do with an open conversation, see [Reading a conversation](/reading).
+Before you open anything, the reading pane says how many conversations are unread and shows the <Kbd>J</Kbd> / <Kbd>K</Kbd> and <Kbd>Enter</Kbd> hints. For everything you can do with an open conversation, see [Reading a conversation](/reading).
 
 ## Hover buttons
 
@@ -206,6 +208,7 @@ Right-click a row for its menu. With several picked, the menu acts on all of the
 | **Add a label** › | Adds a label (not on accounts whose labels are folders) |
 | **Quick actions** › | Runs one of your [quick actions](/quick-actions), once you have made one |
 | **Color mail like this…** | Starts a [color rule](/color-rules) from this conversation. Not shown with several picked. |
+| **Always show in** › | Puts this sender's mail in one of the account's [inbox categories](/sidebar#inbox-categories) from now on, while the account has them on |
 | **Add note** / **Edit note** | Opens the conversation at your [private note](/notes). Not shown with several picked. |
 | **Mail from** (an address) | Searches for mail from the sender |
 | **All mail with** (an address) | Searches for all mail with that person |
@@ -225,7 +228,8 @@ Drag one conversation, or several picked ones, onto the sidebar. The row turns i
 
 | Drop on | What happens |
 | --- | --- |
-| An inbox, **All inboxes** or an account's row | Back to the inbox |
+| An inbox, **All inboxes** or its account's row | Back to the inbox |
+| Another account's row | Nimbra asks which of its folders to [move or copy](/labels-and-folders#move-or-copy-to-another-account) it to |
 | **Done** | Marked done |
 | **Trash** | Moved to Trash |
 | **Spam** | Reported as spam |
@@ -233,7 +237,7 @@ Drag one conversation, or several picked ones, onto the sidebar. The row turns i
 | **Snoozed** | The snooze menu opens, to pick when it comes back |
 | A label or folder | Moved there, as with **Move to** |
 
-You can undo it the same way as a key. Conversations only move within their own account (and their own shared mailbox): dropping them on another account's mailbox says **Those conversations belong to another account.**
+You can undo it the same way as a key. A label or folder takes only conversations of its own account (and its own shared mailbox): dropping others on it says **Those conversations belong to another account.** For another account, drop them on its row.
 
 <Callout type="info">
   With **Swipe with the mouse** turned on, pressing and moving a row swipes it instead, so rows can't be dragged. Use **Move to** or the right-click menu then. See [Swipe actions](/swipe-actions).

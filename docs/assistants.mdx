@@ -9,7 +9,7 @@ navIcon: "bot"
 ---
 # Assistants (MCP)
 
-Nimbra can be used from AI assistants that speak [MCP](https://modelcontextprotocol.io) (the Model Context Protocol), such as Claude Desktop, Claude Code and Cursor. An assistant can search and read your mail, sort it, and write drafts, so you can ask things like "find the invoice Ana sent last week" or "draft a reply saying I'll be there". Nimbra decides what each assistant reaches, account by account, and nothing is sent, and no filter, smart mailbox or setting changed, without your yes in Nimbra.
+Nimbra can be used from AI assistants that speak [MCP](https://modelcontextprotocol.io) (the Model Context Protocol), such as Claude Desktop, Claude Code and Cursor. An assistant can search and read your mail, sort it, and write drafts, so you can ask things like "find the invoice Ana sent last week" or "draft a reply saying I'll be there". Nimbra decides what each assistant reaches, account by account, and nothing is sent, and no filter, smart mailbox, setting or draft of yours changed, without your yes in Nimbra.
 
 <Callout type="info">
   Mail an assistant reads goes to that assistant's provider (for Claude, Anthropic), under its terms. Give each account only the level it needs.
@@ -44,14 +44,14 @@ Each account has its own level, and each level includes the ones before it.
 | Level | What assistants can do |
 | --- | --- |
 | **Off** | "Assistants can't see this account." |
-| **Read** | "Assistants can search and read its mail and attachments." They can also read your [private notes](/notes) on its conversations, see its [filters](/filters), your [smart mailboxes](/smart-mailboxes) and [a few settings](#setting-nimbra-up-with-an-assistant), and ask which email you have open (see [The email you have open](#the-email-you-have-open)). |
-| **Triage** | "Also archive, trash, star, label and mark mail read or unread." They can also report conversations as spam or not spam, snooze mail, write or remove your private notes, and ask to add or delete a filter, make, change or delete a smart mailbox, or change one of those settings, which only your yes does. |
-| **Drafts** | "Also write drafts. They are only saved in Drafts." |
+| **Read** | "Assistants can search and read its mail and attachments." They can also read your [private notes](/notes) on its conversations, see its [filters](/filters), your [smart mailboxes](/smart-mailboxes) and [your preferences and shortcuts](#setting-nimbra-up-with-an-assistant), and ask which email you have open (see [The email you have open](#the-email-you-have-open)). |
+| **Triage** | "Also archive, trash, star, label and mark mail read or unread." They can also report conversations as spam or not spam, snooze mail, write or remove your private notes, and ask to add or delete a filter, make, change or delete a smart mailbox, or change some of those settings, which only your yes does. |
+| **Drafts** | "Also write drafts. They are only saved in Drafts." They can also read a draft you wrote and [suggest changes to it](#your-own-drafts), which you accept or reject. |
 | **Send** | "Also ask to send a draft. Nimbra shows you each message, and only your yes sends it." |
 
 New accounts start at **Off**. A tool that no account's level allows isn't offered to assistants at all. **Using Nimbra now** shows the assistants connected at this moment.
 
-Whatever the level, assistants can never delete mail for good, make, rename or delete labels, see your sign-ins, or change what they may do. Filters, smart mailboxes and a few settings change only with your yes. They can change or delete only the drafts they wrote themselves.
+Whatever the level, assistants can never delete mail for good, make, rename or delete labels, see your sign-ins, or change what they may do. Filters, smart mailboxes and some settings change only with your yes. They can change or delete only the drafts they wrote themselves, and can only suggest changes to yours.
 
 See the [Assistant tools reference](/assistant-tools) for exactly what each level offers.
 
@@ -261,6 +261,26 @@ A draft the assistant writes shows as a message you can edit there: its recipien
 
 On a phone, both only show the mail, with no buttons.
 
+## Your own drafts
+
+At the **Drafts** level, you can ask an assistant to work on a draft you wrote: "make my reply to Ana shorter", for example. It never changes the draft itself. It suggests, and you decide.
+
+<Steps>
+<Step title="Let it suggest">
+    The first time for each draft, Nimbra asks **Let Claude suggest changes to this draft?** Until you quit Nimbra, the assistant can then read what you type in that draft and suggest again.
+</Step>
+<Step title="Look at the changes">
+    The draft opens in the composer with each change marked in the text.
+</Step>
+<Step title="Accept or reject">
+    Click **Accept** or **Reject**. **Send** waits until you have answered, and until you accept, your own text is what is saved.
+</Step>
+</Steps>
+
+- Only the text can change, never the recipients, the subject, the files or your signature.
+- If you changed the draft after the assistant read it, nothing is shown, and it has to read the draft again.
+- A draft you scheduled with **Send later** is left alone.
+
 ## Filters for an assistant
 
 An assistant at **Triage** or above can ask to add a [filter](/filters) to an account, or delete one. A filter goes on sorting mail long after, so Nimbra asks you each time:
@@ -273,14 +293,31 @@ If you close the sheet, or don't answer within 5 minutes, nothing changes. An as
 
 ## Setting Nimbra up with an assistant
 
-Ask for it in words: "make a smart mailbox with everything sent to news@example.com", or "use the dark theme and mark mail read by hand". Nimbra shows you each change, and only your yes makes it. If you don't answer within 5 minutes, nothing changes.
+Ask for it in words: "make a smart mailbox with everything sent to news@example.com", or "use the dark theme, compact rows and Gmail's key for snooze". Nimbra shows you each change, as it is now and as it would be, and only your yes makes it. Several settings can come in one question, and one yes makes them all. If you don't answer within 5 minutes, nothing changes.
 
 An assistant can ask to:
 
 - make, change or delete a [smart mailbox](/smart-mailboxes);
-- change how mail looks and reads: the theme, darkened emails, the text size, conversations and the order of their messages, the subject on its own line, when mail is marked read, where attachments show, what <Kbd>Space</Kbd> does, quoting in replies, marking done after an answer, and writing in a window of its own.
+- change how Nimbra looks: the theme, its colors and your custom ones, darkened emails, contrast, the interface and text sizes, scroll bars, the language, and on a Mac the app icon;
+- change the list: density, what separates rows, the reading pane, starred first, account colors, unread mail standing out, the two-line preview, notes in the list, duplicate emails, grouping by sender and Inbox Zero;
+- change the sidebar: whether it is hidden, which of the standard mailboxes it hides, its section titles and the Space switcher;
+- change how mail reads: conversations and the order of their messages, the subject on its own line, original formatting, when mail is marked read, where attachments show and what <Kbd>Space</Kbd> does;
+- change how you write: quoting in replies, marking done after an answer, and writing in a window of its own;
+- change how often Nimbra checks for mail, and the count on the app icon;
+- change your swipe actions and [keyboard shortcuts](/custom-shortcuts). If another action has the key, it moves, and you are shown both. A key one of your quick actions has is refused.
 
-Every other setting is yours alone, such as accounts, signatures, remote images, the undo delay and what assistants may do.
+A value Nimbra can't use is refused before you are asked. What the assistant may do is checked again when you say yes. If you use the [settings file](/backup#the-settings-file), the change is written there too.
+
+An assistant can't change anything else. Yours alone are:
+
+- accounts, Spaces, servers and signatures;
+- templates, notes, color rules and quick actions;
+- remote images, the senders whose images always load, and where senders' pictures come from;
+- the undo delay and the attachment reminder;
+- notifications and updates;
+- writing help and other AI settings;
+- where attachments are saved, how much mail is kept, and the tray or menu bar choice;
+- what assistants may do.
 
 These belong to no single account: reading them needs an account at **Read**, and asking to change them one at **Triage**. A smart mailbox that names an account assistants can't see is left out of what they are told.
 
@@ -294,6 +331,7 @@ These belong to no single account: reading them needs an account at **Read**, an
 - "Claude organized conversations"
 - "Claude wrote a draft"
 - "Claude asked to send a draft"
+- "Claude asked to change your settings"
 
 A line marked **Refused** was not allowed, and **Failed** did not work. Activity never includes a message's text. Files an assistant took from your computer are listed by their path.
 
@@ -316,7 +354,7 @@ Nimbra answers only at that moment. It never tells an assistant what you open as
 Every email is written by its sender, and can try to give an assistant instructions (a "prompt injection"). Nimbra limits what that can do:
 
 - **Mail is marked as untrusted.** Assistants get mail as plain text inside an "untrusted" marker, and are told to treat it as data. Links name only their site, never the full address; pictures are their description; hidden characters are removed.
-- **Only what you allow.** An assistant reaches only the accounts and levels you chose, and changes only its own drafts, never one you scheduled with Send later.
+- **Only what you allow.** An assistant reaches only the accounts and levels you chose, and changes only its own drafts, never one you scheduled with Send later. To a draft of yours, it can only suggest changes.
 - **You send.** Sending always waits for you, in Nimbra.
 - **You decide on filters, smart mailboxes and settings.** Each change to one of them waits for your yes too.
 - **Limits.** Calls are limited per account and minute, so your own mail keeps up (Gmail's quota is shared with the app). See [Rate limits](/assistant-tools#rate-limits).

@@ -40,7 +40,7 @@ There are two actions, and the toolbar has a button for each:
 | Action | Key | Button | What it does |
 | --- | --- | --- | --- |
 | **Add a label** | <Kbd>L</Kbd> | The tag button | Puts a label (or a tag) on the conversation. It stays where it is. Offered on Gmail, JMAP, Proton Mail Bridge and IMAP servers with tags. |
-| **Move to** | <Kbd>V</Kbd> | The folder button | Moves the conversation to a folder, a label, the inbox or Spam. On Gmail, moving to a label adds that label and takes the conversation out of the inbox. |
+| **Move to** | <Kbd>V</Kbd> | The folder button | Moves the conversation to a folder, a label, the inbox or Spam. It leaves the folder you have open. On Gmail and JMAP accounts, moving to a label adds that label and takes the conversation out of the inbox, or out of the label you have open. Tags stay on. |
 
 Both also sit in a conversation's right-click menu in the list (**Add a label ›** and **Move to ›**), in the [command palette](/command-palette) (**Label…** and **Move to…**), in the toolbar when several conversations are picked (**Label** and **Move to**), and on a Mac in **Message › Move To…**.
 
@@ -67,7 +67,9 @@ Below those places, **Move to** lists the folders of your other accounts in the 
 - You can also drag a conversation onto an account in the sidebar, and pick one of its folders.
 - <Kbd>Z</Kbd> brings the original back from Trash. The copy in the other account stays.
 
-It works between accounts connected over IMAP, Microsoft accounts and Gmail added with an app password included. It doesn't work offline, or from Drafts, Scheduled, Trash or Spam, and a conversation with an unsent draft can only be copied. If a message can't be put in the other account, the original stays as it was.
+It works between all your accounts: Gmail, Microsoft, IMAP, and Fastmail or any other JMAP server. On Gmail and JMAP accounts, you pick a label. Two accounts that are the same mailbox, such as one address added in two ways, aren't offered to each other.
+
+It doesn't work offline, or from Drafts, Scheduled, Trash or Spam, and a conversation with an unsent draft can only be copied. If a message can't be put in the other account, the original stays as it was.
 
 ### Drag to the sidebar
 
@@ -157,7 +159,7 @@ Nested labels show as a tree. Click the arrow beside one (**Show labels inside**
 
 ## Tags on IMAP
 
-Some IMAP servers keep tags: keywords stored on each message. Nimbra shows them under **TAGS**, beside the account's folders, and offers **Add a label** for them. A tag never moves mail: "The mail stays in its folder." Tags are only offered on servers that keep them.
+Some IMAP servers keep tags: keywords stored on each message. Nimbra shows them under **TAGS**, beside the account's folders, and offers **Add a label** for them. A tag never moves mail: "The mail stays in its folder." Tags are only offered on servers that keep them, iCloud and Zoho Mail among them.
 
 ## Shared mailboxes (Microsoft 365)
 
@@ -189,6 +191,6 @@ Only Gmail signed in with Google keeps label colors on its server. Colors for ot
 
 <Accordion title="Can I move mail from one account to another?">
 
-Yes, between accounts connected over IMAP in the same Space. See [Move or copy to another account](#move-or-copy-to-another-account). Labels belong to one account, so a conversation can't take a label of another.
+Yes, to any other account in the same Space. See [Move or copy to another account](#move-or-copy-to-another-account). Labels belong to one account, so a conversation can't take a label of another.
 
 </Accordion>

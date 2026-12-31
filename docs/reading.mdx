@@ -1,6 +1,6 @@
 ---
 title: "Reading a conversation"
-description: "Everything in the reading pane: the toolbar and menus, folded messages, the details card, original and reader views, text size, marking as read and quoted text."
+description: "Everything in the reading pane: the toolbar and menus, folded messages, the details card, original and reader views, finding words, text size, marking as read and quoted text."
 date: "2026-12-31"
 category: "Reading"
 categoryOrder: 3
@@ -43,7 +43,7 @@ Above the conversation:
 | **Ask about your mail** (the sparkles) | Opens a panel that finds emails and answers questions, once writing help is set up. See [Ask about your mail](/ask). | <Kbd>Mod+Alt+J</Kbd> |
 | **Previous conversation** / **Next conversation** | Moves through the list | <Kbd>K</Kbd> / <Kbd>J</Kbd> |
 | **Show or hide message list** | Gives the conversation the whole window, or brings the list back | <Kbd>Mod+Shift+B</Kbd> |
-| **Back to list** | With the reading pane set to No split, returns to the list | <Kbd>Esc</Kbd> |
+| **Back to list** | With the reading pane set to **No split**, returns to the list | <Kbd>Esc</Kbd> |
 | **Edit draft** | In Drafts, opens the draft in the editor | |
 
 Reply, Reply all and Forward are on each message's header, and on the keys <Kbd>R</Kbd>, <Kbd>A</Kbd> and <Kbd>F</Kbd>. See [Writing a message](/compose).
@@ -55,6 +55,7 @@ The conversation's **More actions** menu lists, where they apply:
 | Item | When it shows |
 | --- | --- |
 | **Reader view** / **Original view** | HTML emails (not drafts). Switches how this conversation is shown. See [Original formatting and reader view](#original-formatting-and-reader-view). |
+| **Find in conversation** | Always. See [Find words in a conversation](#find-words-in-a-conversation). |
 | **Hide images** / **Show images** | In the reader view, when the conversation has images |
 | **Summarize** and **Translate** | When writing help is set up in **Settings › AI**. See [Writing help](/writing-help). |
 | **Remind me if no reply** | When your message is the latest. See [Snooze and reminders](/snooze-and-reminders). |
@@ -232,6 +233,19 @@ A picture that is still waiting for **Load images** can't be saved, copied or op
 
 In the dark theme, light emails get a dark page and light text, while pictures keep their colors. See [Remote images and dark emails](/remote-images#dark-emails).
 
+## Find words in a conversation
+
+Press <Kbd>Mod+Alt+F</Kbd>, or choose **Find in conversation** in the ⋯ menu, the [command palette](/command-palette) or, on a Mac, the **Edit** menu. A bar opens under the toolbar, in a conversation's own window too. Type in **Find in this conversation**: every match is lit, in capitals or not, and the bar counts them, such as "2 of 7". It counts up to 1,000 in a message, then shows a **+** after the number.
+
+| To | Do this |
+| --- | --- |
+| Go to the next match | <Kbd>Enter</Kbd>, <Kbd>Mod+G</Kbd> or **Next match** |
+| Go to the one before | <Kbd>Shift+Enter</Kbd>, <Kbd>Mod+Shift+G</Kbd> or **Previous match** |
+| Look in folded messages and hidden quoted text too | Click **Show matches in folded text**, which shows when they have the words |
+| Close the bar | <Kbd>Esc</Kbd> |
+
+To look in all your mail instead, press <Kbd>/</Kbd>. See [Search](/search).
+
 ## Text size
 
 Make the text of your emails bigger or smaller without changing the rest of Nimbra. There are seven sizes: **Small**, **Default**, **Medium**, **Large**, **Extra large**, **Huge** and **Largest**. The size applies to every email and to the message you are writing.
@@ -284,6 +298,8 @@ In the reader view, you can select text the way you would in a document:
 - Copy with <Kbd>Mod+C</Kbd>, **Edit › Copy** (macOS), or the right-click menu.
 
 The subject, each message's sender name, and the text of a [Summary or Translation card](/writing-help#while-reading) can be selected and copied too, even in one drag from the card into the email. A click on a sender's name opens their card.
+
+On Linux, text you select can be pasted in other apps with a middle click. See [Linux notes](/linux#selecting-text).
 
 ## Links
 

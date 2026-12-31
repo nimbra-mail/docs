@@ -1,7 +1,7 @@
 ---
 title: "Linux notes"
 description: "What Nimbra needs and how it behaves on Linux: packages, updates, the keyring, the tray, Wayland and the email view."
-date: "2026-12-27"
+date: "2026-12-31"
 category: "Help"
 categoryOrder: 9
 order: 3
@@ -70,6 +70,10 @@ Spell checking uses your system's Hunspell dictionaries. Install the one for you
 - On GNOME, which draws no title bar for apps, Nimbra draws its own. Drag the top bar to move the window, double-click it to maximize, and right-click it for the window menu. The **Minimize**, **Maximize** (or **Restore**) and close buttons follow GNOME's button layout.
 - In a virtual machine with a virtio graphics card (QEMU, UTM), Nimbra switches to software drawing by itself, so it still runs, more slowly.
 
+## Selecting text
+
+Text you select with the mouse in Nimbra can be pasted with a middle click in other apps, and tools that act on selected text see it. It works in emails, in what you write and in Nimbra's own fields, but never for a password.
+
 ## The tray
 
 With **Settings › General › Keep Nimbra in the tray** on (the default), closing the window keeps Nimbra running in the tray. The tray icon is a standard status icon, and works on:
@@ -87,7 +91,7 @@ Right-click Nimbra's icon in the dock or the app grid and choose **New Message**
 ## Badge and notifications
 
 - **Unread count**: Nimbra sets the count on its launcher icon, which GNOME's docks (Ubuntu Dock, Dash to Dock), KDE and Plank show. Desktops without this show no count.
-- **Notifications** are standard desktop notifications, with an **Open** button and the buttons you chose in **Settings › Notifications**. There is no test button on Linux.
+- **Notifications** are standard desktop notifications, with an **Open** button and the buttons you chose in **Settings › Notifications**. Clicking one brings Nimbra to the front with the email open, on Omarchy too. There is no test button on Linux.
 - **Sound**: Nimbra plays its chime itself (with `pw-play`, `paplay` or `aplay`). On some desktops it may still play while Do Not Disturb is on; turn off **Play a sound** in **Settings › Notifications** if it bothers you.
 
 See [Notifications](/notifications).

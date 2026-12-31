@@ -1,7 +1,7 @@
 ---
 title: "Sending, Undo send and Send later"
 description: "Send a message, take it back within seconds, send while offline, and schedule mail for later."
-date: "2026-12-28"
+date: "2026-12-31"
 category: "Write"
 categoryOrder: 5
 order: 4
@@ -21,9 +21,15 @@ Before anything goes out, Nimbra checks, in this order:
 2. The message is not empty ("Write a subject or a message first.").
 3. Attachments and pictures come to 25 MB or less ("Attachments can be 25 MB in total.").
 4. The recipients' addresses are valid.
-5. The [attachment reminder](/attachments-and-drafts#the-attachment-reminder), if you mention a file and none is attached.
-6. [S/MIME](/smime) or [OpenPGP](/openpgp) is ready, if the message is to be signed or encrypted.
-7. The account is connected ("That account is not connected. Try again in a moment.").
+5. [S/MIME](/smime) or [OpenPGP](/openpgp) is ready, if the message is to be signed or encrypted.
+6. No template [variable](/templates#variables) is left to fill in.
+7. The message has a subject. See [below](#a-message-with-no-subject).
+8. The [attachment reminder](/attachments-and-drafts#the-attachment-reminder), if you mention a file and none is attached.
+9. The account is connected ("That account is not connected. Try again in a moment.").
+
+### A message with no subject
+
+If a new message or a forward has no subject, **Send** and **Send later** stop and say "This message has no subject." Click **Add a subject** to write one, or **Send anyway**. Nimbra never asks for a reply, which keeps the subject of the message it answers.
 
 ## Undo send
 

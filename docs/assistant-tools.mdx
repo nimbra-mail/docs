@@ -9,7 +9,7 @@ navIcon: "wrench"
 ---
 # Assistant tools reference
 
-This page lists the 26 tools Nimbra's MCP server offers to [assistants](/assistants), what each one does, the level an account needs for it, and its parameters. You don't call these tools yourself: your assistant does, when you ask it about your mail. Knowing them helps you choose levels and understand what an assistant can and can't do.
+This page lists the 36 tools Nimbra's MCP server offers to [assistants](/assistants), what each one does, the level an account needs for it, and its parameters. You don't call these tools yourself: your assistant does, when you ask it about your mail. Knowing them helps you choose levels and understand what an assistant can and can't do.
 
 The server is called `nimbra`, so an assistant shows its tools as, for example, `mcp__nimbra__search_threads`.
 
@@ -31,6 +31,7 @@ The server is called `nimbra`, so an assistant shows its tools as, for example, 
 | [`list_filters`](#list_filters) | Read | The account's filters: what each matches, and what it does to new mail. |
 | [`list_smart_mailboxes`](#list_smart_mailboxes) | Read | Your smart mailboxes and their conditions. |
 | [`list_settings`](#list_settings) | Read | The settings `change_setting` can change, and their values. |
+| [`read_settings_json`](#read_settings_json) | Read | The settings `change_settings_json` can change, as JSON, and every action's keys. |
 | [`show_mail`](#show_mail) | Read | Shows emails in the assistant's conversation, as a list. |
 | [`change_threads`](#change_threads) | Triage | Archive, trash, star, report as spam (or not spam) or mark conversations read or unread. |
 | [`change_messages`](#change_messages) | Triage | Trash, star or mark single messages read or unread. |
@@ -44,10 +45,13 @@ The server is called `nimbra`, so an assistant shows its tools as, for example, 
 | [`update_smart_mailbox`](#update_smart_mailbox) | Triage | Asks you to change a smart mailbox. |
 | [`delete_smart_mailbox`](#delete_smart_mailbox) | Triage | Asks you to delete a smart mailbox. |
 | [`change_setting`](#change_setting) | Triage | Asks you to change a setting of how mail looks or reads. |
+| [`change_settings_json`](#change_settings_json) | Triage | Asks you to change several settings or shortcuts at once. |
 | [`create_draft`](#create_draft) | Drafts | A new message, reply, reply all or forward, saved in Drafts. |
 | [`read_draft`](#read_draft) | Drafts | A draft the assistant wrote, as it is now. |
 | [`update_draft`](#update_draft) | Drafts | Changes a draft the assistant wrote. |
 | [`delete_draft`](#delete_draft) | Drafts | Deletes a draft the assistant wrote. |
+| [`read_user_draft`](#read_user_draft) | Drafts | A draft you wrote, to suggest changes to it. |
+| [`suggest_draft_changes`](#suggest_draft_changes) | Drafts | Suggests changes to a draft you wrote, for you to accept or reject. |
 | [`send_draft`](#send_draft) | Send | Asks you to send a draft the assistant wrote. |
 
 Each level includes the ones before it. A tool that no account's level allows isn't offered at all, so an assistant with only **Read** accounts never even sees the drafting tools.
@@ -248,6 +252,10 @@ Your [smart mailboxes](/smart-mailboxes), in the sidebar's order: each one's id,
 
 The settings [`change_setting`](#change_setting) can change, with their value now and the values they take. Needs any account at **Read**.
 
+### read_settings_json
+
+The settings `change_settings_json` can change, in the shape of the [settings file](/backup#the-settings-file), and every action's keyboard shortcuts. It takes no parameters. Needs any account at **Read**.
+
 ### show_mail
 
 Shows emails to you in the assistant's conversation, in groups that suit what you asked. In apps that can't show them, the assistant answers in words. See [Mail and drafts in the conversation](/assistants#mail-and-drafts-in-the-conversation).
@@ -323,7 +331,7 @@ What a label means depends on the account:
 | Gmail | The conversation carries the label, beside any others. | The label comes off. |
 | Microsoft, iCloud and other IMAP | The label is a folder: the conversation is copied into it. | It is taken out of that folder (to Archive if it was in no other). |
 | IMAP accounts that keep tags (kind `tag`) | The tag is added, nothing moves. | The tag comes off. |
-| Servers that keep each message in one folder (such as Zoho, or Proton Mail Bridge's folders) | A move: the conversation leaves the inbox and its other folders. | It moves back to the inbox. |
+| Folders on servers that keep each message in one folder (such as Zoho's, or Proton Mail Bridge's folders) | A move: the conversation leaves the inbox and its other folders. | It moves back to the inbox. |
 
 See [Labels and folders](/labels-and-folders).
 
@@ -486,11 +494,28 @@ Asks you to change one of the settings `list_settings` gives. Nimbra shows you t
   One of the values `list_settings` gives for it.
 </Field>
 
+### change_settings_json
+
+Asks you to change several settings or keyboard shortcuts at once. Nimbra shows you each change, as it is now and as it would be, and waits up to 5 minutes for one yes to them all. See [Setting Nimbra up with an assistant](/assistants#setting-nimbra-up-with-an-assistant) for what it can't change. Needs any account at **Triage**.
+
+<Field value="settings" type="object" required>
+  Only the settings to change, in the shape `read_settings_json` gives, at most 40. A key given to an action is taken from the one that has it, but never from a quick action. `null` gives a shortcut Nimbra's own keys again, and makes `language` follow the system.
+</Field>
+
+For example:
+
+```json
+{
+  "preferences": { "theme": "dark" },
+  "app": { "list": { "density": "compact" } }
+}
+```
+
 ## Drafts
 
 An assistant at **Drafts** level writes drafts the way Nimbra's composer does: threaded in the conversation, from the right address, with your signature and the quote added. Drafts are saved in the account's Drafts. Nothing is sent: that takes `send_draft` and your yes.
 
-An assistant can change or delete only drafts it wrote itself, and only until you schedule one with **Send later**: a scheduled draft goes out as you left it, and assistants can't change, delete or send it unless you cancel the schedule. Nimbra remembers up to 500 drafts per assistant.
+To a draft you wrote, an assistant can only [suggest changes](#suggest_draft_changes). It can change or delete only drafts it wrote itself, and only until you schedule one with **Send later**: a scheduled draft goes out as you left it, and assistants can't change, delete or send it unless you cancel the schedule. Nimbra remembers up to 500 drafts per assistant.
 
 ### create_draft
 
@@ -600,6 +625,38 @@ Deletes a draft this assistant wrote.
   A draft this assistant wrote, and not scheduled with Send later.
 </Field>
 
+### read_user_draft
+
+A draft in a conversation, also one you wrote, so the assistant can suggest changes to it. It gives the text as last saved, without your signature and the quote. Once you let the assistant suggest changes to that draft, it gives what you have typed until now.
+
+<Field value="account" type="string" required>
+  The account's email address.
+</Field>
+
+<Field value="thread_id" type="string" required>
+  The conversation the draft is in. `list_threads` with the drafts mailbox lists them.
+</Field>
+
+### suggest_draft_changes
+
+Suggests changes to a draft you wrote. Nimbra asks you first, once for each draft, then opens it with the changes marked for you to accept or reject. Nothing is saved or sent by this. See [Your own drafts](/assistants#your-own-drafts).
+
+<Field value="account" type="string" required>
+  The account's email address.
+</Field>
+
+<Field value="draft_id" type="string" required>
+  The draft, from `read_user_draft`.
+</Field>
+
+<Field value="if_written" type="string" required>
+  The text as `read_user_draft` gave it. If the draft says something else by now, nothing is shown.
+</Field>
+
+<Field value="body" type="string" required>
+  The whole text as it would be, as plain text, without the signature and the quote. At most 60,000 characters.
+</Field>
+
 ### Files for drafts
 
 Each entry in `attachments` or `add_attachments` is one of three kinds:
@@ -664,11 +721,13 @@ To keep your own mail fast (Gmail's quota is shared between Nimbra and the assis
 | Listing and searching | `list_mailboxes`, `list_threads`, `search_threads` | 60 |
 | Reading | `read_thread`, `read_link`, `list_attachments`, `get_attachment` | 30 |
 | Showing in the conversation | `show_mail` | 60 |
-| Reading a draft | `read_draft` | 30 |
+| Reading a draft | `read_draft`, `read_user_draft` | 30 |
 | Changing | `change_threads`, `change_messages`, `label_threads`, `snooze_threads`, `set_sender_category`, `set_note` | 30 |
 | Adding and deleting filters | `create_filter`, `delete_filter` | 10 |
 | Setting Nimbra up | `create_smart_mailbox`, `update_smart_mailbox`, `delete_smart_mailbox`, `change_setting` | 10 in all, not per account |
+| Changing settings at once | `change_settings_json` | 10 in all, not per account |
 | Writing drafts | `create_draft`, `update_draft` | 20 |
+| Suggesting changes to your draft | `suggest_draft_changes` | 10 |
 | Sending | `send_draft` | 10 |
 
 Past the limit, the assistant is told to wait a moment.
@@ -689,8 +748,8 @@ Whatever the level:
 
 - delete mail for good;
 - create, rename or delete labels;
-- change accounts, signatures, what they may do, or any setting `list_settings` doesn't give;
+- change accounts, signatures, what they may do, or any setting `list_settings` and `read_settings_json` don't give;
 - add or delete a filter, or change a smart mailbox or a setting, without your yes in Nimbra;
 - see your passwords or sign-ins;
-- change or delete drafts they didn't write;
+- change or delete drafts they didn't write, only suggest changes for you to accept;
 - send without your yes in Nimbra.

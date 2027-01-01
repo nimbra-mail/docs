@@ -1,7 +1,7 @@
 ---
 title: "The sidebar"
 description: "Find your mailboxes, labels and folders in the sidebar, and arrange, hide and resize it the way you like."
-date: "2026-12-31"
+date: "2027-01-01"
 category: "Reading"
 categoryOrder: 3
 order: 1
@@ -28,7 +28,7 @@ From top to bottom, the sidebar holds:
 
 | Section | What it holds | Which accounts |
 | --- | --- | --- |
-| **INBOX CATEGORIES** | **Inbox**, **People**, **Notifications** and **Newsletters**, or **Inbox**, **Important** and **Other**, each with its unread count | Accounts with [inbox categories](#inbox-categories) turned on |
+| **INBOX CATEGORIES** | **Inbox**, **People**, **Notifications** and **Newsletters**, or **Inbox**, **Important** and **Other**, each with its unread count | Accounts with [inbox categories](#inbox-categories) turned on, and under **All inboxes** when at least one account in the Space has them on |
 | **ACCOUNTS** | **All inboxes**, then a row for each account that opens its inbox | Shown when you have two or more accounts |
 | **MAILBOX** | **Starred**, **Important**, **Snoozed**, **Scheduled**, **Reminders**, **Drafts**, **Sent**, **Done**, **Subscriptions**, **Files**, **All Mail**, **Spam**, **Trash** | Every account |
 | **SMART MAILBOXES** | Searches you keep under a name. See [Smart mailboxes](/smart-mailboxes) | Shown once you make one, with the **+** beside MAILBOX |
@@ -72,7 +72,7 @@ Open the account's page in **Settings › Accounts** (its pencil) and choose **I
 | **Categories** | **Inbox**, **People**, **Notifications** and **Newsletters** |
 | **Important & Other** | **Inbox**, **Important** and **Other** |
 
-**Inbox** still holds everything. The other rows each show their part of it.
+**Inbox** still holds everything. The other rows each show their part of it. Under **All inboxes**, each category shows the mail of every account in the Space that has it.
 
 - **On Gmail signed in with Google**, Gmail's own categories show under these names: Primary is **People**, Updates, Forums and Social are **Notifications**, and Promotions is **Newsletters**.
 - **On other accounts**, Nimbra sorts the mail on this computer. Nothing moves on your mail server.
@@ -91,7 +91,7 @@ Open the account's page in **Settings › Accounts** (its pencil) and choose **I
 
 ### All inboxes
 
-With two or more accounts, **All inboxes** shows every account's inbox in one list, newest first. While it is open, the sidebar merges the mailboxes of all your accounts: **Sent** shows sent mail from every account, and labels with the same name across accounts appear once. There are no inbox categories and no per-account Inbox in this view. If you use Spaces, All inboxes covers the accounts of the open Space.
+With two or more accounts, **All inboxes** shows every account's inbox in one list, newest first. While it is open, **Sent** and the other mailboxes under **MAILBOX** merge every account, and **INBOX CATEGORIES** shows whenever at least one account in the Space has inbox categories on, listing each category's mail across every account that has it. Each account's folders, labels and tags sit in their own section under that account's name, with its own **+** button and drag-and-drop for its own conversations. If you use Spaces, All inboxes covers the accounts of the open Space.
 
 With **Account colors** on (**Settings › Appearance**), a ring around each account's picture under ACCOUNTS shows the color of its emails' bar in the list.
 
@@ -238,9 +238,9 @@ You can also drag conversations from the list onto a mailbox, label or folder to
 | A label, folder or tag | **Edit…**, **New label inside…** or **New folder inside…**, **Move up** and **Move down**, and **Delete label…**, **Delete folder…** or **Delete tag…**. See [Labels and folders](/labels-and-folders). |
 | The "N hidden" row | **Show** a mailbox, **Show all**, **Sidebar settings…** |
 
-To open a row's menu without the mouse, put the keys on it and press <Kbd>Shift+F10</Kbd> or the Menu key. <Kbd>Up</Kbd>, <Kbd>Down</Kbd> and <Kbd>Enter</Kbd> work in it, and <Kbd>Esc</Kbd> closes it.
+To open a row's menu without the mouse, put the keys on it and press <Kbd>Shift+F10</Kbd> or the Menu key. <Kbd>Up</Kbd>, <Kbd>Down</Kbd>, <Kbd>J</Kbd>, <Kbd>K</Kbd>, <Kbd>Ctrl+P</Kbd>, <Kbd>Ctrl+N</Kbd> and <Kbd>Enter</Kbd> work in it, and <Kbd>Esc</Kbd> closes it.
 
-The **+** beside LABELS, FOLDERS or TAGS makes a new one (**New label**, **New folder** or **New tag**).
+The **+** beside LABELS, FOLDERS or TAGS (or beside an account's section under All inboxes) makes a new one (**New label**, **New folder** or **New tag**).
 
 ## Show, hide and resize
 

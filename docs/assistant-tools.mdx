@@ -1,7 +1,7 @@
 ---
 title: "Assistant tools reference"
 description: "Every tool Nimbra offers to MCP assistants, with its parameters, the level it needs, search operators and rate limits."
-date: "2026-12-31"
+date: "2027-01-01"
 category: "AI"
 categoryOrder: 6
 order: 4
@@ -435,7 +435,7 @@ Asks you to delete one of the account's filters. Nimbra shows you the filter and
 
 ### create_smart_mailbox
 
-Asks you to add a [smart mailbox](/smart-mailboxes). Nimbra shows it to you and waits up to 5 minutes for your yes. It only lists mail, and moves nothing. Needs any account at **Triage**.
+Asks you to add a [smart mailbox](/smart-mailboxes). Nimbra shows it to you and waits up to 5 minutes for your yes. It only lists mail, and moves nothing. Needs any account at **Triage**. If the combined conditions are too long to search for at once, Nimbra refuses it and asks for fewer or shorter conditions (or two smart mailboxes).
 
 <Field value="name" type="string" required>
   Its name in the sidebar.

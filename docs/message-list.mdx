@@ -1,7 +1,7 @@
 ---
 title: "The message list"
 description: "Read the list of conversations at a glance, change how it looks, filter it, and act on one or many conversations at once."
-date: "2026-12-31"
+date: "2027-01-01"
 category: "Reading"
 categoryOrder: 3
 order: 2
@@ -33,6 +33,8 @@ A thin line glides along the list's header while Nimbra checks.
 ## Grouped by date
 
 The list is grouped under headings: **Today**, **Yesterday**, **This week**, **Last week**, then each earlier month of this year, then each earlier year. Empty groups have no heading, and the heading of the group you are in stays at the top while you scroll. When a week starts follows your system's region.
+
+Click a date heading to fold its conversations away, and click it again to bring them back. The open conversation stays open, unread counts don't change, and folded conversations aren't picked by **Select all**. Each mailbox keeps its own folded dates until the next day, or until you quit Nimbra (under All inboxes, per Space).
 
 Each row's time is written the shortest way that's still clear: the time for today, **Yesterday**, the weekday, then the date, and the date with the year for older mail.
 
@@ -93,7 +95,7 @@ These settings are in **Settings › Appearance**. To set most of them at once, 
 | Setting | Choices | Default | What it does |
 | --- | --- | --- | --- |
 | **Reading Pane** | **Right of list**, **Below list**, **No split** | Right of list | Where conversations open. See below. |
-| **Density** | **Default**, **Comfortable**, **Compact** | Default | How much room each row takes. With the reading pane right of the list, Comfortable and Compact tighten the rows. With **Below list** or **No split**, they put each conversation on one line, with a column for the sender. |
+| **Density** | **Default**, **Comfortable**, **Compact** | Default | How much room each row takes. With the reading pane right of the list, Comfortable and Compact tighten the rows. With **Below list** or **No split**, they put each conversation on one line, with a column for the sender. The open conversation's subject and message headers tighten with it too. |
 | **Between messages** | **None**, **Lines**, **Stripes** | None | Separates rows with a thin line, or a faint background on every other row. |
 | **Subject on its own line** | On, off | On | In the message list, the start of the email goes under the subject. Not offered with Below list or No split at Comfortable or Compact. |
 | **Preview on two lines** | On, off | Off | Under the subject, the start of the email takes two lines, in the space of one. Offered at Default density with Subject on its own line on. |
@@ -191,7 +193,7 @@ Pick conversations to act on many at once:
 While several are picked, a bar takes the place of the list's header:
 
 - **3 selected** (or **All 120 selected**), **Select all** and **Clear selection**.
-- **Mark done** (or **Move to inbox** where they are done already), **Read or unread**, **Star**, **Label**, **Move to**, **Snooze**, **Spam** and **Trash**.
+- **Mark done** (or **Move to inbox** where they are done already), **Read or unread**, **Star**, **Labels** (or **Tags**), **Move to**, **Snooze**, **Spam** and **Trash**.
 
 The reading pane shows how many conversations are selected. Its **More actions** menu adds **Remind me if no reply** (when you sent the last message in every one of them) and **Report spam**.
 
@@ -214,7 +216,7 @@ Right-click a row for its menu. With several picked, the menu acts on all of the
 | **Mark done** | Archives it |
 | **Move to inbox** | In Done, Trash and Spam, brings it back to the inbox |
 | **Move to** › | Moves it to a folder or label. See [Labels and folders](/labels-and-folders). |
-| **Add a label** › | Adds a label (not on accounts whose labels are folders) |
+| **Labels** › (or **Tags** ›) | Adds or removes labels or tags (not on accounts whose labels are folders) |
 | **Quick actions** › | Runs one of your [quick actions](/quick-actions), once you have made one |
 | **Color mail like this…** | Starts a [color rule](/color-rules) from this conversation. Not shown with several picked. |
 | **Always show in** › | Puts this sender's mail in one of the account's [inbox categories](/sidebar#inbox-categories) from now on, while the account has them on |
@@ -227,7 +229,7 @@ Right-click a row for its menu. With several picked, the menu acts on all of the
 | **Report spam** | Moves it to Spam (not in Spam or Trash) |
 | **Move to trash** | Moves it to Trash. In Trash, **Delete permanently** deletes it for good after you confirm. |
 
-**Move to**, **Add a label** and **Quick actions** open their submenu when you point at them, or with <Kbd>Right</Kbd> or <Kbd>Enter</Kbd>. <Kbd>Left</Kbd> goes back.
+**Move to**, **Labels** (or **Tags**) and **Quick actions** open their submenu when you point at them, or with <Kbd>Right</Kbd> or <Kbd>Enter</Kbd>. <Kbd>Left</Kbd> goes back. <Kbd>Up</Kbd> / <Kbd>Down</Kbd>, <Kbd>J</Kbd> / <Kbd>K</Kbd> and <Kbd>Ctrl+P</Kbd> / <Kbd>Ctrl+N</Kbd> move through the menu.
 
 The three "Mail from / All mail with / Mail with this subject" searches can also have keys of their own: give them one in [Change shortcuts and presets](/custom-shortcuts) (**Find mail from the sender**, **Find all mail with the sender**, **Find mail with the same subject**).
 
